@@ -46,16 +46,16 @@ for lab,tx,hl in (("À : ","[nom du maquettiste / de la société]",True),("De :
     else: p.add_run(tx).font.size=Pt(10.5)
 para(after=2)
 para("Bonjour,",after=4)
-para("Enedril conçoit et loue des outils de fishing, de fraisage et d'élargissement pour les puits. Nous souhaitons faire réaliser des maquettes de plusieurs de nos outils, accompagnées d'un support pour les présenter ensemble. Merci de nous adresser un devis détaillé.",after=4)
+para("Enedril conçoit et loue des outils de fishing, de fraisage et d'élargissement pour les puits. Nous souhaitons faire réaliser des maquettes de plusieurs de nos outils, accompagnées d'un support pour les présenter ensemble. Ces maquettes doivent être fonctionnelles, et non fixes : les mécanismes doivent réellement fonctionner. Merci de nous adresser un devis détaillé.",after=4)
 H("1. Pièces demandées (1 maquette de chaque)")
-rows=[("N°","Outil","Fonction","Mécanisme à représenter","Documentation"),
-("1","SPX","Élargisseur (underreamer) à lames PDC","Piston d'ouverture des couteaux","Fiche_technique_SPX.pdf"),
-("2","Scraper","Racleur de tubage à lames","Ressorts et aimant qui maintiennent les lames (blades)","Fiche_technique_Scraper.pdf"),
+rows=[("N°","Outil","Fonction","Mécanisme (doit fonctionner)","Documentation"),
+("1","SPX","Élargisseur (underreamer) à lames PDC","Piston qui ouvre les couteaux","Fiche_technique_SPX.pdf"),
+("2","Scraper","Racleur de tubage à lames","Ressorts et aimant qui fixent les lames (blades)","Fiche_technique_Scraper.pdf"),
 ("3","Spear","Harpon de repêchage à prise interne","Grapplin (grapple) qui attrape les tubes de l'intérieur","Fiche_technique_Spear.pdf"),
 ("4","Pilot Mill","Fraise à guide (pilot) pour tubulaires et liners","Aucun mécanisme particulier","Fiche_technique_PilotMill.pdf"),
 ("5","Taper Mill","Fraise conique pour passer les restrictions (versions CP et CT)","Aucun mécanisme particulier","Fiche_technique_TaperMill.pdf"),
 ("6","Economill","Fraise légère, carbure de tungstène","Aucun mécanisme particulier","Fiche_technique_Economill.pdf"),
-("7","Moteur de forage","Moteur de fond à déplacement positif (PDM)","À présenter dans une coupe de forage (photo jointe)","Fiche_technique_PDMwithSleeve.pdf")]
+("7","Moteur de forage","Moteur de fond à déplacement positif (PDM)","Dans une coupe de forage (photo jointe) ; partie animée à proposer","Fiche_technique_PDMwithSleeve.pdf")]
 tb=d.add_table(rows=len(rows),cols=5);tb.style="Table Grid";tb.autofit=False
 W=[0.9,2.4,4.7,5.0,4.1]
 for j,w in enumerate(W): tb.columns[j].width=Cm(w)
@@ -77,7 +77,7 @@ p=bullet("Dimensions et usage : ","[dimensions maximales, transport, usage en sa
 H("3. Ce que nous attendons de votre devis")
 bullet("","Prix unitaire de chaque maquette et du support, hors taxes.")
 bullet("","Matériaux et finitions proposés, et échelles possibles (options chiffrées si plusieurs solutions).")
-bullet("","Niveau de détail réalisable (lames, filetages, connexions) d'après les fiches techniques.")
+bullet("","Pour chaque outil, comment le mécanisme fonctionnera (piston, ressorts et aimant, grapplin, partie animée du moteur) et le niveau de détail réalisable (lames, filetages, connexions) d'après les fiches techniques.")
 bullet("","Délai de fabrication, validité du devis, conditions de paiement.")
 bullet("","Livraison : Enedril, 3 avenue des Lacs, 64140 Lons, avec emballage de protection. Une validation sur photos avant livraison est souhaitée.")
 H("4. Documentation")
