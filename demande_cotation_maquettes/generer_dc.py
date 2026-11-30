@@ -51,7 +51,7 @@ H("1. Pièces demandées (1 maquette de chaque)")
 rows=[("N°","Outil","Fonction","Mécanisme (doit fonctionner)","Documentation"),
 ("1","SPX","Élargisseur (underreamer) à lames PDC","Piston qui ouvre les couteaux","Fiche_technique_SPX.pdf"),
 ("2","Scraper","Racleur de tubage à lames","Ressorts et aimant qui fixent les lames (blades)","Fiche_technique_Scraper.pdf"),
-("3","Spear","Harpon de repêchage à prise interne","Grapplin (grapple) qui attrape les tubes de l'intérieur","Fiche_technique_Spear.pdf"),
+("3","Spear","Harpon de repêchage à prise interne","Grapplin (grapple) qui attrape un tube de l'intérieur ; livré avec le tube à attraper","Fiche_technique_Spear.pdf"),
 ("4","Pilot Mill","Fraise à guide (pilot) pour tubulaires et liners","Aucun mécanisme particulier","Fiche_technique_PilotMill.pdf"),
 ("5","Taper Mill","Fraise conique pour passer les restrictions (versions CP et CT)","Aucun mécanisme particulier","Fiche_technique_TaperMill.pdf"),
 ("6","Economill","Fraise légère, carbure de tungstène","Aucun mécanisme particulier","Fiche_technique_Economill.pdf"),
