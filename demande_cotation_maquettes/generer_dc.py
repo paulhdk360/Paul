@@ -40,7 +40,7 @@ def bullet(label,text,hl=False):
 t=para("DEMANDE DE COTATION",True,21,BLUE,after=1,before=14)
 para("Maquettes d'outils de fond de puits et support de présentation",size=12,color=NAVY,after=2)
 p=para("Lons, le 30 novembre 2026",size=10,italic=True,color=GREY,after=8)
-for lab,tx,hl in (("À : ","[nom du maquettiste / de la société]",True),("De : ","Paul Hynderick, marketing et commercial, Enedril",False),("Objet : ","devis pour 6 maquettes d'outils et un support de présentation",False),("Réponse souhaitée avant le : ","[date à compléter]",True)):
+for lab,tx,hl in (("À : ","[nom du maquettiste / de la société]",True),("De : ","Paul Hynderick, marketing et commercial, Enedril",False),("Objet : ","devis pour 7 maquettes d'outils et un support de présentation",False),("Réponse souhaitée avant le : ","[date à compléter]",True)):
     p=d.add_paragraph();p.paragraph_format.space_after=Pt(1);a=p.add_run(lab);a.bold=True;a.font.size=Pt(10.5)
     if hl: todo(p,tx)
     else: p.add_run(tx).font.size=Pt(10.5)
@@ -48,28 +48,29 @@ para(after=2)
 para("Bonjour,",after=4)
 para("Enedril conçoit et loue des outils de fishing, de fraisage et d'élargissement pour les puits. Nous souhaitons faire réaliser des maquettes de plusieurs de nos outils, accompagnées d'un support pour les présenter ensemble. Merci de nous adresser un devis détaillé.",after=4)
 H("1. Pièces demandées (1 maquette de chaque)")
-rows=[("N°","Outil","Fonction","Documentation"),
-("1","SPX","Élargisseur (underreamer) à lames PDC","Fiche_technique_SPX.pdf"),
-("2","Scraper","Racleur de tubage à lames","Fiche_technique_Scraper.pdf"),
-("3","Spear","Harpon de repêchage à prise interne (releasing spear)","Fiche_technique_Spear.pdf"),
-("4","Pilot Mill","Fraise à guide (pilot) pour tubulaires et liners","Fiche_technique_PilotMill.pdf"),
-("5","Taper Mill","Fraise conique pour passer les restrictions (versions CP et CT)","Fiche_technique_TaperMill.pdf"),
-("6","Economill","Fraise légère, carbure de tungstène (packers, bouchons, ciment)","Fiche_technique_Economill.pdf")]
-tb=d.add_table(rows=len(rows),cols=4);tb.style="Table Grid";tb.autofit=False
-W=[1.1,2.8,8.0,5.2]
+rows=[("N°","Outil","Fonction","Mécanisme à représenter","Documentation"),
+("1","SPX","Élargisseur (underreamer) à lames PDC","Piston d'ouverture des couteaux","Fiche_technique_SPX.pdf"),
+("2","Scraper","Racleur de tubage à lames","Ressorts et aimant qui maintiennent les lames (blades)","Fiche_technique_Scraper.pdf"),
+("3","Spear","Harpon de repêchage à prise interne","Grapplin (grapple) qui attrape les tubes de l'intérieur","Fiche_technique_Spear.pdf"),
+("4","Pilot Mill","Fraise à guide (pilot) pour tubulaires et liners","Aucun mécanisme particulier","Fiche_technique_PilotMill.pdf"),
+("5","Taper Mill","Fraise conique pour passer les restrictions (versions CP et CT)","Aucun mécanisme particulier","Fiche_technique_TaperMill.pdf"),
+("6","Economill","Fraise légère, carbure de tungstène","Aucun mécanisme particulier","Fiche_technique_Economill.pdf"),
+("7","Moteur de forage","Moteur de fond à déplacement positif (PDM)","À présenter dans une coupe de forage (photo jointe)","Fiche_technique_PDMwithSleeve.pdf")]
+tb=d.add_table(rows=len(rows),cols=5);tb.style="Table Grid";tb.autofit=False
+W=[0.9,2.4,4.7,5.0,4.1]
 for j,w in enumerate(W): tb.columns[j].width=Cm(w)
 for i,r in enumerate(rows):
     for j,v in enumerate(r):
         c=tb.cell(i,j);c.width=Cm(W[j]);c.text="";pp=c.paragraphs[0];pp.paragraph_format.space_after=Pt(0)
         if i==0:
-            x=pp.add_run(v);x.bold=True;x.font.size=Pt(10);x.font.color.rgb=RGBColor(255,255,255);shade(c,"0A4FA0")
-        elif j==3: link(pp,"Fiche "+r[1]+" (PDF)","Documentation/"+v)
+            x=pp.add_run(v);x.bold=True;x.font.size=Pt(9.5);x.font.color.rgb=RGBColor(255,255,255);shade(c,"0A4FA0")
+        elif j==4: link(pp,"Fiche "+(r[1] if r[0]!="7" else "PDM")+" (PDF)","Documentation/"+v,9.5)
         else:
-            x=pp.add_run(v);x.font.size=Pt(10);x.bold=(j==1)
-para("Variante possible pour le n° 4 : Viper Pilot Mill (fiche jointe). Les fiches donnent les gammes de tailles : la taille de référence de chaque maquette est à convenir avec vous.",size=9.5,italic=True,color=GREY,after=3,before=3)
+            x=pp.add_run(v);x.font.size=Pt(9.5);x.bold=(j==1)
+para("Variante possible pour le n° 4 : Viper Pilot Mill (fiche jointe). Pour le n° 7, une photo jointe montre l\'idée de la coupe de forage. Les fiches donnent les gammes de tailles : la taille de référence de chaque maquette est à convenir avec vous.",size=9.5,italic=True,color=GREY,after=3,before=3)
 p=d.add_paragraph();p.paragraph_format.space_after=Pt(2);a=p.add_run("Taille / série de référence pour la maquette : ");a.bold=True;a.font.size=Pt(10.5);todo(p,"[à préciser, par exemple série et diamètre de chaque outil]")
 H("2. Support de présentation")
-bullet("","Un support unique présentant les 6 maquettes ensemble (socle ou présentoir).")
+bullet("","Un support unique présentant les 7 maquettes ensemble (socle ou présentoir).")
 bullet("Fixation : ","chaque maquette tenue sur le support, démontable pour le transport.")
 bullet("Identification : ","nom de chaque outil sur une plaque ; logo Enedril (fichier fourni dans la documentation).")
 p=bullet("Dimensions et usage : ","[dimensions maximales, transport, usage en salon ou en showroom à préciser]",hl=True)
@@ -81,7 +82,7 @@ bullet("","Délai de fabrication, validité du devis, conditions de paiement.")
 bullet("","Livraison : Enedril, 3 avenue des Lacs, 64140 Lons, avec emballage de protection. Une validation sur photos avant livraison est souhaitée.")
 H("4. Documentation")
 para("Les liens ci-dessous renvoient aux fiches techniques jointes (dossier « Documentation », à placer à côté de ce document). Les fiches donnent les dimensions et les connexions de chaque outil.",after=3)
-docs=[("Fiche technique SPX","Fiche_technique_SPX.pdf"),("Fiche technique Scraper","Fiche_technique_Scraper.pdf"),("Fiche technique Spear","Fiche_technique_Spear.pdf"),("Fiche technique Pilot Mill","Fiche_technique_PilotMill.pdf"),("Fiche technique Viper Pilot Mill (variante)","Fiche_technique_ViperPilotMill.pdf"),("Fiche technique Taper Mill","Fiche_technique_TaperMill.pdf"),("Fiche technique Economill","Fiche_technique_Economill.pdf"),("Catalogue complet des fiches outils (42 pages)","Fiches_outils_Enedril_catalogue.pdf"),("Logo Enedril (vectoriel)","Enedril_logo_couleur.svg")]
+docs=[("Fiche technique SPX","Fiche_technique_SPX.pdf"),("Fiche technique Scraper","Fiche_technique_Scraper.pdf"),("Fiche technique Spear","Fiche_technique_Spear.pdf"),("Fiche technique Pilot Mill","Fiche_technique_PilotMill.pdf"),("Fiche technique Viper Pilot Mill (variante)","Fiche_technique_ViperPilotMill.pdf"),("Fiche technique Taper Mill","Fiche_technique_TaperMill.pdf"),("Fiche technique Economill","Fiche_technique_Economill.pdf"),("Fiche technique moteur de forage (PDM)","Fiche_technique_PDMwithSleeve.pdf"),("Catalogue complet des fiches outils (42 pages)","Fiches_outils_Enedril_catalogue.pdf"),("Logo Enedril (vectoriel)","Enedril_logo_couleur.svg")]
 for lab,fn in docs:
     p=d.add_paragraph();p.paragraph_format.left_indent=Pt(16);p.paragraph_format.space_after=Pt(1);p.add_run("•  ").font.size=Pt(10.5);link(p,lab,"Documentation/"+fn,10.5)
 p=d.add_paragraph();p.paragraph_format.left_indent=Pt(16);p.paragraph_format.space_after=Pt(4);p.add_run("•  Site Enedril : ").font.size=Pt(10.5);link(p,"www.enedril.com","https://www.enedril.com",10.5)
