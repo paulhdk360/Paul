@@ -86,8 +86,11 @@ if DDSRC:
             if not uc and ins and "stator reline" not in str(h):   # stabilisateurs : le REDRESS est dans la colonne « Other » (REDRESS FULL STABS) -> colonne UC
                 uc,ins=ins,None;notes.append("redress complet (full stabs)")
             prix=[(v if v else None) for v in (num(e),num(f),uc,num(i),ins)]   # 0 = non applicable
+        fix=None
+        if fam in ("Steel Pony DC","Non Mag IBS") and t!="STAFF" and not prix[2]:   # UC absente de la liste 2026 (0) : prix 2027 fixé à 110 €
+            fix=[None,None,110,None,None];notes.append("UC 2027 fixée à 110 € (0 en 2026)")
         tail=" · ".join(notes)
-        rows.append(dict(sec=sec,csec=CSEC_DD,nofam=True,fam="DD · "+fam,des=re.sub(r"\s+"," ",str(c)).strip(),typ=a,tail=tail,prix=prix,mat="Standard",src="DD",achat=None,codes=CODES_DD))
+        rows.append(dict(sec=sec,csec=CSEC_DD,nofam=True,fix=fix,fam="DD · "+fam,des=re.sub(r"\s+"," ",str(c)).strip(),typ=a,tail=tail,prix=prix,mat="Standard",src="DD",achat=None,codes=CODES_DD))
 # ---------- lignes d'achat fournisseur (prix d'achat issus d'un fichier JSON local, marge appliquée sur la page Coefficients)
 ACH=json.load(open(ACHATS,encoding="utf-8")) if ACHATS else []   # [section, famille, désignation, remarque, [StandBy, Operating, UC, LIH, Inspection]] ; fichier non versionné
 for sc,fam,des,tail,ach in ACH:
@@ -221,8 +224,10 @@ for i,x in enumerate(rows):
                 mu={0:13,1:13,2:14,3:15,4:14}[j];c.value=f"=ROUND(PL_2026!{L(13+j)}{pr}*Coefficients!$J${mu}/Coefficients!$J$10,0)*Coefficients!$J$10"
         else:
             c=ta.cell(r,5+j,f'=IF({src}="","",ROUND({src}*{coef}/Coefficients!$J$10,0)*Coefficients!$J$10)')
+        if x.get("fix") and x["fix"][j] is not None:c.value=x["fix"][j];c.fill=fill(YEL)   # prix 2027 saisi à la main
         c.number_format=EURF;c.alignment=Alignment(horizontal="right")
-    ta.cell(r,10,f'=IFERROR(SUM(E{r}:I{r})/SUM(PL_2026!G{pr}:K{pr})-1,"")').number_format="0.0%"
+    fixsum=sum(v for v in (x.get("fix") or []) if v)
+    ta.cell(r,10,f'=IFERROR((SUM(E{r}:I{r})-{fixsum})/SUM(PL_2026!G{pr}:K{pr})-1,"")').number_format="0.0%"
     for cc in range(1,11): ta.cell(r,cc).border=bot
     tr_+=1
 assert tr_-1==NRT,(tr_,NRT)
