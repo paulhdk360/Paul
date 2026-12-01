@@ -104,6 +104,7 @@ _ord={};_so={}
 for x in rows: _ord.setdefault((x["sec"],x["fam"]),len(_ord));_so.setdefault(x["sec"],len(_so))
 rows.sort(key=lambda x:(_so[x["sec"]],_ord[(x["sec"],x["fam"])]))   # ordre de la liste d'origine conservé : phase par phase
 if os.environ.get('PL_ONLY')=='DD': rows=[x for x in rows if x['src']!='FISHING']   # version Directional Drilling seule (gamme DD + achats)
+if os.environ.get('PL_ONLY')=='FISHING': rows=[x for x in rows if x['src']=='FISHING']   # version Fishing seule
 fams=[];seen=set()
 for x in rows:
     k=(x.get("csec",x["sec"]),x["fam"])
@@ -151,7 +152,7 @@ if not DDONLY: co["B14"]="Articles par matière";co["B14"].font=F(color=GREYT)
 for j,m in enumerate(MSHOW if not DDONLY else []):
     c=co.cell(14,3+j,f'=COUNTIF(Tarif_2027!$D$2:$D${NRT},"{m}")');c.alignment=Alignment(horizontal="center");c.font=F(color=GREYT)
 label("I6","INFOS DU TARIF")
-for i,(a,b) in enumerate([("Version","PL-2027-v2-DD" if os.environ.get("PL_ONLY")=="DD" else "PL-2027-v2"),("Début de validité",datetime.date(2027,1,1)),("Devise","EUR"),("Arrondi (multiple de)",5)]):
+for i,(a,b) in enumerate([("Version",{"DD":"PL-2027-v2-DD","FISHING":"PL-2027-v2-Fishing"}.get(os.environ.get("PL_ONLY"),"PL-2027-v2")),("Début de validité",datetime.date(2027,1,1)),("Devise","EUR"),("Arrondi (multiple de)",5)]):
     co.cell(7+i,9,a).font=F(color=GREYT);c=co.cell(7+i,10,b);c.fill=fill(YEL);c.font=F(bold=True,color="C00000");c.alignment=Alignment(horizontal="center")
 co["J8"].number_format="dd/mm/yyyy"
 label("I12","MARGE SUR ACHATS "+SUP.upper())
