@@ -70,7 +70,7 @@ class Pg:
             try:s.c.setTrimBox(trim);s.c.setBleedBox(bleed or (0,0,s.W*MM,s.H*MM))
             except Exception:pass
         s.c.showPage();s.c.save()
-os.makedirs('Walls',exist_ok=True);os.makedirs('Counter_banners',exist_ok=True);os.makedirs('Front_panels',exist_ok=True);os.makedirs('OPTION_Side_panels',exist_ok=True)
+os.makedirs('Walls',exist_ok=True);os.makedirs('Counter_banners',exist_ok=True);os.makedirs('Front_panels',exist_ok=True);os.makedirs('Side_panels',exist_ok=True)
 # ---------- panneaux fascia : 2006 x 299 (fini 2000 x 293 + 3 mm de fond perdu)
 def fascia(fn,kind):
     p=Pg(fn,2006,299,3,3)
@@ -82,8 +82,8 @@ def fascia(fn,kind):
 fascia('Front_panels/Front_panel_west_1_left_logo_2006x299.pdf','B')
 fascia('Front_panels/Front_panel_west_2_centre_logo_and_services_2006x299.pdf','A')
 fascia('Front_panels/Front_panel_west_3_right_logo_2006x299.pdf','B')
-fascia('OPTION_Side_panels/OPTION_Side_panel_north_2m_logo_2006x299.pdf','B')
-fascia('OPTION_Side_panels/OPTION_Side_panel_south_2m_logo_2006x299.pdf','B')
+fascia('Side_panels/Side_panel_north_2m_logo_2006x299.pdf','B')
+fascia('Side_panels/Side_panel_south_2m_logo_2006x299.pdf','B')
 # ---------- banderoles de comptoir : 1000 x 850 (fini 950 x 800 + 25 mm de fond perdu)
 def banner(fn,kind):
     p=Pg(fn,1000,850,25,25);p.rect(-25,-25,1000,55,BLUE);p.rect(-25,30,1000,10,CYAN)
