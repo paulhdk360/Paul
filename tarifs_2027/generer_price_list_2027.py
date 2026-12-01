@@ -81,7 +81,11 @@ if DDSRC:
         if t=="STAFF":
             if num(dq) is not None: prix=[None,num(dq),None,None,None];notes.append("par jour")
             else: prix=[None]*5;notes.append("à prix coûtant + 15 %")
-        else: prix=[(v if v else None) for v in (num(e),num(f),num(g),num(i),num(h))]   # 0 = non applicable
+        else:
+            uc,ins=num(g),num(h)
+            if not uc and ins and "stator reline" not in str(h):   # stabilisateurs : le REDRESS est dans la colonne « Other » (REDRESS FULL STABS) -> colonne UC
+                uc,ins=ins,None;notes.append("redress complet (full stabs)")
+            prix=[(v if v else None) for v in (num(e),num(f),uc,num(i),ins)]   # 0 = non applicable
         tail=" · ".join(notes)
         rows.append(dict(sec=sec,csec=CSEC_DD,nofam=True,fam="DD · "+fam,des=re.sub(r"\s+"," ",str(c)).strip(),typ=a,tail=tail,prix=prix,mat="Standard",src="DD",achat=None,codes=CODES_DD))
 # ---------- lignes d'achat fournisseur (prix d'achat issus d'un fichier JSON local, marge appliquée sur la page Coefficients)
@@ -143,7 +147,7 @@ label("I12","MARGE SUR ACHATS")
 for i,(g,v) in enumerate((("Location",1.20),("Maintenance",1.20),("LIH",1.05))):
     co.cell(13+i,9,g).font=F(color=GREYT);c=co.cell(13+i,10,v);c.fill=fill(YEL);c.font=F(bold=True,color="C00000");c.alignment=Alignment(horizontal="center");c.number_format="0.00"
 co["I16"]="Lignes « Achat » : prix d'achat × marge, sans coefficient annuel.";co["I16"].font=F(size=9,color=GREYT)
-co["B15"]="Gamme DD : colonne UC = REDRESS, colonne Inspection = Other (reline, stabilisateurs).";co["B15"].font=F(size=9,color=GREYT)
+co["B15"]="Gamme DD : colonne UC = REDRESS (ou REDRESS FULL STABS pour les stabilisateurs), colonne Inspection = reline du stator (agitators).";co["B15"].font=F(size=9,color=GREYT)
 label("B17","2   AJUSTEMENT PAR FAMILLE (facultatif)");co["B18"]="Facteur multiplié par le coefficient ci-dessus. 1,000 = pas d'ajustement. Ex. 1,020 = 2 % de plus pour cette famille.";co["B18"].font=F(color=GREYT)
 for j,h in enumerate(["Famille","Facteur","Articles","LIH 2026","LIH 2027","Variation"]):
     c=co.cell(20,2+j,h);c.font=F(bold=True,color="FFFFFF");c.fill=fill(NAVY);c.alignment=Alignment(horizontal="center" if j else "left",indent=0 if j else 1)
