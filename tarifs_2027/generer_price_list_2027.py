@@ -60,6 +60,8 @@ DDMAP={"PDM":("D1","PDM"),"UBHO":("D2","UBHO"),"MWD Monel":("D2","MWD Monel"),"M
 "Steel Pony DC":("D5","Steel Pony DC"),"Non Mag Pony DC":("D5","Non Mag Pony DC"),"Non Mag DC":("D5","Non Mag DC"),"Non Mag HWDP":("D5","Non Mag HWDP"),
 "XO":("D6","XO"),"Bit Sub":("D6","Bit Sub"),"Float Sub":("D6","Float Sub"),"Float Valve":("D6","Float Valve"),"Lift Sub":("D6","Lift Sub"),
 "Agitator NOV":("D7","Agitator NOV"),"DSI":("D7","PBL Sub (DSI)"),"Proshot NOV":("D7","Proshot NOV"),"Dog Leg Reamer":("D7","Dog Leg Reamer"),"STAFF":("D8","Personnel")}
+DDPH={};CSEC_DD="DD — Ajustement par outil (toutes les phases)"
+DDSPE={"MWD / PWD":"MWD / PWD","AGITATOR":"Agitators","PBL":"PBL subs","PROSHOT":"Proshot","Dog Leg Reamer":"Dog Leg Reamers","STAFF":"Personnel"}
 if DDSRC:
     wd=openpyxl.load_workbook(DDSRC,data_only=True)["PL MTG 2026"]
     for r in range(4,wd.max_row+1):
@@ -68,6 +70,7 @@ if DDSRC:
         a=str(a).strip();t=str(b).strip().rstrip("*") if b else a
         if t not in DDMAP: print("DD ignoré :",r,a,b); continue
         sc,fam=DDMAP[t];notes=[]
+        sec=DDPH.setdefault(a,"D%02d — %s"%(len(DDPH)+1,("Phase "+a) if a.endswith('"') else DDSPE.get(a,a)))
         raw=" ".join(str(x) for x in (e,f,g,h,i) if x is not None)
         m=re.search(r"\((\d+) days min ops\)",raw)
         if m: notes.append(f"{m.group(1)} jours mini en opération")
@@ -79,25 +82,33 @@ if DDSRC:
             if num(dq) is not None: prix=[None,num(dq),None,None,None];notes.append("par jour")
             else: prix=[None]*5;notes.append("à prix coûtant + 15 %")
         else: prix=[(v if v else None) for v in (num(e),num(f),num(g),num(i),num(h))]   # 0 = non applicable
-        tail=(f"Trou {a}" if t!="STAFF" and a not in ("MWD / PWD","AGITATOR","PBL","PROSHOT","Dog Leg Reamer") else "")
-        tail=" · ".join(x for x in [tail]+notes if x)
-        rows.append(dict(sec=DDS[sc],fam="DD · "+fam,des=re.sub(r"\s+"," ",str(c)).strip(),typ=a,tail=tail,prix=prix,mat="Standard",src="DD",achat=None,codes=CODES_DD))
+        tail=" · ".join(notes)
+        rows.append(dict(sec=sec,csec=CSEC_DD,nofam=True,fam="DD · "+fam,des=re.sub(r"\s+"," ",str(c)).strip(),typ=a,tail=tail,prix=prix,mat="Standard",src="DD",achat=None,codes=CODES_DD))
 # ---------- lignes d'achat fournisseur (prix d'achat issus d'un fichier JSON local, marge appliquée sur la page Coefficients)
 ACH=json.load(open(ACHATS,encoding="utf-8")) if ACHATS else []   # [section, famille, désignation, remarque, [StandBy, Operating, UC, LIH, Inspection]] ; fichier non versionné
 for sc,fam,des,tail,ach in ACH:
-    rows.append(dict(sec=DDS[sc],fam="DD · "+fam,des=des,typ="Achat fournisseur",tail=tail,prix=[None]*5,mat="Standard",src="ACHAT",achat=ach,codes=CODES_FISHING))
+    rows.append(dict(sec="D%02d — Compléments (devis fournisseur 2026-30130)"%(len(DDPH)+1),csec=CSEC_DD,nofam=True,fam="DD · "+fam,des=des,typ="Achat fournisseur",tail=tail,prix=[None]*5,mat="Standard",src="ACHAT",achat=ach,codes=CODES_FISHING))
 # regrouper les lignes d'une même famille (ordre de première apparition)
 _ord={};_so={}
 for x in rows: _ord.setdefault((x["sec"],x["fam"]),len(_ord));_so.setdefault(x["sec"],len(_so))
-rows.sort(key=lambda x:(_so[x["sec"]],_ord[(x["sec"],x["fam"])]))
+rows.sort(key=lambda x:(_so[x["sec"]],_ord[(x["sec"],x["fam"])]))   # ordre de la liste d'origine conservé : phase par phase
 if os.environ.get('PL_ONLY')=='DD': rows=[x for x in rows if x['src']!='FISHING']   # version Directional Drilling seule (gamme DD + achats)
 fams=[];seen=set()
 for x in rows:
-    k=(x["sec"],x["fam"])
+    k=(x.get("csec",x["sec"]),x["fam"])
     if k not in seen: seen.add(k);fams.append(k)
 assert len({f for _,f in fams})==len(fams),"noms de famille en double"
 secs=[];[secs.append(s) for s,_ in fams if s not in secs]
-NR=len(rows)+1;NRT=len(rows)+1+len(secs)+len(fams)
+NR=len(rows)+1
+def _nrt():   # nombre de lignes du tarif : lignes d'article + titres de section + titres de famille (sauf gamme DD, présentée phase par phase)
+    n=len(rows)+1;ps=pf=None
+    for x in rows:
+        if x["sec"]!=ps:n+=1;ps=x["sec"];pf=None
+        if x.get("nofam"):pf=None
+        elif x["fam"]!=pf:n+=1;pf=x["fam"]
+    return n
+NRT=_nrt()
+seccol=lambda sec:SEC_COL.get(sk(sec)) or ("B5533C" if sec.startswith("D") else "6C757D")
 wb=openpyxl.Workbook();co=wb.active;co.title="Coefficients";ta=wb.create_sheet("Tarif_2027");pl=wb.create_sheet("PL_2026");ex=wb.create_sheet("Export_ERP")
 co.sheet_properties.tabColor=ACCENT;ta.sheet_properties.tabColor=NAVY;pl.sheet_properties.tabColor="BFC7D1";ex.sheet_properties.tabColor="BFC7D1"
 for w in (co,ta,pl,ex): w.sheet_view.showGridLines=False
@@ -139,7 +150,7 @@ for j,h in enumerate(["Famille","Facteur","Articles","LIH 2026","LIH 2027","Vari
 FAMROW={};r=21
 PL_C=f"PL_2026!$C$2:$C${NR}"
 for sec in secs:
-    col=SEC_COL.get(sk(sec),"6C757D")
+    col=seccol(sec)
     for cc in range(2,8): co.cell(r,cc).fill=fill(col)
     c=co.cell(r,2,sec.upper());c.font=F(bold=True,color="FFFFFF");c.alignment=Alignment(indent=1);r+=1
     for s_,f_ in fams:
@@ -175,18 +186,19 @@ ta.column_dimensions["K"].hidden=True;ta.column_dimensions["L"].hidden=True
 famcode={k:i+1 for i,k in enumerate(fams)};cnt={};rowmap={};tr_=2;prev_sec=None;prev_fam=None
 GROW={0:10,1:10,2:11,3:12,4:11}      # StandBy, Operating -> Location ; UC, Inspection -> Maintenance ; LIH -> LIH
 for i,x in enumerate(rows):
-    pr=2+i;k=(x["sec"],x["fam"]);cnt[k]=cnt.get(k,0)+1
+    pr=2+i;k=(x.get("csec",x["sec"]),x["fam"]);cnt[k]=cnt.get(k,0)+1
     idn=f"ENE-{famcode[k]:03d}-{cnt[k]:03d}"
     for j,v in enumerate([idn,x["sec"],x["fam"],x["des"],x["typ"],x["tail"]]+x["prix"]): pl.cell(pr,1+j,v)
     pl.cell(pr,12,x["src"])
     for j in range(5): pl.cell(pr,7+j).number_format=EURF
     if x["achat"]:
         for j,v in enumerate(x["achat"]): pl.cell(pr,13+j,v).number_format=EURF
-    col=SEC_COL.get(sk(x["sec"]),"6C757D")
+    col=seccol(x["sec"])
     if x["sec"]!=prev_sec:
         for cc in range(1,11): ta.cell(tr_,cc).fill=fill(col)
         c=ta.cell(tr_,1,x["sec"].upper());c.font=F(bold=True,color="FFFFFF",size=12);c.alignment=Alignment(indent=1);ta.row_dimensions[tr_].height=24;tr_+=1;prev_sec=x["sec"];prev_fam=None
-    if x["fam"]!=prev_fam:
+    if x.get("nofam"):prev_fam=None
+    elif x["fam"]!=prev_fam:
         for cc in range(1,11): ta.cell(tr_,cc).fill=fill(tint(col))
         c=ta.cell(tr_,1,x["fam"]);c.font=F(bold=True,color=NAVY);c.alignment=Alignment(indent=1);ta.row_dimensions[tr_].height=20;tr_+=1;prev_fam=x["fam"]
     r=tr_;rowmap[i]=r;ta.row_dimensions[r].height=18
