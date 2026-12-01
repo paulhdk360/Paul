@@ -2,7 +2,7 @@
 Usage : python3 -I generer_price_list_2027.py <Fishing_Price_List_2026.xlsx> <Price_List_2027.xlsx> [<Directional_Drilling_Price_List_2026.xlsx> [<achats_devis.json>]]
 4 onglets : Coefficients (tout se règle ici), Tarif_2027 (prix 2027), PL_2026 (base), Export_ERP (import ERP).
 Les valeurs de coefficients fournies sont des EXEMPLES à confirmer (cases jaunes)."""
-import sys,datetime,re,json
+import sys,os,datetime,re,json
 import openpyxl
 from openpyxl.styles import Font,PatternFill,Alignment,Border,Side
 from openpyxl.utils import get_column_letter as L
@@ -90,6 +90,7 @@ for sc,fam,des,tail,ach in ACH:
 _ord={};_so={}
 for x in rows: _ord.setdefault((x["sec"],x["fam"]),len(_ord));_so.setdefault(x["sec"],len(_so))
 rows.sort(key=lambda x:(_so[x["sec"]],_ord[(x["sec"],x["fam"])]))
+if os.environ.get('PL_ONLY')=='DD': rows=[x for x in rows if x['src']!='FISHING']   # version Directional Drilling seule (gamme DD + achats)
 fams=[];seen=set()
 for x in rows:
     k=(x["sec"],x["fam"])
@@ -124,7 +125,7 @@ co["B14"]="Articles par matière";co["B14"].font=F(color=GREYT)
 for j,m in enumerate(MATS):
     c=co.cell(14,3+j,f'=COUNTIF(Tarif_2027!$D$2:$D${NRT},"{m}")');c.alignment=Alignment(horizontal="center");c.font=F(color=GREYT)
 label("I6","INFOS DU TARIF")
-for i,(a,b) in enumerate([("Version","PL-2027-v2"),("Début de validité",datetime.date(2027,1,1)),("Devise","EUR"),("Arrondi (multiple de)",5)]):
+for i,(a,b) in enumerate([("Version","PL-2027-v2-DD" if os.environ.get("PL_ONLY")=="DD" else "PL-2027-v2"),("Début de validité",datetime.date(2027,1,1)),("Devise","EUR"),("Arrondi (multiple de)",5)]):
     co.cell(7+i,9,a).font=F(color=GREYT);c=co.cell(7+i,10,b);c.fill=fill(YEL);c.font=F(bold=True,color="C00000");c.alignment=Alignment(horizontal="center")
 co["J8"].number_format="dd/mm/yyyy"
 label("I12","MARGE SUR ACHATS")
