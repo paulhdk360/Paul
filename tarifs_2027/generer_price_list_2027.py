@@ -11,7 +11,9 @@ from openpyxl.formatting.rule import CellIsRule
 SRC,OUT=sys.argv[1],sys.argv[2];DDSRC=sys.argv[3] if len(sys.argv)>3 else None;ACHATS=sys.argv[4] if len(sys.argv)>4 else None
 EURF='#,##0 "€"'
 NAVY,ACCENT,YEL,GREYT="08203F","0A4FA0","FFF2CC","7F8C9B"
+DDONLY=os.environ.get("PL_ONLY")=="DD"
 MATS=["Standard","Carbure","Insert"]
+MSHOW=MATS[:1] if DDONLY else MATS      # version DD seule : une seule matière, colonne masquée
 SEC_COL={"1":"2E75B6","2":"1F9E89","3":"C55A11","4":"7B5EA7","5":"B8860B","6":"3B8EA5","7":"A23B72","8":"5C7F3F","9":"6C757D","D1":"B5533C","D2":"2A7F8E","D3":"8A5A9E","D4":"6B8E23","D5":"A0732F","D6":"4F6D8F","D7":"B0486B","D8":"6C757D"}
 sk=lambda sec:sec.split()[0]
 def tint(hexc,k=0.86):
@@ -92,9 +94,11 @@ if DDSRC:
         tail=" · ".join(notes)
         rows.append(dict(sec=sec,csec=CSEC_DD,nofam=True,fix=fix,fam="DD · "+fam,des=re.sub(r"\s+"," ",str(c)).strip(),typ=a,tail=tail,prix=prix,mat="Standard",src="DD",achat=None,codes=CODES_DD))
 # ---------- lignes d'achat fournisseur (prix d'achat issus d'un fichier JSON local, marge appliquée sur la page Coefficients)
-ACH=json.load(open(ACHATS,encoding="utf-8")) if ACHATS else []   # [section, famille, désignation, remarque, [StandBy, Operating, UC, LIH, Inspection]] ; fichier non versionné
+_a=json.load(open(ACHATS,encoding="utf-8")) if ACHATS else {"fournisseur":"Fournisseur","lignes":[]}
+if isinstance(_a,list):_a={"fournisseur":"Fournisseur","lignes":_a}
+SUP=_a["fournisseur"];ACH=_a["lignes"]   # [section, famille, désignation, remarque, [StandBy, Operating, UC, LIH, Inspection]] ; fichier non versionné
 for sc,fam,des,tail,ach in ACH:
-    rows.append(dict(sec="D%02d — Compléments (devis fournisseur 2026-30130)"%(len(DDPH)+1),csec=CSEC_DD,nofam=True,fam="DD · "+fam,des=des,typ="Achat fournisseur",tail=tail,prix=[None]*5,mat="Standard",src="ACHAT",achat=ach,codes=CODES_FISHING))
+    rows.append(dict(sec="D%02d — Compléments %s"%(len(DDPH)+1,SUP),csec=CSEC_DD,nofam=True,fam="DD · "+fam,des=des,typ="Achat "+SUP,tail=tail,prix=[None]*5,mat="Standard",src=SUP,achat=ach,codes=CODES_FISHING))
 # regrouper les lignes d'une même famille (ordre de première apparition)
 _ord={};_so={}
 for x in rows: _ord.setdefault((x["sec"],x["fam"]),len(_ord));_so.setdefault(x["sec"],len(_so))
@@ -115,7 +119,11 @@ def _nrt():   # nombre de lignes du tarif : lignes d'article + titres de section
         elif x["fam"]!=pf:n+=1;pf=x["fam"]
     return n
 NRT=_nrt()
-seccol=lambda sec:SEC_COL.get(sk(sec)) or ("B5533C" if sec.startswith("D") else "6C757D")
+PHASE_PAL=["2E75B6","1F9E89","C55A11","7B5EA7","B8860B","A23B72","5C7F3F","3B8EA5","B5533C","4F6D8F","6C757D","8A5A9E","A0732F","2A7F8E","6B8E23","B0486B","5E6AD2"]   # une couleur par phase
+def seccol(sec):
+    t=sk(sec)
+    if re.fullmatch(r"D\d+",t):return PHASE_PAL[(int(t[1:])-1)%len(PHASE_PAL)]
+    return SEC_COL.get(t) or ("B5533C" if sec.startswith("D") else "6C757D")
 wb=openpyxl.Workbook();co=wb.active;co.title="Coefficients";ta=wb.create_sheet("Tarif_2027");pl=wb.create_sheet("PL_2026");ex=wb.create_sheet("Export_ERP")
 co.sheet_properties.tabColor=ACCENT;ta.sheet_properties.tabColor=NAVY;pl.sheet_properties.tabColor="BFC7D1";ex.sheet_properties.tabColor="BFC7D1"
 for w in (co,ta,pl,ex): w.sheet_view.showGridLines=False
@@ -127,8 +135,8 @@ for cell,txt,tgt in (("B4","Tarif 2027  →","Tarif_2027"),("C4","PL 2026  →",
     co[cell]=txt;co[cell].hyperlink=f"#'{tgt}'!A1";co[cell].font=F(color="0563C1",underline="single",bold=True)
 def label(cell,txt):
     co[cell]=txt;co[cell].font=F(size=12,bold=True,color=ACCENT)
-label("B6","1   COEFFICIENTS DE L'ANNÉE");co["B7"]="Chaque prix est multiplié par le coefficient de son groupe de prix (ligne) et de sa matière (colonne).";co["B7"].font=F(color=GREYT)
-for j,h in enumerate(["Groupe de prix"]+MATS):
+label("B6","1   COEFFICIENTS DE L'ANNÉE");co["B7"]="Chaque prix est multiplié par le coefficient de son groupe de prix."  if DDONLY else "Chaque prix est multiplié par le coefficient de son groupe de prix (ligne) et de sa matière (colonne).";co["B7"].font=F(color=GREYT)
+for j,h in enumerate(["Groupe de prix"]+MSHOW):
     c=co.cell(9,2+j,h);c.font=F(bold=True,color="FFFFFF");c.fill=fill(NAVY);c.alignment=Alignment(horizontal="center" if j else "left",vertical="center",indent=0 if j else 1)
 co.row_dimensions[9].height=26
 GR=[("Location","Stand-by · Operating",(1.03,1.05,1.07)),("Maintenance","Utilisation charge · Inspection",(1.03,1.10,1.15)),("LIH","Valeur de remplacement",(1.04,1.12,1.18))]
@@ -136,20 +144,20 @@ for i,(g,d,vals) in enumerate(GR):
     r=10+i;co.row_dimensions[r].height=30
     c=co.cell(r,2,f"{g}   ");c.font=F(size=12,bold=True,color=NAVY);c.alignment=Alignment(vertical="center",indent=1,wrap_text=True)
     co.cell(r,2).value=f"{g}  ·  {d}"
-    for j,v in enumerate(vals):
+    for j,v in enumerate(vals[:len(MSHOW)]):
         x=co.cell(r,3+j,v);x.fill=fill(YEL);x.font=F(size=13,bold=True,color="C00000");x.number_format="0.000";x.alignment=Alignment(horizontal="center",vertical="center")
-    for cc in range(2,6): co.cell(r,cc).border=bot
-co["B14"]="Articles par matière";co["B14"].font=F(color=GREYT)
-for j,m in enumerate(MATS):
+    for cc in range(2,3+len(MSHOW)): co.cell(r,cc).border=bot
+if not DDONLY: co["B14"]="Articles par matière";co["B14"].font=F(color=GREYT)
+for j,m in enumerate(MSHOW if not DDONLY else []):
     c=co.cell(14,3+j,f'=COUNTIF(Tarif_2027!$D$2:$D${NRT},"{m}")');c.alignment=Alignment(horizontal="center");c.font=F(color=GREYT)
 label("I6","INFOS DU TARIF")
 for i,(a,b) in enumerate([("Version","PL-2027-v2-DD" if os.environ.get("PL_ONLY")=="DD" else "PL-2027-v2"),("Début de validité",datetime.date(2027,1,1)),("Devise","EUR"),("Arrondi (multiple de)",5)]):
     co.cell(7+i,9,a).font=F(color=GREYT);c=co.cell(7+i,10,b);c.fill=fill(YEL);c.font=F(bold=True,color="C00000");c.alignment=Alignment(horizontal="center")
 co["J8"].number_format="dd/mm/yyyy"
-label("I12","MARGE SUR ACHATS")
+label("I12","MARGE SUR ACHATS "+SUP.upper())
 for i,(g,v) in enumerate((("Location",1.20),("Maintenance",1.20),("LIH",1.05))):
     co.cell(13+i,9,g).font=F(color=GREYT);c=co.cell(13+i,10,v);c.fill=fill(YEL);c.font=F(bold=True,color="C00000");c.alignment=Alignment(horizontal="center");c.number_format="0.00"
-co["I16"]="Lignes « Achat » : prix d'achat × marge, sans coefficient annuel.";co["I16"].font=F(size=9,color=GREYT)
+co["I16"]=f"Lignes {SUP} : prix d'achat × marge, sans coefficient annuel.";co["I16"].font=F(size=9,color=GREYT)
 co["B15"]="Gamme DD : colonne UC = REDRESS (ou REDRESS FULL STABS pour les stabilisateurs), colonne Inspection = reline du stator (agitators).";co["B15"].font=F(size=9,color=GREYT)
 label("B17","2   AJUSTEMENT PAR FAMILLE (facultatif)");co["B18"]="Facteur multiplié par le coefficient ci-dessus. 1,000 = pas d'ajustement. Ex. 1,020 = 2 % de plus pour cette famille.";co["B18"].font=F(color=GREYT)
 for j,h in enumerate(["Famille","Facteur","Articles","LIH 2026","LIH 2027","Variation"]):
@@ -167,7 +175,7 @@ for sec in secs:
         x=co.cell(r,3,1.0);x.fill=fill(YEL);x.number_format="0.000";x.font=F(bold=True,color="C00000");x.alignment=Alignment(horizontal="center")
         co.cell(r,4,f"=COUNTIF({PL_C},B{r})").alignment=Alignment(horizontal="center")
         co.cell(r,5,f"=SUMIFS(PL_2026!$J$2:$J${NR},{PL_C},B{r})").number_format=EURF
-        co.cell(r,6,f'=SUMIFS(Tarif_2027!$H$2:$H${NRT},Tarif_2027!$K$2:$K${NRT},B{r},Tarif_2027!$L$2:$L${NRT},"<>ACHAT")').number_format=EURF
+        co.cell(r,6,f'=SUMIFS(Tarif_2027!$H$2:$H${NRT},Tarif_2027!$K$2:$K${NRT},B{r},Tarif_2027!$L$2:$L${NRT},"<>{SUP}")').number_format=EURF
         co.cell(r,7,f'=IF(E{r}=0,"",F{r}/E{r}-1)').number_format="0.0%"
         for cc in range(3,8): co.cell(r,cc).border=bot
         r+=1
@@ -190,6 +198,7 @@ for i,h in enumerate(tah):
 ta.row_dimensions[1].height=30
 for c,w in zip("ABCDEFGHIJK",(15,44,46,12,12,12,12,12,12,15,2)): ta.column_dimensions[c].width=w
 ta.column_dimensions["K"].hidden=True;ta.column_dimensions["L"].hidden=True
+if DDONLY:ta.column_dimensions["D"].hidden=True
 famcode={k:i+1 for i,k in enumerate(fams)};cnt={};rowmap={};tr_=2;prev_sec=None;prev_fam=None
 GROW={0:10,1:10,2:11,3:12,4:11}      # StandBy, Operating -> Location ; UC, Inspection -> Maintenance ; LIH -> LIH
 for i,x in enumerate(rows):
@@ -209,6 +218,8 @@ for i,x in enumerate(rows):
         for cc in range(1,11): ta.cell(tr_,cc).fill=fill(tint(col))
         c=ta.cell(tr_,1,x["fam"]);c.font=F(bold=True,color=NAVY);c.alignment=Alignment(indent=1);ta.row_dimensions[tr_].height=20;tr_+=1;prev_fam=x["fam"]
     r=tr_;rowmap[i]=r;ta.row_dimensions[r].height=18
+    if x.get("nofam"):
+        for cc in range(1,11): ta.cell(r,cc).fill=fill(tint(col,0.90))   # gamme DD : lignes teintées aux couleurs de la phase
     ta.cell(r,1,f"=PL_2026!A{pr}").font=F(color=GREYT)
     ta.cell(r,2,f'=IF(PL_2026!D{pr}="","",PL_2026!D{pr})');ta.cell(r,3,f'=IF(PL_2026!F{pr}="","",PL_2026!F{pr})').font=F(color=GREYT)
     ta.cell(r,2).alignment=Alignment(indent=1)
