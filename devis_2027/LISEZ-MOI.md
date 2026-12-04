@@ -47,7 +47,7 @@ Onglet 3, section « Options » : deux cases Oui/Non, « Non » par défaut. Sur
 Onglet 3, cellule « Montant du forfait retenu » : saisir un montant pour remplacer le calcul sans toucher aux lignes (le variance % par rapport au calcul est affiché). Vide = montant calculé.
 
 ## Incoterm aller / retour
-Onglet 1 : « Incoterm aller (ou unique) » et « Incoterm retour (si différent) ». Si les deux sont remplis, le devis affiche « Outbound / Return » (« Aller / Retour » en FR). Liste : EXW, FCA, DAP, DDP, FOB, CPT, CIP, CIF.
+Onglet 1 : choisis l'incoterm dans la liste (EXW, FCA, DAP, DDP, FOB, CPT, CIP, CIF), puis écris le lieu / puits / projet dans la case « Lieu / puits / projet » correspondante (aller, puis retour si différent). Le devis affiche par ex. « Aller : DAP Puits Lacq-12 · Retour : EXW Lons ». Retour vide = un seul incoterm.
 
 ## Conditions particulières
 Les 7 articles complets (période de location, usure et dommages, transport et retour, douane et frais annexes +15 %, retards, emballage, CGV) sont imprimés sur le devis FR et EN.

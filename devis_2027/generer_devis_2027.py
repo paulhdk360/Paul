@@ -27,7 +27,7 @@ thin = lambda c=LINE: Side(style='thin', color=c)
 LISTS = {
  'A': ('Contact Enedril', ['Fabien JACQUOT', 'Alexis ESTINES', 'Paul HYNDERICK', 'Céline CARDONA', 'Koen MONDELAERS', 'Luigi LIBERATORE']),
  'B': ('E-mail', ['fjacquot@enedril.fr', 'aestines@enedril.fr', 'phynderick@enedril.fr', 'ccardona@enedril.fr', 'kmondelaers@enedril.fr', 'lliberatore@enedril.fr']),
- 'D': ('Incoterm', ['EXW Lons', 'FCA Lons', 'DAP', 'DDP', 'FOB', 'CPT', 'CIP', 'CIF']),
+ 'D': ('Incoterm', ['EXW', 'FCA', 'DAP', 'DDP', 'FOB', 'CPT', 'CIP', 'CIF']),
  'E': ('Validité', ['15 jours / 15 days', '30 jours / 30 days', '60 jours / 60 days', '90 jours / 90 days']),
  'F': ('Règlement', ['30 jours date de facture / 30 days invoice date', '30 jours fin de mois / 30 days end of month', '45 jours fin de mois / 45 days end of month', 'À la commande / Upon order']),
  'G': ('Oui / Non', ['Oui', 'Non']),
@@ -263,17 +263,18 @@ def build_devis(USED, LANG):
         ws['F1'] = 'EXEMPLE · tarifs fictifs'; ws['F1'].font = font(11, True, 'FFFFFF'); ws['F1'].fill = fill(RED); ws['F1'].alignment = Alignment(horizontal='center', vertical='center')
     section(ws, 5, 2, 3, "L'AFFAIRE"); section(ws, 5, 5, 6, "L'OFFRE")
     for r, t in [(6, "N° d'offre"), (7, 'Date'), (8, 'Client'), (9, "À l'attention de"), (10, 'Puits / Chantier')]: label(ws, f'B{r}', t)
-    for r, t in [(6, 'Établi par'), (7, 'E-mail'), (8, 'Téléphone'), (9, "Validité de l'offre"), (10, 'Incoterm aller (ou unique)'), (11, 'Conditions de règlement'), (12, 'Facturation WE et jours fériés'), (13, 'Incoterm retour (si différent)')]: label(ws, f'E{r}', t)
+    for r, t in [(6, 'Établi par'), (7, 'E-mail'), (8, 'Téléphone'), (9, "Validité de l'offre"), (10, 'Incoterm aller (ou unique)'), (11, 'Conditions de règlement'), (12, 'Facturation WE et jours fériés'), (13, 'Incoterm retour (si différent)'), (14, 'Lieu / puits / projet aller'), (15, 'Lieu / puits / projet retour')]: label(ws, f'E{r}', t)
     for ref in ('C6', 'C8', 'C9', 'C10'): inp(ws, ref)
     inp(ws, 'C7', None, 'dd/mm/yyyy')
     inp(ws, 'F6'); dv_list(ws, 'F6', 'A', False)
     for r in (7, 8): ws[f'F{r}'].font = font(10.5, c=MUTED); ws[f'F{r}'].alignment = Alignment(vertical='center', indent=1); ws[f'F{r}'].border = Border(bottom=thin())
     ws['F7'] = '=IFERROR(VLOOKUP(F6,Listes!$A$2:$B$12,2,FALSE),"")'; ws['F8'] = '+33 (0)5 59 04 50 45'
-    for ref, col, v in (('F9', 'E', '15 jours / 15 days'), ('F10', 'D', 'EXW Lons'), ('F11', 'F', '30 jours date de facture / 30 days invoice date'), ('F12', 'G', 'Non')):
+    for ref, col, v in (('F9', 'E', '15 jours / 15 days'), ('F10', 'D', 'EXW'), ('F11', 'F', '30 jours date de facture / 30 days invoice date'), ('F12', 'G', 'Non')):
         inp(ws, ref, v); dv_list(ws, ref, col, col == 'G')
     inp(ws, 'F13'); dv_list(ws, 'F13', 'D', False)   # facultatif : laisser vide si l'incoterm est le même à l'aller et au retour
-    for r in range(6, 14): ws.row_dimensions[r].height = 22
-    ws['B16'] = '➜ Étape suivante : onglet « 2 Matériel »'; ws['B16'].font = font(11, True, BLUE)
+    inp(ws, 'F14', 'Lons' if not EXEMPLE else 'Puits Lacq-12'); inp(ws, 'F15')   # lieu nommé de l'incoterm (ville, puits, projet) ; retour vide = pas de lieu
+    for r in range(6, 16): ws.row_dimensions[r].height = 22
+    ws['B17'] = '➜ Étape suivante : onglet « 2 Matériel »'; ws['B17'].font = font(11, True, BLUE)
     if EXEMPLE:
         ws['C6'] = '26-OFF-0123'; ws['C7'] = datetime.date(2026, 10, 28); ws['C8'] = 'Geopetrol'; ws['C9'] = 'M. Dupont'; ws['C10'] = 'Puits Lacq-12 · CLU108'
         ws['F6'] = 'Paul HYNDERICK'
@@ -448,7 +449,7 @@ def build_devis(USED, LANG):
     GR = [(2, 3), (4, 7), (8, 10)]; a = lambda c: AF + c
     for r, items in [(5, [('client', '=' + a('$C$8')), ('offer', '=' + a('$C$6')), ('date', '=' + DT)]),
                      (7, [('attn', '=' + a('$C$9')), ('well', '=' + a('$C$10')), ('by', '=' + a('$F$6'))]),
-                     (9, [('inco', f'=IF({a("$F$13")}="",{a("$F$10")},{T("inco_out")}&" "&{a("$F$10")}&"   ·   "&{T("inco_ret")}&" "&{a("$F$13")})'), ('valid', '=' + a('$F$9')), ('mail', '=' + a('$F$7'))]),
+                     (9, [('inco', f'=IF({a("$F$13")}="",TRIM({a("$F$10")}&" "&{a("$F$14")}),{T("inco_out")}&" "&TRIM({a("$F$10")}&" "&{a("$F$14")})&"   ·   "&{T("inco_ret")}&" "&TRIM({a("$F$13")}&" "&{a("$F$15")}))'), ('valid', '=' + a('$F$9')), ('mail', '=' + a('$F$7'))]),
                      (11, [('pay', '=' + a('$F$11')), ('we', '=' + a('$F$12')), ('tel', '=' + a('$F$8'))])]:
         for (c1, c2), it in zip(GR, items):
             if it: info(r, c1, c2, it[0], it[1])
