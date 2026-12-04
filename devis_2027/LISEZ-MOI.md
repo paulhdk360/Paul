@@ -54,3 +54,6 @@ Les 7 articles complets (période de location, usure et dommages, transport et r
 
 ## Date et titre
 Le sous-titre « N° offre · date » gère une date saisie en texte ou en date, et l'absence de n° ou de date.
+
+## Conditions générales de livraison (fin du devis)
+Après la signature, le devis imprime les conditions générales de livraison ENEDRIL (v. janvier 2025, 29 articles) dans la langue du devis. Texte anglais = le PDF `public/cgv-enedril.pdf` ; texte français = traduction (à faire valider : l'article 13 indique que le texte français prévaut). Les textes sont dans `cgv_data.json` (lu par le générateur).
