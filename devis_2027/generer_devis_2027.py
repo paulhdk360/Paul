@@ -27,7 +27,7 @@ thin = lambda c=LINE: Side(style='thin', color=c)
 LISTS = {
  'A': ('Contact Enedril', ['Fabien JACQUOT', 'Alexis ESTINES', 'Paul HYNDERICK', 'Céline CARDONA', 'Koen MONDELAERS', 'Luigi LIBERATORE']),
  'B': ('E-mail', ['fjacquot@enedril.fr', 'aestines@enedril.fr', 'phynderick@enedril.fr', 'ccardona@enedril.fr', 'kmondelaers@enedril.fr', 'lliberatore@enedril.fr']),
- 'D': ('Incoterm', ['EXW Lons', 'FCA Lons', 'DAP', 'DDP', 'FOB']),
+ 'D': ('Incoterm', ['EXW Lons', 'FCA Lons', 'DAP', 'DDP', 'FOB', 'CPT', 'CIP', 'CIF']),
  'E': ('Validité', ['15 jours / 15 days', '30 jours / 30 days', '60 jours / 60 days', '90 jours / 90 days']),
  'F': ('Règlement', ['30 jours date de facture / 30 days invoice date', '30 jours fin de mois / 30 days end of month', '45 jours fin de mois / 45 days end of month', 'À la commande / Upon order']),
  'G': ('Oui / Non', ['Oui', 'Non']),
@@ -40,17 +40,25 @@ LISTS = {
  'Q': ('Test / Taille', ['Taille OK', 'Test OK', 'Taille + test OK', 'À contrôler']),
 }
 SOCIETE = "ENEDRIL · Z-Induspal · 3 Av. des Lacs · 64140 LONS (France) · SIRET 79464246200020 · TVA FR11794642462"
-COND_FR = ("La location s'entend depuis le jour de départ de la base d'origine jusqu'à son retour au même endroit.\n"
- "Le Wear Charge s'applique pour toute usure liée à un usage normal des équipements. En cas de dommages plus importants liés à un usage anormal, la valeur de remplacement sera facturée sur documentation.\n"
- "Charges additionnelles à prévoir pour le colisage d'outils destinés à une expédition en aérien ou maritime.\n"
- "Tous les transports effectués auprès d'un fournisseur pour la fourniture des équipements sont facturés au coût réel +15 % (idem pour les frais de douane, etc.).\n"
- "Conditions générales de vente disponibles sur demande ou sur notre site internet www.enedril.com")
-COND_EN = ("The rental is from the day of departure from the base of origin until its return to the same place.\n"
- "Wear Charge applies to all wear and tear related to normal use of equipment. In case of greater damage due to abnormal use, the replacement value will be charged based on supporting documentation.\n"
- "Additional charges may apply for packing tools intended for air or ocean shipment.\n"
- "All transport carried out through a supplier for the supply of equipment is invoiced at cost +15% (same for customs fees, etc.).\n"
- "General conditions of sale available upon request or on our website www.enedril.com")
-
+# Conditions particulières complètes (7 articles), reprises du devis 26-182-CH ; (titre, texte)
+CONDS_FR = [
+ ("1. Période de location", "La période de location débute le jour du départ des équipements de leur base d'origine et prend fin à leur retour effectif dans cette même base, y compris les périodes de transport, d'immobilisation et d'attente."),
+ ("2. Usure et dommages des équipements", "Les frais d'usure (Wear Charge) s'appliquent à toute usure résultant d'une utilisation normale des équipements.\nEn cas de dommages liés à une utilisation anormale, les frais de réparation ou la valeur de remplacement des équipements seront facturés au client sur présentation des justificatifs correspondants.\nToute perte, destruction ou détérioration irréparable des équipements, y compris les équipements perdus ou abandonnés dans le puits (LIH/DBR), sera facturée conformément aux tarifs prévus dans l'offre commerciale, selon les responsabilités contractuellement établies."),
+ ("3. Transport et retour des équipements", "Les modalités de transport aller et retour sont définies conformément aux Incoterms® 2020 et aux conditions précisées dans l'offre commerciale.\nLorsque le transport retour est à la charge du client, celui-ci est responsable de son organisation et des frais associés jusqu'à la base d'origine des équipements.\nLa location reste facturable jusqu'à la réception effective des équipements à leur base d'origine."),
+ ("4. Frais de douane et frais annexes", "Tous les frais liés aux opérations de transport, d'importation, d'exportation, de réexportation et de dédouanement, notamment les frais de transit, inspections et contrôles douaniers, manutention, magasinage, stockage, immobilisation, surestaries, ainsi que tous frais supplémentaires engagés par ENEDRIL et non expressément inclus dans l'offre commerciale, seront refacturés au client à leur coût réel majoré de 15 % au titre des frais de gestion et d'administration.\nLes droits et taxes non récupérables supportés par ENEDRIL seront également refacturés selon les mêmes modalités, sous réserve des dispositions légales applicables."),
+ ("5. Retards et immobilisations", "Tout retard lié au transport, aux formalités douanières, aux inspections ou à toute autre circonstance non imputable à ENEDRIL ne suspend pas la période de location ni la facturation correspondante.\nLes frais supplémentaires résultant de ces retards seront refacturés conformément aux conditions définies ci-dessus."),
+ ("6. Emballage et conditionnement", "Des frais supplémentaires pourront être appliqués pour tout emballage ou conditionnement spécifique des équipements, notamment dans le cadre d'expéditions aériennes ou maritimes."),
+ ("7. Conditions générales de vente", "Les conditions générales de vente d'ENEDRIL sont disponibles sur demande ou sur notre site internet : www.enedril.com."),
+]
+CONDS_EN = [
+ ("1. Rental period", "The rental period starts on the day the equipment leaves its base of origin and ends when it is actually returned to that same base, including periods of transport, immobilisation and waiting."),
+ ("2. Wear and damage to equipment", "Wear Charge applies to all wear resulting from normal use of the equipment.\nIn case of damage due to abnormal use, repair costs or the replacement value of the equipment will be charged to the customer on presentation of the corresponding supporting documents.\nAny loss, destruction or irreparable damage to the equipment, including equipment lost or abandoned in the well (LIH/DBR), will be invoiced in accordance with the rates stated in the commercial offer, according to the responsibilities established by contract."),
+ ("3. Transport and return of equipment", "Outbound and return transport terms are defined in accordance with Incoterms® 2020 and the conditions stated in the commercial offer.\nWhere return transport is the customer's responsibility, the customer is responsible for organising it and for the associated costs up to the equipment's base of origin.\nThe rental remains chargeable until the equipment is actually received at its base of origin."),
+ ("4. Customs and ancillary costs", "All costs related to transport, import, export, re-export and customs clearance operations, in particular forwarding fees, customs inspections and controls, handling, warehousing, storage, immobilisation, demurrage, as well as any additional costs incurred by ENEDRIL and not expressly included in the commercial offer, will be re-invoiced to the customer at actual cost plus 15% for management and administration fees.\nNon-recoverable duties and taxes borne by ENEDRIL will also be re-invoiced on the same terms, subject to applicable legal provisions."),
+ ("5. Delays and immobilisation", "Any delay related to transport, customs formalities, inspections or any other circumstance not attributable to ENEDRIL does not suspend the rental period or the corresponding invoicing.\nAdditional costs resulting from such delays will be re-invoiced in accordance with the conditions defined above."),
+ ("6. Packing and packaging", "Additional charges may apply for any specific packing or packaging of the equipment, in particular for air or sea shipments."),
+ ("7. General conditions of sale", "ENEDRIL's general conditions of sale are available on request or on our website: www.enedril.com."),
+]
 # ------------------------------------------------------------------ aides
 def new_sheet(wb, title, tab, first=False):
     ws = wb.active if first else wb.create_sheet(); ws.title = title
@@ -232,11 +240,12 @@ def build_devis(USED, LANG):
      'tr_dem': ('Transport DEMOB (chantier → Lons)', 'Transport DEMOB (site → Lons)'), 'free': ('Option', 'Option'), 'forfait': ('Forfait', 'Lump sum'),
      'at_cost': ('au coût réel +15 %', 'at cost +15%'), 'tr_note': ('Transport organisé par Enedril', 'Transport organised by Enedril'),
      'ht': ('€ HT', '€ excl. VAT'), 'calc_det': ('j stand-by + %s j opérations + utilisations de charge (UC)', 'stand-by days + %s operation days + utilisation charges (UC)'),
-     'sec_cond': ('CONDITIONS PARTICULIÈRES', 'SPECIFIC CONDITIONS'), 'cond': (COND_FR, COND_EN),
+     'sec_cond': ('CONDITIONS PARTICULIÈRES', 'SPECIFIC CONDITIONS'), 'inco_out': ('Aller :', 'Outbound:'), 'inco_ret': ('Retour :', 'Return:'),
      'accept': ('BON POUR ACCORD', 'ACCEPTED BY'), 'sig_name': ('Nom et qualité', 'Name and title'), 'sig_date': ('Date', 'Date'), 'sig_sig': ('Signature et cachet', 'Signature and stamp'),
      'lump': ('forfait', 'lump sum'), 'days': ('JOURS', 'DAYS'), 'in_tight': ('serrage compris', 'make-up included'), 'in_tr': ('transport compris', 'transport included'), 'in_both': ('serrage et transport compris', 'make-up and transport included'),
      'sec_tight': ('SERRAGE · TONG & MAKE-UP', 'TONG & MAKE-UP SERVICE'), 'sec_tr': ('TRANSPORT', 'TRANSPORT'), 'sec_op': ('OPÉRATEURS', 'OPERATORS'),
     }
+    for i, ((tf, xf), (te, xe)) in enumerate(zip(CONDS_FR, CONDS_EN), 1): TXT[f'c{i}t'] = (tf, te); TXT[f'c{i}'] = (xf, xe)
     wsX['A1'], wsX['B1'], wsX['C1'] = 'Clé', 'Français', 'English'
     for c in 'ABC': wsX[f'{c}1'].font = font(9, True, 'FFFFFF'); wsX[f'{c}1'].fill = fill(NAVY)
     for i, (k, (fr, en)) in enumerate(TXT.items(), start=2):
@@ -254,7 +263,7 @@ def build_devis(USED, LANG):
         ws['F1'] = 'EXEMPLE · tarifs fictifs'; ws['F1'].font = font(11, True, 'FFFFFF'); ws['F1'].fill = fill(RED); ws['F1'].alignment = Alignment(horizontal='center', vertical='center')
     section(ws, 5, 2, 3, "L'AFFAIRE"); section(ws, 5, 5, 6, "L'OFFRE")
     for r, t in [(6, "N° d'offre"), (7, 'Date'), (8, 'Client'), (9, "À l'attention de"), (10, 'Puits / Chantier')]: label(ws, f'B{r}', t)
-    for r, t in [(6, 'Établi par'), (7, 'E-mail'), (8, 'Téléphone'), (9, "Validité de l'offre"), (10, 'Incoterm'), (11, 'Conditions de règlement'), (12, 'Facturation WE et jours fériés')]: label(ws, f'E{r}', t)
+    for r, t in [(6, 'Établi par'), (7, 'E-mail'), (8, 'Téléphone'), (9, "Validité de l'offre"), (10, 'Incoterm aller (ou unique)'), (11, 'Conditions de règlement'), (12, 'Facturation WE et jours fériés'), (13, 'Incoterm retour (si différent)')]: label(ws, f'E{r}', t)
     for ref in ('C6', 'C8', 'C9', 'C10'): inp(ws, ref)
     inp(ws, 'C7', None, 'dd/mm/yyyy')
     inp(ws, 'F6'); dv_list(ws, 'F6', 'A', False)
@@ -262,6 +271,7 @@ def build_devis(USED, LANG):
     ws['F7'] = '=IFERROR(VLOOKUP(F6,Listes!$A$2:$B$12,2,FALSE),"")'; ws['F8'] = '+33 (0)5 59 04 50 45'
     for ref, col, v in (('F9', 'E', '15 jours / 15 days'), ('F10', 'D', 'EXW Lons'), ('F11', 'F', '30 jours date de facture / 30 days invoice date'), ('F12', 'G', 'Non')):
         inp(ws, ref, v); dv_list(ws, ref, col, col == 'G')
+    inp(ws, 'F13'); dv_list(ws, 'F13', 'D', False)   # facultatif : laisser vide si l'incoterm est le même à l'aller et au retour
     for r in range(6, 14): ws.row_dimensions[r].height = 22
     ws['B16'] = '➜ Étape suivante : onglet « 2 Matériel »'; ws['B16'].font = font(11, True, BLUE)
     if EXEMPLE:
@@ -333,24 +343,38 @@ def build_devis(USED, LANG):
     optrow(10, '🚚  Transport DEMOB', 'Oui', 'Coût réel +15 %', 'M', True)
     section(ws, 12, 2, 8, '📦  FORFAIT · bandeau final du devis, avec son coût')
     optrow(13, 'Forfait', 'Non', CALC, 'N', True)
-    ws['H13'] = (f'=IF(C13="Oui",IF(G13="{CALC}",IF(F13<>"",F13,C17+IF(AND(C19="Oui",C8="Oui"),H8,0)+IF(C20="Oui",IF(C9="Oui",H9,0)+IF(C10="Oui",H10,0),0)),N(E13)*N(F13)),0)')
+    ws['H13'] = f'=IF(C13="Oui",IF(C22<>"",C22,IF(G13="{CALC}",IF(F13<>"",F13,C21),N(E13)*N(F13))),0)'
     label(ws, 'B14', 'Périmètre affiché sous le forfait'); inp(ws, 'D14'); ws.merge_cells('D14:H14'); ws.row_dimensions[14].height = 30
     label(ws, 'B15', 'Forfait calculé · jours de stand-by (S)'); inp(ws, 'C15', 3, '0', 'center')
     label(ws, 'B16', 'Forfait calculé · jours d’opérations (O)'); inp(ws, 'C16', 2, '0', 'center')
     label(ws, 'B17', 'Montant calculé des lignes « Inclus au forfait »'); ws['C17'] = f'=SUM({MT}$N${M1}:$N${M2})'
     ws['C17'].number_format = '#,##0.00 "€"'; ws['C17'].font = font(10.5, True); ws['C17'].alignment = Alignment(horizontal='center', vertical='center')
     ws['D15'] = ('Forfait habituel : 3 jours de stand-by + 2 jours d’opérations + toutes les utilisations de charge (UC), sur les lignes « Inclus au forfait » de l’onglet 2. '
-                 'Laisser « Prix € » vide pour utiliser ce calcul (plus serrage et transport si cochés), ou saisir un prix pour le remplacer. Qté sert pour le mode « par jour » (nombre de jours).')
+                 'Laisser « Montant du forfait retenu » (ligne 22) vide pour utiliser ce calcul (plus serrage et transport si cochés), ou y saisir le montant à facturer. Qté sert pour le mode « par jour » (nombre de jours).')
     ws['D15'].font = font(9, i=True, c=MUTED); ws['D15'].alignment = Alignment(wrap_text=True, vertical='top', indent=1); ws.merge_cells('D15:H17')
     for r, t, v, note in [(18, 'Afficher les prix des lignes du forfait sur le devis', 'Non', 'Oui : chaque ligne garde ses tarifs ; Non : « incl. ». Dans les deux cas le prix final du forfait apparaît dans le bandeau.'),
                           (19, 'Inclure le serrage dans le forfait', 'Oui', 'Le prix du serrage s’ajoute au montant calculé du forfait.'),
                           (20, 'Inclure le transport dans le forfait', 'Oui', 'Le transport MOB et DEMOB (s’ils ont un prix forfaitaire) s’ajoute au montant calculé.')]:
         label(ws, f'B{r}', t); inp(ws, f'C{r}', v, None, 'center'); dv_list(ws, f'C{r}', 'G'); ws.row_dimensions[r].height = 22
         ws[f'D{r}'] = note; ws[f'D{r}'].font = font(9, i=True, c=MUTED); ws[f'D{r}'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells(f'D{r}:H{r}')
-    ws['B22'] = 'Rappels'; ws['B22'].font = font(10, True, BLUE)
+    label(ws, 'B21', 'Montant calculé du forfait (lignes + serrage + transport)')
+    ws['C21'] = 'C17+IF(AND(C19="Oui",C8="Oui"),H8,0)+IF(C20="Oui",IF(C9="Oui",H9,0)+IF(C10="Oui",H10,0),0)'; ws['C21'] = '=' + ws['C21'].value
+    ws['C21'].number_format = '#,##0.00 "€"'; ws['C21'].font = font(10.5, True); ws['C21'].alignment = Alignment(horizontal='center', vertical='center')
+    label(ws, 'B22', 'Montant du forfait retenu : saisir pour remplacer le calcul'); inp(ws, 'C22', None, '#,##0.00', 'center'); ws['C22'].font = font(11, True, BLUE)
+    ws['D22'] = 'Laisser vide = montant calculé. Saisir un montant (remise, prix négocié) : les lignes de calcul et leurs tarifs ne changent pas, seul le montant du forfait facturé change.'
+    ws['D22'].font = font(9, i=True, c=MUTED); ws['D22'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells('D22:H22'); ws.row_dimensions[22].height = 30
+    label(ws, 'B23', 'Écart du montant retenu par rapport au calcul'); ws['C23'] = '=IF(OR(C22="",C21=0),"",C22/C21-1)'; ws['C23'].number_format = '0.0%'; ws['C23'].font = font(10, c=MUTED); ws['C23'].alignment = Alignment(horizontal='center', vertical='center')
+    section(ws, 25, 2, 8, '📑  COLONNES FACULTATIVES DU DEVIS')
+    for r, t, note in [(26, 'Colonne Inspection (€ / item)', 'Oui : la colonne Inspection s\'affiche sur le devis (valeurs saisies ligne par ligne dans l\'onglet 2).'),
+                       (27, 'Colonne Restocking charge (€)', 'Oui : la colonne Restocking s\'affiche sur le devis (valeurs saisies ligne par ligne dans l\'onglet 2).')]:
+        label(ws, f'B{r}', t); inp(ws, f'C{r}', 'Non', None, 'center'); dv_list(ws, f'C{r}', 'G'); ws.row_dimensions[r].height = 22
+        ws[f'D{r}'] = note; ws[f'D{r}'].font = font(9, i=True, c=MUTED); ws[f'D{r}'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells(f'D{r}:H{r}')
+    ws['D28'] = 'Puis, sur l\'onglet 4 Devis, cliquer sur le [+] au-dessus des colonnes (ou sélectionner H:K, clic droit > Afficher) : par défaut les deux colonnes sont repliées.'
+    ws['D28'].font = font(9, i=True, c=RED); ws['D28'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells('D28:H28'); ws.row_dimensions[28].height = 28
+    ws['B30'] = 'Rappels'; ws['B30'].font = font(10, True, BLUE)
     for i, t in enumerate(["Transport « Coût réel +15 % » : aucun montant affiché. Choisir « Forfait » pour imposer un prix.",
                            "Lignes couvertes par le forfait : mettre « Oui » dans « Inclus au forfait » (onglet 2). Elles s’affichent « incl. » sur le devis."]):
-        ws[f'B{23+i}'] = t; ws[f'B{23+i}'].font = font(9.5, c=MUTED)
+        ws[f'B{31+i}'] = t; ws[f'B{31+i}'].font = font(9.5, c=MUTED)
     if EXEMPLE:
         ws['C6'] = 'Oui'; ws['F6'] = 750; ws['C7'] = 'Oui'; ws['F7'] = 300; ws['C8'] = 'Oui'; ws['E8'] = 4; ws['F8'] = 180
         ws['C13'] = 'Oui'; ws['D14'] = 'Location du stabilisateur et des 3 XO'
@@ -371,7 +395,9 @@ def build_devis(USED, LANG):
         wsF[f'E{r}'] = f'=IF(C{r}="BAN",UPPER({MT}$C{m}),IF(C{r}="ITM",{MT}$C{m}&IF({forfd},"  ·  "&{T("incl_long")},""),""))'
         wsF[f'F{r}'] = f'=IF(C{r}="ITM",{MT}$L{m},"")'
         for col, mc in zip('GHIJKL', 'EFGHIJ'):
-            wsF[f'{col}{r}'] = f'=IF(C{r}="ITM",IF({forf},{T("incl")},IF({MT}${mc}{m}="","",{MT}${mc}{m})),"")'
+            core = f'IF({forf},{T("incl")},IF({MT}${mc}{m}="","",{MT}${mc}{m}))'
+            if col in 'KL': core = f'IF({OP}$C${26 if col == "K" else 27}<>"Oui","",{core})'      # colonnes facultatives (onglet 3)
+            wsF[f'{col}{r}'] = f'=IF(C{r}="ITM",{core},"")'
     def f_head(r, flag, hkey):
         wsF[f'A{r}'] = f'=IF({flag},1,0)'; wsF[f'B{r}'] = f'=IF(A{r}=1,COUNTIF(A$2:A{r},1),"")'; wsF[f'C{r}'] = f'=IF(A{r}=1,"HDR","")'
         wsF[f'E{r}'] = f'={T(hkey)}'; wsF[f'F{r}'] = f'={T("h_qty")}'; wsF[f'G{r}'] = f'={T("h_unit")}'; wsF[f'H{r}'] = f'={T("h_pu")}'; wsF[f'I{r}'] = f'={T("h_tot")}'
@@ -408,7 +434,8 @@ def build_devis(USED, LANG):
     ws.row_dimensions[1].height = 34; ws.row_dimensions[2].height = 22; ws.row_dimensions[3].height = 5
     img = XLImage(LOGO); img.width, img.height = 140, 32; ws.add_image(img, 'B1')
     ws.merge_cells('D1:J1'); ws['D1'] = '=' + T('title'); ws['D1'].font = font(14, True, 'FFFFFF'); ws['D1'].alignment = Alignment(horizontal='right', vertical='center')
-    ws.merge_cells('D2:J2'); ws['D2'] = f'="N° "&{AF}$C$6&"   ·   "&IF({AF}$C$7="","",TEXT(DAY({AF}$C$7),"00")&"/"&TEXT(MONTH({AF}$C$7),"00")&"/"&YEAR({AF}$C$7))'
+    ws.merge_cells('D2:J2'); DT = f'IF({AF}$C$7="","",IF(ISNUMBER({AF}$C$7),TEXT(DAY({AF}$C$7),"00")&"/"&TEXT(MONTH({AF}$C$7),"00")&"/"&YEAR({AF}$C$7),{AF}$C$7&""))'   # date saisie en vraie date ou en texte
+    ws['D2'] = f'=IF({AF}$C$6="","","N° "&{AF}$C$6)&IF(AND({AF}$C$6<>"",{AF}$C$7<>"")," · ","")&{DT}'
     ws['D2'].font = font(11, c='9FD8F5'); ws['D2'].alignment = Alignment(horizontal='right', vertical='center')
     ws.row_dimensions[4].height = 8
     txt0 = lambda f: f'=""&{f[1:]}' if f.count('!') == 1 and '&' not in f and 'IF(' not in f else f
@@ -419,9 +446,9 @@ def build_devis(USED, LANG):
         y.value = txt0(formula); y.font = font(10.5, True); y.alignment = Alignment(vertical='top', indent=1, wrap_text=True)
         for k in range(c1, c2 + 1): ws.cell(r+1, k).border = Border(bottom=thin())
     GR = [(2, 3), (4, 7), (8, 10)]; a = lambda c: AF + c
-    for r, items in [(5, [('client', '=' + a('$C$8')), ('offer', '=' + a('$C$6')), ('date', f'=IF({a("$C$7")}="","",TEXT(DAY({a("$C$7")}),"00")&"/"&TEXT(MONTH({a("$C$7")}),"00")&"/"&YEAR({a("$C$7")}))')]),
+    for r, items in [(5, [('client', '=' + a('$C$8')), ('offer', '=' + a('$C$6')), ('date', '=' + DT)]),
                      (7, [('attn', '=' + a('$C$9')), ('well', '=' + a('$C$10')), ('by', '=' + a('$F$6'))]),
-                     (9, [('inco', '=' + a('$F$10')), ('valid', '=' + a('$F$9')), ('mail', '=' + a('$F$7'))]),
+                     (9, [('inco', f'=IF({a("$F$13")}="",{a("$F$10")},{T("inco_out")}&" "&{a("$F$10")}&"   ·   "&{T("inco_ret")}&" "&{a("$F$13")})'), ('valid', '=' + a('$F$9')), ('mail', '=' + a('$F$7'))]),
                      (11, [('pay', '=' + a('$F$11')), ('we', '=' + a('$F$12')), ('tel', '=' + a('$F$8'))])]:
         for (c1, c2), it in zip(GR, items):
             if it: info(r, c1, c2, it[0], it[1])
@@ -435,7 +462,7 @@ def build_devis(USED, LANG):
     dsec(14, 'sec_eq')
     ws['K14'] = None
     for k, col in [('h_n', 'B'), ('h_desc', 'C'), ('h_qty', 'D'), ('h_s', 'E'), ('h_o', 'F'), ('h_uc', 'G'), ('h_lih', 'H'), ('h_insp', 'I'), ('h_rest', 'J')]:
-        c = ws[f'{col}15']; c.value = '=' + T(k); c.font = font(7.5, True, NAVY); c.fill = fill('DCE8F5')
+        c = ws[f'{col}15']; c.value = '=' + T(k) if col not in 'IJ' else f'=IF({OP}$C${26 if col == "I" else 27}="Oui",{T(k)},"")'; c.font = font(7.5, True, NAVY); c.fill = fill('DCE8F5')
         c.alignment = Alignment(horizontal='center' if col != 'C' else 'left', vertical='center', wrap_text=True, indent=1 if col == 'C' else 0)
     ws.row_dimensions[15].height = 46
     D1, SCAP, SVIS = 16, 112, 26
@@ -456,7 +483,8 @@ def build_devis(USED, LANG):
     for cid in range(13):
         ws.auto_filter.filterColumn.append(FilterColumn(colId=cid, hiddenButton=True, showButton=False, customFilters=CustomFilters(customFilter=[CustomFilter(operator='greaterThan', val='0')]) if cid == 10 else None))
     for i in range(USED, SCAP): ws.row_dimensions[D1 + i].hidden = True
-    ws.merge_cells('B13:J13'); ws['B13'] = f'=IF(SUBTOTAL(103,B{D1}:B{LAST})<>SUM(N{D1}:N{LAST}),"⚠  Appuyer sur Ctrl + Alt + L pour mettre à jour les lignes du devis (matériel ou options modifiés).","")'
+    ws.merge_cells('B13:J13'); ws['B13'] = (f'=IF(SUBTOTAL(103,B{D1}:B{LAST})<>SUM(N{D1}:N{LAST}),"⚠  Appuyer sur Ctrl + Alt + L pour mettre à jour les lignes du devis (matériel ou options modifiés).",'
+                 f'IF(AND(OR({OP}$C$26="Oui",{OP}$C$27="Oui"),CELL("width",I15)=0),"⚠  Colonnes Inspection / Restocking repliées : cliquer sur le [+] au-dessus des colonnes pour les afficher.",""))')
     ws['B13'].font = font(9, True, RED); ws['B13'].alignment = Alignment(indent=1, vertical='center'); ws.row_dimensions[13].height = 14
     cf = ws.conditional_formatting
     cf.add(rng, FormulaRule(formula=[f'OR($M{D1}="BAN",$M{D1}="FB")'], fill=fill(NAVY), font=Font(name=F, bold=True, color='FFFFFF'), stopIfTrue=True))
@@ -470,7 +498,14 @@ def build_devis(USED, LANG):
     ws.row_dimensions[LAST + 1].height = 22; ws.row_dimensions[LAST + 2].height = 22
     dsec(r4, 'sec_cond')
     rr = r4 + 1
-    ws.merge_cells(f'B{rr}:J{rr}'); ws[f'B{rr}'] = '=' + T('cond'); ws[f'B{rr}'].font = font(8.5, c=MUTED); ws[f'B{rr}'].alignment = Alignment(wrap_text=True, vertical='top', indent=1); ws.row_dimensions[rr].height = 92
+    for i, ((tf, xf), (te, xe)) in enumerate(zip(CONDS_FR, CONDS_EN), 1):
+        ws.merge_cells(f'B{rr}:J{rr}'); ws[f'B{rr}'] = '=' + T(f'c{i}t'); ws[f'B{rr}'].font = font(8.5, True, NAVY); ws[f'B{rr}'].alignment = Alignment(vertical='bottom', indent=1); ws.row_dimensions[rr].height = 14
+        rr += 1
+        ws.merge_cells(f'B{rr}:J{rr}'); ws[f'B{rr}'] = '=' + T(f'c{i}'); ws[f'B{rr}'].font = font(8, c=MUTED); ws[f'B{rr}'].alignment = Alignment(wrap_text=True, vertical='top', indent=1)
+        nl = sum(-(-len(p) // 118) for p in max(xf, xe, key=len).split('\n'))      # lignes estimées (colonnes I:J masquées = cas le plus étroit)
+        ws.row_dimensions[rr].height = 11.2 * nl + 3
+        rr += 1
+    r4 = rr - 2
     ws.row_dimensions[r4 + 2].height = 10
     r5 = r4 + 3
     ws.merge_cells(f'B{r5}:J{r5}'); ws[f'B{r5}'] = '=' + T('accept'); ws[f'B{r5}'].font = font(9, True, NAVY); ws[f'B{r5}'].alignment = Alignment(indent=1)
@@ -483,6 +518,7 @@ def build_devis(USED, LANG):
     rf = r5 + 6
     ws.merge_cells(f'B{rf}:J{rf}'); ws[f'B{rf}'] = SOCIETE; ws[f'B{rf}'].font = font(7.5, c=MUTED); ws[f'B{rf}'].alignment = Alignment(horizontal='center', wrap_text=True); ws.row_dimensions[rf].height = 26
     ws.column_dimensions['L'].hidden = True; ws.column_dimensions['M'].hidden = True
+    ws.column_dimensions.group('I', 'J', outline_level=1, hidden=True)      # colonnes Inspection / Restocking repliées par défaut ([+] pour les afficher)
     page(ws, 'portrait', 0, f'A1:K{rf}'); ws.print_options.horizontalCentered = True
     ws.page_margins.left = ws.page_margins.right = .35; ws.page_margins.top = .4; ws.page_margins.bottom = .5
     ws.oddFooter.center.text = 'Enedril · Devis &P / &N'; ws.oddFooter.center.size = 8

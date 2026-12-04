@@ -39,3 +39,18 @@ Deux fichiers : `_FR` et `_EN`. Pour basculer un fichier de langue, mettre 1 (fr
 ## Tool list : mise à jour des lignes
 Comme pour le devis, les lignes vides de la tool list sont masquées par un filtre : après avoir collé le matériel, appuyer sur **Ctrl + Alt + L** (Données > Réappliquer) pour afficher toutes les lignes. Un message rouge le rappelle quand c'est nécessaire.
 La tool list contient : préparée par et validée par en haut, les items avec leurs relevés (la référence et le numéro de série s'écrivent à la main, en gros), le nombre de serrages effectués, puis le colisage de l'ensemble des items (type, dimensions, poids, volume).
+
+## Options Inspection et Restocking (colonnes facultatives)
+Onglet 3, section « Options » : deux cases Oui/Non, « Non » par défaut. Sur Oui, la colonne correspondante (Inspection par pièce / Restocking charge) apparaît sur le devis. Sur Non, elle n'existe pas dans le calcul ni à l'impression. Sur le devis, les colonnes I:J sont groupées : clique sur [+] au-dessus pour les afficher dans Excel.
+
+## Montant du forfait retenu
+Onglet 3, cellule « Montant du forfait retenu » : saisir un montant pour remplacer le calcul sans toucher aux lignes (le variance % par rapport au calcul est affiché). Vide = montant calculé.
+
+## Incoterm aller / retour
+Onglet 1 : « Incoterm aller (ou unique) » et « Incoterm retour (si différent) ». Si les deux sont remplis, le devis affiche « Outbound / Return » (« Aller / Retour » en FR). Liste : EXW, FCA, DAP, DDP, FOB, CPT, CIP, CIF.
+
+## Conditions particulières
+Les 7 articles complets (période de location, usure et dommages, transport et retour, douane et frais annexes +15 %, retards, emballage, CGV) sont imprimés sur le devis FR et EN.
+
+## Date et titre
+Le sous-titre « N° offre · date » gère une date saisie en texte ou en date, et l'absence de n° ou de date.
