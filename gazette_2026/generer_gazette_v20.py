@@ -168,16 +168,16 @@ for i,(t_,e) in enumerate(top):
 foot(s,6)
 # 7 commerciales
 s=page('05','NEWS COMMERCIALES','LES NEWS\nCOMMERCIALES',"Une année d'échanges nourris avec nos clients, en France comme à l'international, avec la location comme moteur.",True)
-stat(s,44,240,161,118,'199','demandes de devis',WHITE,BLUE,GREY);stat(s,217,240,161,118,'54','commandes remportées',WHITE,BLUE,GREY);stat(s,390,240,161,118,'27 %','de devis transformés',CYAN,WHITE,WHITE)
-txt(s,44,370,507,30,"Au 25 novembre : 80 devis en attente, 7 perdus, 35 annulés. Le délai moyen d'envoi d'un devis est de 5,5 jours.",10.5,LIGHT,BODY,line=14)
+stat(s,44,240,161,118,'181','devis envoyés',WHITE,BLUE,GREY);stat(s,217,240,161,118,'56','commandes remportées',WHITE,BLUE,GREY);stat(s,390,240,161,118,'31 %','de devis transformés',CYAN,WHITE,WHITE)
+txt(s,44,370,507,30,"Au 4 décembre : 208 demandes reçues, 84 devis en attente, 8 perdus, 35 annulés. Le délai moyen d'envoi d'un devis est de 5,6 jours.",10.5,LIGHT,BODY,line=14)
 rr(s,44,400,300,192,WHITE);D(s,60,408,260,26,'NOUS Y ÉTIONS',24,BLUE)
 sal=[('GeoTHERM','Offenburg, Allemagne · février'),('Geodays','Pau, France · juin'),('GEOFLUID','Piacenza, Italie · 9 octobre'),('Rencontres franco-suisses de la géothermie','Berne, Suisse · novembre'),('ADIPEC','Abu Dhabi · 2-5 novembre')]
 for i,(a,b) in enumerate(sal):
     y=440+i*29;circ(s,60,y+6,10,RED);D(s,78,y-3,262,24,a.upper(),18 if len(a)<20 else 12.5,BLUE);txt(s,78,y+17,200,12,b,8.5,GREY,BODY)
 rr(s,356,400,195,192,CYAN);D(s,372,408,170,40,"D'OÙ VIENNENT\nLES DEMANDES",14,WHITE,line=15)
-for i,(p,n) in enumerate([('France',99),('Allemagne',25),('Norvège',18),('Cameroun',12),('Italie',6)]):
-    y=452+i*27;txt(s,372,y,70,12,p,9.5,WHITE,BODYB);ww=max(6,int(80*n/99));rr(s,372,y+14,ww,8,WHITE,4);txt(s,376+ww,y+11,30,12,str(n),9,WHITE,BODYB)
-txt(s,44,602,507,44,["78 % de location, 22 % de vente, 24 pays et 66 clients et prospects."],11.5,WHITE,BODYB,line=16)
+for i,(p,n) in enumerate([('France',101),('Allemagne',26),('Norvège',20),('Cameroun',13),('Suisse',7)]):
+    y=452+i*27;txt(s,372,y,70,12,p,9.5,WHITE,BODYB);ww=max(6,int(80*n/101));rr(s,372,y+14,ww,8,WHITE,4);txt(s,376+ww,y+11,30,12,str(n),9,WHITE,BODYB)
+txt(s,44,602,507,44,["79 % de location, 21 % de vente, 24 pays et 66 clients et prospects."],11.5,WHITE,BODYB,line=16)
 photo(s,'66',44,654,163,112,.5,.42,cap='Geodays, Pau · juin',capc=WHITE)
 photo(s,'67',216,654,163,112,.5,.40,cap='GeoTHERM, Offenburg · février',capc=WHITE)
 photo(s,'68',388,654,163,112,.5,.5,cap='Rencontres franco-suisses, Berne · nov.',capc=WHITE)

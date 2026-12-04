@@ -20,3 +20,8 @@
 - **Puits / rig** : colonne après le contact. **Prestation** : Rental ou Sales. Indicateurs « % Rental » et « % Sales » (part des devis) à droite des indicateurs.
 
 - **BL multiples** : colonne « Nb BL » (nombre de BL de l'affaire, mise à jour par les scripts ou à la main) ; liens BL 1 à BL 8 affichés selon ce nombre. Un seul service ticket par affaire (colonne « Service ticket »).
+
+## Version simplifiée (décembre 2026)
+- Colonnes **Incoterm** retirées (pas de dates de départ / retour : seules restent la date de demande et la date d'envoi, qui servent au délai et au nombre de devis faits). 29 colonnes, dont 11 de liens.
+- Colonnes regroupées par bandeau de couleur : DEMANDE (marine), CLIENT (bleu), AFFAIRE (ciel), SUIVI (ambre), DOCUMENTS (vert). Indicateurs colorés : gagnés en vert, perdus en rouge clair, en attente et à relancer en ambre, taux de transformation en bleu plein. Prestation et prospect colorés, une ligne sur deux en bleu très clair.
+- `python3 generer_chrono.py <dossier> vide` génère le fichier sans les lignes d'exemple.
