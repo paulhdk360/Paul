@@ -152,14 +152,14 @@ photo(s,'69',216,606,335,130,.5,.5,cap='Movember')
 foot(s,5)
 # 6 marketing
 s=page('04','NEWS MARKETING','LES NEWS\nMARKETING',"LinkedIn reste notre vitrine : 2026 a fait grandir la communauté d'Enedril, avec des temps forts liés aux salons et à nos outils.")
-rr(s,44,240,507,130,BLUE);D(s,60,240,260,100,'4 892',92,WHITE,line=92);txt(s,62,330,200,12,'ABONNÉS LINKEDIN',8.5,LIGHT,BODYB)
-D(s,300,248,240,70,'+1 149',58,CYAN,PP_ALIGN.RIGHT);txt(s,330,310,210,12,'ABONNÉS GAGNÉS EN 2026',8.5,LIGHT,BODYB,False,PP_ALIGN.RIGHT)
+rr(s,44,240,507,130,BLUE);D(s,60,240,260,100,'4 920',92,WHITE,line=92);txt(s,62,330,200,12,'ABONNÉS LINKEDIN',8.5,LIGHT,BODYB)
+D(s,300,248,240,70,'+1 177',58,CYAN,PP_ALIGN.RIGHT);txt(s,330,310,210,12,'ABONNÉS GAGNÉS EN 2026',8.5,LIGHT,BODYB,False,PP_ALIGN.RIGHT)
 txt(s,62,348,480,14,"98 % de l'objectif de 5 000 · 21 posts · 261 384 impressions · 11 067 interactions",10,WHITE,BODYB)
 rr(s,44,382,507,190,PALE);D(s,60,392,300,22,'NOUVEAUX ABONNÉS PAR MOIS',16,BLUE)
-vals=[47,91,124,142,125,68,70,23,68,131,260];mm=['J','F','M','A','M','J','J','A','S','O','N'];base=548;sc=100/260
+vals=[47,91,124,142,125,68,70,23,68,131,260,28];mm=['J','F','M','A','M','J','J','A','S','O','N','D'];base=548;sc=100/260
 for i,v in enumerate(vals):
-    x=62+i*23;hh=v*sc;rr(s,x,base-hh,16,hh,CYAN if i<10 else RED,4);txt(s,x-6,base+3,28,10,mm[i],8,GREY,BODY,False,PP_ALIGN.CENTER);txt(s,x-8,base-hh-12,32,11,str(v),8,NAVY,BODYB,False,PP_ALIGN.CENTER)
-body(s,330,420,205,["Novembre est le meilleur mois de l'année : 260 nouveaux abonnés. Le post sur le DTU y a largement contribué, avec 86 539 impressions et 39 129 vues vidéo."],10.5)
+    x=62+i*23;hh=v*sc;rr(s,x,base-hh,16,hh,RED if i==10 else CYAN,4);txt(s,x-6,base+3,28,10,mm[i],8,GREY,BODY,False,PP_ALIGN.CENTER);txt(s,x-8,base-hh-12,32,11,str(v),8,NAVY,BODYB,False,PP_ALIGN.CENTER)
+body(s,352,420,190,["Novembre est le meilleur mois de l'année : 260 nouveaux abonnés. Le post sur le DTU y a largement contribué, avec 86 539 impressions et 39 129 vues vidéo."],10.5)
 rr(s,44,584,507,208,WHITE,18);D(s,60,592,400,22,'LES 5 POSTS QUI ONT LE PLUS RÉAGI',16,BLUE)
 top=[('Performance Kem One',2196),('DTU',1449),('Teambuilding',1251),('Enedril au GeoTHERM',1211),('Junk Mill GMX 10',955)]
 for i,(t_,e) in enumerate(top):
@@ -168,7 +168,7 @@ for i,(t_,e) in enumerate(top):
 foot(s,6)
 # 7 commerciales
 s=page('05','NEWS COMMERCIALES','LES NEWS\nCOMMERCIALES',"Une année d'échanges nourris avec nos clients, en France comme à l'international, avec la location comme moteur.",True)
-stat(s,44,240,161,118,'181','devis envoyés',WHITE,BLUE,GREY);stat(s,217,240,161,118,'56','commandes remportées',WHITE,BLUE,GREY);stat(s,390,240,161,118,'31 %','de devis transformés',CYAN,WHITE,WHITE)
+stat(s,44,240,161,118,'205','devis envoyés',WHITE,BLUE,GREY);stat(s,217,240,161,118,'56','commandes remportées',WHITE,BLUE,GREY);stat(s,390,240,161,118,'27 %','de devis transformés',CYAN,WHITE,WHITE)
 txt(s,44,370,507,30,"Au 4 décembre : 208 demandes reçues, 84 devis en attente, 8 perdus, 35 annulés. Le délai moyen d'envoi d'un devis est de 5,6 jours.",10.5,LIGHT,BODY,line=14)
 rr(s,44,400,300,192,WHITE);D(s,60,408,260,26,'NOUS Y ÉTIONS',24,BLUE)
 sal=[('GeoTHERM','Offenburg, Allemagne · février'),('Geodays','Pau, France · juin'),('GEOFLUID','Piacenza, Italie · 9 octobre'),('Rencontres franco-suisses de la géothermie','Berne, Suisse · novembre'),('ADIPEC','Abu Dhabi · 2-5 novembre')]
