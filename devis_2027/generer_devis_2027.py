@@ -2,7 +2,7 @@
   - Devis (onglets 1 Affaire, 2 Matériel, 3 Options, 4 Devis)       -> avec les prix
   - Tool List (onglets 1 Matériel à coller, 2 Tool List + colisage) -> SANS prix, pour l'atelier
 Usage : python3 generer_devis_2027.py <dossier_sortie> [exemple]"""
-import sys, os, datetime, json
+import sys, os, datetime
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
@@ -41,15 +41,6 @@ LISTS = {
 }
 SOCIETE = "ENEDRIL · Z-Induspal · 3 Av. des Lacs · 64140 LONS (France) · SIRET 79464246200020 · TVA FR11794642462"
 # Conditions particulières complètes (7 articles), reprises du devis 26-182-CH ; (titre, texte)
-def _cgv_blocks():
-    d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cgv_data.json'), encoding='utf-8'))
-    out = []
-    for kd, f, e in zip(d['kinds'], d['FR'], d['EN']):
-        if kd in ('A', 'S'): out.append([kd, f, e])
-        elif out and out[-1][0] == 'P' and not (f[:2] in [c + '.' for c in 'abcdefghij']): out[-1][1] += '\n' + f; out[-1][2] += '\n' + e
-        else: out.append(['P', f, e])
-    return out
-CGV_BLOCKS = _cgv_blocks()
 CONDS_FR = [
  ("1. Période de location", "La période de location débute le jour du départ des équipements de leur base d'origine et prend fin à leur retour effectif dans cette même base, y compris les périodes de transport, d'immobilisation et d'attente."),
  ("2. Usure et dommages des équipements", "Les frais d'usure (Wear Charge) s'appliquent à toute usure résultant d'une utilisation normale des équipements.\nEn cas de dommages liés à une utilisation anormale, les frais de réparation ou la valeur de remplacement des équipements seront facturés au client sur présentation des justificatifs correspondants.\nToute perte, destruction ou détérioration irréparable des équipements, y compris les équipements perdus ou abandonnés dans le puits (LIH/DBR), sera facturée conformément aux tarifs prévus dans l'offre commerciale, selon les responsabilités contractuellement établies."),
@@ -57,7 +48,7 @@ CONDS_FR = [
  ("4. Frais de douane et frais annexes", "Tous les frais liés aux opérations de transport, d'importation, d'exportation, de réexportation et de dédouanement, notamment les frais de transit, inspections et contrôles douaniers, manutention, magasinage, stockage, immobilisation, surestaries, ainsi que tous frais supplémentaires engagés par ENEDRIL et non expressément inclus dans l'offre commerciale, seront refacturés au client à leur coût réel majoré de 15 % au titre des frais de gestion et d'administration.\nLes droits et taxes non récupérables supportés par ENEDRIL seront également refacturés selon les mêmes modalités, sous réserve des dispositions légales applicables."),
  ("5. Retards et immobilisations", "Tout retard lié au transport, aux formalités douanières, aux inspections ou à toute autre circonstance non imputable à ENEDRIL ne suspend pas la période de location ni la facturation correspondante.\nLes frais supplémentaires résultant de ces retards seront refacturés conformément aux conditions définies ci-dessus."),
  ("6. Emballage et conditionnement", "Des frais supplémentaires pourront être appliqués pour tout emballage ou conditionnement spécifique des équipements, notamment dans le cadre d'expéditions aériennes ou maritimes."),
- ("7. Conditions générales de livraison", "Les conditions générales de livraison d'ENEDRIL figurent en fin de devis et s'appliquent à l'offre."),
+ ("7. Conditions générales de vente", "Les conditions générales de vente d'ENEDRIL sont disponibles sur demande ou sur notre site internet : www.enedril.com."),
 ]
 CONDS_EN = [
  ("1. Rental period", "The rental period starts on the day the equipment leaves its base of origin and ends when it is actually returned to that same base, including periods of transport, immobilisation and waiting."),
@@ -66,7 +57,7 @@ CONDS_EN = [
  ("4. Customs and ancillary costs", "All costs related to transport, import, export, re-export and customs clearance operations, in particular forwarding fees, customs inspections and controls, handling, warehousing, storage, immobilisation, demurrage, as well as any additional costs incurred by ENEDRIL and not expressly included in the commercial offer, will be re-invoiced to the customer at actual cost plus 15% for management and administration fees.\nNon-recoverable duties and taxes borne by ENEDRIL will also be re-invoiced on the same terms, subject to applicable legal provisions."),
  ("5. Delays and immobilisation", "Any delay related to transport, customs formalities, inspections or any other circumstance not attributable to ENEDRIL does not suspend the rental period or the corresponding invoicing.\nAdditional costs resulting from such delays will be re-invoiced in accordance with the conditions defined above."),
  ("6. Packing and packaging", "Additional charges may apply for any specific packing or packaging of the equipment, in particular for air or sea shipments."),
- ("7. General terms and conditions of delivery", "ENEDRIL's General Terms and Conditions of Delivery are set out at the end of this quotation and apply to the offer."),
+ ("7. General conditions of sale", "ENEDRIL's general conditions of sale are available on request or on our website: www.enedril.com."),
 ]
 # ------------------------------------------------------------------ aides
 def new_sheet(wb, title, tab, first=False):
@@ -255,8 +246,6 @@ def build_devis(USED, LANG):
      'sec_tight': ('SERRAGE · TONG & MAKE-UP', 'TONG & MAKE-UP SERVICE'), 'sec_tr': ('TRANSPORT', 'TRANSPORT'), 'sec_op': ('OPÉRATEURS', 'OPERATORS'),
     }
     for i, ((tf, xf), (te, xe)) in enumerate(zip(CONDS_FR, CONDS_EN), 1): TXT[f'c{i}t'] = (tf, te); TXT[f'c{i}'] = (xf, xe)
-    TXT['sec_cgv'] = ('CONDITIONS GÉNÉRALES DE LIVRAISON ENEDRIL (v. janvier 2025)', 'GENERAL TERMS AND CONDITIONS OF DELIVERY ENEDRIL (v. January 2025)')
-    for i, (kd, bf, be) in enumerate(CGV_BLOCKS, 1): TXT[f'g{i}'] = (bf, be)
     wsX['A1'], wsX['B1'], wsX['C1'] = 'Clé', 'Français', 'English'
     for c in 'ABC': wsX[f'{c}1'].font = font(9, True, 'FFFFFF'); wsX[f'{c}1'].fill = fill(NAVY)
     for i, (k, (fr, en)) in enumerate(TXT.items(), start=2):
@@ -529,22 +518,6 @@ def build_devis(USED, LANG):
     for rr in range(r5 + 1, r5 + 5): ws.row_dimensions[rr].height = 17
     rf = r5 + 6
     ws.merge_cells(f'B{rf}:J{rf}'); ws[f'B{rf}'] = SOCIETE; ws[f'B{rf}'].font = font(7.5, c=MUTED); ws[f'B{rf}'].alignment = Alignment(horizontal='center', wrap_text=True); ws.row_dimensions[rf].height = 26
-    # ---- fin du devis : conditions générales de livraison (FR / EN selon la langue du devis)
-    ws.row_breaks.append(Break(id=rf))
-    rg = rf + 1
-    dsec(rg, 'sec_cgv'); rg += 1
-    for i, (kd, bf, be) in enumerate(CGV_BLOCKS, 1):
-        ws.merge_cells(f'B{rg}:J{rg}'); c = ws[f'B{rg}']; c.value = '=' + T(f'g{i}')
-        if kd == 'A':
-            c.font = font(8.5, True, NAVY); c.alignment = Alignment(vertical='bottom', indent=1); ws.row_dimensions[rg].height = 16
-        elif kd == 'S':
-            c.font = font(9, True, BLUE); c.alignment = Alignment(vertical='bottom', indent=1); ws.row_dimensions[rg].height = 22
-        else:
-            c.font = font(7.5, c=MUTED); c.alignment = Alignment(wrap_text=True, vertical='top', indent=1)
-            nl = max(sum(-(-len(q) // 130) for q in x.split('\n')) for x in (bf, be))
-            ws.row_dimensions[rg].height = min(409, 9.8 * nl + 3)
-        rg += 1
-    rf = rg
     ws.column_dimensions['L'].hidden = True; ws.column_dimensions['M'].hidden = True
     ws.column_dimensions.group('I', 'J', outline_level=1, hidden=True)      # colonnes Inspection / Restocking repliées par défaut ([+] pour les afficher)
     page(ws, 'portrait', 0, f'A1:K{rf}'); ws.print_options.horizontalCentered = True
