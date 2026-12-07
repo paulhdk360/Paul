@@ -243,7 +243,7 @@ def build_devis(USED, LANG):
      'ht': ('€ HT', '€ excl. VAT'), 'calc_det': ('j stand-by + %s j opérations + utilisations de charge (UC)', 'stand-by days + %s operation days + utilisation charges (UC)'),
      'sec_cond': ('CONDITIONS PARTICULIÈRES', 'SPECIFIC CONDITIONS'), 'inco_out': ('Aller :', 'Outbound:'), 'inco_ret': ('Retour :', 'Return:'),
      'accept': ('BON POUR ACCORD', 'ACCEPTED BY'), 'sig_name': ('Nom et qualité', 'Name and title'), 'sig_date': ('Date', 'Date'), 'sig_sig': ('Signature et cachet', 'Signature and stamp'),
-     'lump': ('forfait', 'lump sum'), 'days': ('JOURS', 'DAYS'), 'in_tight': ('serrage compris', 'make-up included'), 'in_tr': ('transport compris', 'transport included'), 'in_both': ('serrage et transport compris', 'make-up and transport included'),
+     'lump': ('forfait', 'lump sum'), 'days': ('JOURS', 'DAYS'), 'in_tight': ('serrage compris', 'make-up included'), 'p_tight': ('serrage', 'make-up'), 'p_tr': ('transport', 'transport'), 'p_op': ('opérateur', 'operator'), 'incl_pfx': ('inclus :', 'included:'), 'in_tr': ('transport compris', 'transport included'), 'in_both': ('serrage et transport compris', 'make-up and transport included'),
      'sec_tight': ('SERRAGE · TONG & MAKE-UP', 'TONG & MAKE-UP SERVICE'), 'sec_tr': ('TRANSPORT', 'TRANSPORT'), 'sec_op': ('OPÉRATEURS', 'OPERATORS'),
     }
     for i, ((tf, xf), (te, xe)) in enumerate(zip(CONDS_FR, CONDS_EN), 1): TXT[f'c{i}t'] = (tf, te); TXT[f'c{i}'] = (xf, xe)
@@ -345,27 +345,28 @@ def build_devis(USED, LANG):
     optrow(10, '🚚  Transport DEMOB', 'Oui', 'Coût réel +15 %', 'M', True)
     section(ws, 12, 2, 8, '📦  FORFAIT · bandeau final du devis, avec son coût')
     optrow(13, 'Forfait', 'Non', CALC, 'N', True)
-    ws['H13'] = f'=IF(C13="Oui",IF(C22<>"",C22,IF(G13="{CALC}",IF(F13<>"",F13,C21),N(E13)*N(F13))),0)'
+    ws['H13'] = f'=IF(C13="Oui",IF(C23<>"",C23,IF(G13="{CALC}",IF(F13<>"",F13,C22),N(E13)*N(F13))),0)'
     label(ws, 'B14', 'Périmètre affiché sous le forfait'); inp(ws, 'D14'); ws.merge_cells('D14:H14'); ws.row_dimensions[14].height = 30
     label(ws, 'B15', 'Forfait calculé · jours de stand-by (S)'); inp(ws, 'C15', 3, '0', 'center')
     label(ws, 'B16', 'Forfait calculé · jours d’opérations (O)'); inp(ws, 'C16', 2, '0', 'center')
     label(ws, 'B17', 'Montant calculé des lignes « Inclus au forfait »'); ws['C17'] = f'=SUM({MT}$N${M1}:$N${M2})'
     ws['C17'].number_format = '#,##0.00 "€"'; ws['C17'].font = font(10.5, True); ws['C17'].alignment = Alignment(horizontal='center', vertical='center')
     ws['D15'] = ('Forfait habituel : 3 jours de stand-by + 2 jours d’opérations + toutes les utilisations de charge (UC), sur les lignes « Inclus au forfait » de l’onglet 2. '
-                 'Laisser « Montant du forfait retenu » (ligne 22) vide pour utiliser ce calcul (plus serrage et transport si cochés), ou y saisir le montant à facturer. Qté sert pour le mode « par jour » (nombre de jours).')
+                 'Laisser « Montant du forfait retenu » (ligne 23) vide pour utiliser ce calcul (plus serrage, transport et opérateur si cochés), ou y saisir le montant à facturer. Qté sert pour le mode « par jour » (nombre de jours).')
     ws['D15'].font = font(9, i=True, c=MUTED); ws['D15'].alignment = Alignment(wrap_text=True, vertical='top', indent=1); ws.merge_cells('D15:H17')
     for r, t, v, note in [(18, 'Afficher les prix des lignes du forfait sur le devis', 'Non', 'Oui : chaque ligne garde ses tarifs ; Non : « incl. » ; LIH seulement : « incl. » partout sauf la colonne LIH / DBR, qui garde sa valeur. Dans tous les cas le prix final du forfait apparaît dans le bandeau.'),
                           (19, 'Inclure le serrage dans le forfait', 'Oui', 'Le prix du serrage s’ajoute au montant calculé du forfait.'),
-                          (20, 'Inclure le transport dans le forfait', 'Oui', 'Le transport MOB et DEMOB (s’ils ont un prix forfaitaire) s’ajoute au montant calculé.')]:
+                          (20, 'Inclure le transport dans le forfait', 'Oui', 'Le transport MOB et DEMOB (s’ils ont un prix forfaitaire) s’ajoute au montant calculé.'),
+                          (21, 'Inclure l’opérateur dans le forfait', 'Oui', 'Les lignes opérateur (tarif journalier et mob / demob, si « Oui » plus haut) s’ajoutent au montant calculé.')]:
         label(ws, f'B{r}', t); inp(ws, f'C{r}', v, None, 'center'); dv_list(ws, f'C{r}', 'R' if r == 18 else 'G'); ws.row_dimensions[r].height = 36 if r == 18 else 22
         ws[f'D{r}'] = note; ws[f'D{r}'].font = font(9, i=True, c=MUTED); ws[f'D{r}'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells(f'D{r}:H{r}')
-    label(ws, 'B21', 'Montant calculé du forfait (lignes + serrage + transport)')
-    ws['C21'] = 'C17+IF(AND(C19="Oui",C8="Oui"),H8,0)+IF(C20="Oui",IF(C9="Oui",H9,0)+IF(C10="Oui",H10,0),0)'; ws['C21'] = '=' + ws['C21'].value
-    ws['C21'].number_format = '#,##0.00 "€"'; ws['C21'].font = font(10.5, True); ws['C21'].alignment = Alignment(horizontal='center', vertical='center')
-    label(ws, 'B22', 'Montant du forfait retenu : saisir pour remplacer le calcul'); inp(ws, 'C22', None, '#,##0.00', 'center'); ws['C22'].font = font(11, True, BLUE)
-    ws['D22'] = 'Laisser vide = montant calculé. Saisir un montant (remise, prix négocié) : les lignes de calcul et leurs tarifs ne changent pas, seul le montant du forfait facturé change.'
-    ws['D22'].font = font(9, i=True, c=MUTED); ws['D22'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells('D22:H22'); ws.row_dimensions[22].height = 30
-    label(ws, 'B23', 'Écart du montant retenu par rapport au calcul'); ws['C23'] = '=IF(OR(C22="",C21=0),"",C22/C21-1)'; ws['C23'].number_format = '0.0%'; ws['C23'].font = font(10, c=MUTED); ws['C23'].alignment = Alignment(horizontal='center', vertical='center')
+    label(ws, 'B22', 'Montant calculé du forfait (lignes + serrage + transport + opérateur)')
+    ws['C22'] = 'C17+IF(AND(C19="Oui",C8="Oui"),H8,0)+IF(C20="Oui",IF(C9="Oui",H9,0)+IF(C10="Oui",H10,0),0)+IF(C21="Oui",H6+H7,0)'; ws['C22'] = '=' + ws['C22'].value
+    ws['C22'].number_format = '#,##0.00 "€"'; ws['C22'].font = font(10.5, True); ws['C22'].alignment = Alignment(horizontal='center', vertical='center')
+    label(ws, 'B23', 'Montant du forfait retenu : saisir pour remplacer le calcul'); inp(ws, 'C23', None, '#,##0.00', 'center'); ws['C23'].font = font(11, True, BLUE)
+    ws['D23'] = 'Laisser vide = montant calculé. Saisir un montant (remise, prix négocié) : les lignes de calcul et leurs tarifs ne changent pas, seul le montant du forfait facturé change.'
+    ws['D23'].font = font(9, i=True, c=MUTED); ws['D23'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells('D23:H23'); ws.row_dimensions[23].height = 30
+    label(ws, 'B24', 'Écart du montant retenu par rapport au calcul'); ws['C24'] = '=IF(OR(C23="",C22=0),"",C23/C22-1)'; ws['C24'].number_format = '0.0%'; ws['C24'].font = font(10, c=MUTED); ws['C24'].alignment = Alignment(horizontal='center', vertical='center')
     section(ws, 25, 2, 8, '📑  COLONNES FACULTATIVES DU DEVIS')
     for r, t, note in [(26, 'Colonne Inspection (€ / item)', 'Oui : la colonne Inspection s\'affiche sur le devis (valeurs saisies ligne par ligne dans l\'onglet 2).'),
                        (27, 'Colonne Restocking charge (€)', 'Oui : la colonne Restocking s\'affiche sur le devis (valeurs saisies ligne par ligne dans l\'onglet 2).')]:
@@ -415,12 +416,15 @@ def build_devis(USED, LANG):
     fo = f'AND({OP}$C$13="Oui",{OP}$C$19="Oui")'; ft = f'AND({OP}$C$13="Oui",{OP}$C$20="Oui")'
     f_head(B0, f'{OP}$C$8="Oui"', 'sec_tight'); f_line(B0 + 1, 8, 'tight', None, fo)
     f_head(B0 + 2, f'OR({OP}$C$9="Oui",{OP}$C$10="Oui")', 'sec_tr'); f_line(B0 + 3, 9, 'tr_mob', None, ft); f_line(B0 + 4, 10, 'tr_dem', None, ft)
-    f_head(B0 + 5, f'OR({OP}$C$6="Oui",{OP}$C$7="Oui")', 'sec_op'); f_line(B0 + 6, 6, 'op_day'); f_line(B0 + 7, 7, 'op_mob')
+    fp = f'AND({OP}$C$13="Oui",{OP}$C$21="Oui")'
+    f_head(B0 + 5, f'OR({OP}$C$6="Oui",{OP}$C$7="Oui")', 'sec_op'); f_line(B0 + 6, 6, 'op_day', None, fp); f_line(B0 + 7, 7, 'op_mob', None, fp)
     inc = f'{OP}$C$13="Oui"'
     wsF[f'A{B0+8}'] = f'=IF({inc},1,0)'; wsF[f'B{B0+8}'] = f'=IF(A{B0+8}=1,COUNTIF(A$2:A{B0+8},1),"")'; wsF[f'C{B0+8}'] = f'=IF(A{B0+8}=1,"FB","")'
     days = f'IF({OP}$G$13="{CALC}",{OP}$C$15+{OP}$C$16,IF({OP}$G$13="Forfait par jour",{OP}$E$13,""))'
     sin = f'AND({OP}$C$8="Oui",{OP}$C$19="Oui")'; tin = f'AND(OR({OP}$C$9="Oui",{OP}$C$10="Oui"),{OP}$C$20="Oui")'
-    incl = f'IF(AND({sin},{tin}),{T("in_both")},IF({sin},{T("in_tight")},IF({tin},{T("in_tr")},"")))'
+    oin = f'AND(OR({OP}$C$6="Oui",{OP}$C$7="Oui"),{OP}$C$21="Oui")'
+    parts = f'IF({sin},", "&{T("p_tight")},"")&IF({tin},", "&{T("p_tr")},"")&IF({oin},", "&{T("p_op")},"")'
+    incl = f'IF(({parts})="","",{T("incl_pfx")}&" "&MID({parts},3,99))'
     wsF[f'E{B0+8}'] = f'=UPPER({T("forfait")})&IF({days}<>"","  "&{days}&" "&{T("days")},"")&IF({incl}<>"","   ·   "&{incl},"")&IF({OP}$D$13<>"","   ·   "&{OP}$D$13,"")'
     wsF[f'L{B0+8}'] = f'=FIXED({OP}$H$13,2)&" € HT"'
     wsF[f'E{B0+9}'] = f'=IF({OP}$D$14="","",{OP}$D$14)'
