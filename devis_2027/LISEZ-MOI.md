@@ -18,6 +18,8 @@ Dans l'onglet 2 du devis : « Oui » dans la colonne Bannière, titre dans Descr
 Bloc détaché et en grand sous la liste du matériel (onglet 3, section Forfait). Mode « calculé » : 3 jours de stand-by + 2 jours d'opérations + toutes les utilisations de charge, sur les lignes « Inclus au forfait ».
 
 ## Forfait : prix affichés ou masqués
+Onglet 2, colonne « Inclus au forfait ? » : Oui = stand-by + opérations + UC ; Sans UC = stand-by + opérations sans l'UC (ex. grapple sans redressage) ; Stand-by seul = stand-by uniquement (ex. grapple de secours).
+
 Onglet 3, section Forfait : « Afficher les prix des lignes du forfait sur le devis ». Non : les lignes couvertes s'affichent « incl. » ; Oui : elles gardent leurs tarifs ; LIH seulement : « incl. » partout sauf la colonne LIH / DBR, qui garde sa valeur. Le prix final du forfait apparaît dans le bandeau dans les deux cas.
 
 ## Impression

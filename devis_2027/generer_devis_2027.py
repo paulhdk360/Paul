@@ -36,6 +36,7 @@ LISTS = {
  'L': ('Unité', ['forfait', '€/jour', '€/jour/pers', '€/pers', '€/unité']),
  'M': ('Mode transport', ['Coût réel +15 %', 'Forfait']),
  'N': ('Mode forfait', [CALC, 'Forfait global', 'Forfait par jour']),
+ 'S': ('Inclus au forfait', ['Oui', 'Sans UC', 'Stand-by seul']),
  'R': ('Prix du forfait affichés', ['Non', 'Oui', 'LIH seulement']),
  'P': ('Statut', ['Oui', 'En cours']),
  'Q': ('Test / Taille', ['Taille OK', 'Test OK', 'Taille + test OK', 'À contrôler']),
@@ -298,10 +299,10 @@ def build_devis(USED, LANG):
         inp(ws, f'K{r}', None, None, 'center')
         ws[f'L{r}'] = f'=IF($C{r}="",0,IF($B{r}="Oui",1,IF(N($D{r})>0,INT($D{r}),1)))'
         ws[f'M{r}'] = f'=SUM(L${M1}:L{r})'
-        ws[f'N{r}'] = f'=IF(AND(L{r}>0,B{r}<>"Oui",K{r}="Oui"),L{r}*(N(E{r})*N({OP}$C$15)+N(F{r})*N({OP}$C$16)+N(G{r})),0)'
+        ws[f'N{r}'] = f'=IF(AND(L{r}>0,B{r}<>"Oui",OR(K{r}="Oui",K{r}="Sans UC",K{r}="Stand-by seul")),L{r}*(N(E{r})*N({OP}$C$15)+IF(K{r}="Stand-by seul",0,N(F{r})*N({OP}$C$16))+IF(OR(K{r}="Sans UC",K{r}="Stand-by seul"),0,N(G{r}))),0)'
         ws[f'L{r}'].number_format = '0;-0;;@'; ws[f'N{r}'].number_format = '#,##0;-#,##0;;@'
         for col in 'LMN': ws[f'{col}{r}'].font = font(9, c='7A8CA3'); ws[f'{col}{r}'].alignment = Alignment(horizontal='center', vertical='center')
-    dv_list(ws, f'K{M1}:K{M2}', 'G'); dv_list(ws, f'B{M1}:B{M2}', 'G')
+    dv_list(ws, f'K{M1}:K{M2}', 'S'); dv_list(ws, f'B{M1}:B{M2}', 'G')
     dvq = DataValidation(type='whole', operator='between', formula1='1', formula2='99', allow_blank=True, showErrorMessage=True, error='Quantité entière entre 1 et 99.')
     ws.add_data_validation(dvq); dvq.add(f'D{M1}:D{M2}')
     ws.conditional_formatting.add(f'A{M1}:K{M2}', FormulaRule(formula=[f'$B{M1}="Oui"'], fill=fill('C9DAF0'), font=Font(name=F, bold=True, color=NAVY)))
@@ -376,7 +377,7 @@ def build_devis(USED, LANG):
     ws['D28'].font = font(9, i=True, c=RED); ws['D28'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells('D28:H28'); ws.row_dimensions[28].height = 28
     ws['B30'] = 'Rappels'; ws['B30'].font = font(10, True, BLUE)
     for i, t in enumerate(["Transport « Coût réel +15 % » : aucun montant affiché. Choisir « Forfait » pour imposer un prix.",
-                           "Lignes couvertes par le forfait : mettre « Oui » dans « Inclus au forfait » (onglet 2). Elles s’affichent « incl. » sur le devis."]):
+                           "Lignes couvertes par le forfait : mettre « Oui » dans « Inclus au forfait » (onglet 2). « Sans UC » : stand-by + opérations sans l'UC (ex. grapple sans redressage) ; « Stand-by seul » : stand-by uniquement. Elles s’affichent « incl. » sur le devis."]):
         ws[f'B{31+i}'] = t; ws[f'B{31+i}'].font = font(9.5, c=MUTED)
     if EXEMPLE:
         ws['C6'] = 'Oui'; ws['F6'] = 750; ws['C7'] = 'Oui'; ws['F7'] = 300; ws['C8'] = 'Oui'; ws['E8'] = 4; ws['F8'] = 180
@@ -390,7 +391,7 @@ def build_devis(USED, LANG):
     FR0 = 2; B0 = FR0 + NM; FR1 = B0 + 9               # lignes matériel puis blocs serrage / transport / opérateurs / forfait
     for i in range(NM):
         r = 2 + i; m = M1 + i
-        forfd = f'AND({MT}$K{m}="Oui",{OP}$C$13="Oui")'; forf = f'AND({forfd},{OP}$C$18<>"Oui")'; lihm = f'{OP}$C$18="LIH seulement"'
+        forfd = f'AND(OR({MT}$K{m}="Oui",{MT}$K{m}="Sans UC",{MT}$K{m}="Stand-by seul"),{OP}$C$13="Oui")'; forf = f'AND({forfd},{OP}$C$18<>"Oui")'; lihm = f'{OP}$C$18="LIH seulement"'
         wsF[f'A{r}'] = f'=IF({MT}$L{m}>0,1,0)'
         wsF[f'B{r}'] = f'=IF(A{r}=1,COUNTIF(A$2:A{r},1),"")'
         wsF[f'C{r}'] = f'=IF(A{r}=1,IF({MT}$B{m}="Oui","BAN","ITM"),"")'
