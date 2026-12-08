@@ -25,7 +25,7 @@ Onglet 3, section Forfait : « Afficher les prix des lignes du forfait sur le de
 ## Impression
 Le devis est en A4 portrait, sur 2 pages (matériel, puis serrage, transport, opérateurs, forfait, conditions et signature). La tool list reste en paysage.
 
-Opérateurs : jusqu'à 4 lignes de tarif journalier (onglet 3 : ligne 6, puis lignes 35 à 37 en bas de l'onglet), par exemple Directional Driller, MWD, Fishing Operator et Whipstock Operator, plus la ligne Mob / Demob (Qté = nombre de personnes). L'intitulé affiché est libre. Ils sont tous inclus dans le forfait si la case « Inclure l'opérateur dans le forfait » est sur Oui.
+Opérateurs : jusqu'à 4 lignes de tarif journalier (onglet 3, lignes 6 à 9, les unes sous les autres), par exemple Directional Driller, MWD, Fishing Operator et Whipstock Operator, plus la ligne Mob / Demob (Qté = nombre de personnes). L'intitulé affiché est libre. Ils sont tous inclus dans le forfait si la case « Inclure l'opérateur dans le forfait » est sur Oui.
 
 ## Forfait, serrage et transport
 Dans le forfait, le serrage, le transport et l'opérateur sont inclus par défaut (onglet 3, trois cases « Inclure … dans le forfait ») : leur prix s'ajoute au montant calculé et leurs lignes s'affichent « incl. » (ou avec leurs prix si l'affichage des prix du forfait est sur Oui). Mettre « Non » pour facturer l'opérateur à part.

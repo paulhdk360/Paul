@@ -35,7 +35,7 @@ wb = openpyxl.load_workbook(MODEL)
 wa, wm, wo, wd = wb['1 Affaire'], wb['2 Matériel'], wb['3 Options'], wb['4 Devis']
 wa['C6'] = ref; wa['C8'] = CLIENT; wa['C10'] = well
 if isinstance(date, (datetime.date, datetime.datetime)): wa['C7'] = date
-wo['C9'] = 'Non'; wo['C10'] = 'Non'
+wo['C12'] = 'Non'; wo['C13'] = 'Non'
 wb['Listes']['H1'] = 2 if EN else 1
 supplied = ' (supplied by %s)' if EN else ' (fourni par %s)'
 r = 6; notes = []

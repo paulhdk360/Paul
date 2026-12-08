@@ -37,7 +37,7 @@ for i, row in enumerate(rows):
     r = 6 + i
     for col, v in zip('BCDEFGHIJ', row):
         if v not in (None, ''): wm[f'{col}{r}'] = v
-wo['C9'] = 'Non'; wo['C10'] = 'Non'            # pas de ligne de transport dans l'ancien devis
+wo['C12'] = 'Non'; wo['C13'] = 'Non'            # pas de ligne de transport dans l'ancien devis
 wb['Listes']['H1'] = 2 if EN else 1              # langue du devis
 # lignes affichées dans l'onglet 4 : une par ligne de matériel (le filtre masque le reste)
 for i in range(64): wd.row_dimensions[16 + i].hidden = i >= len(rows)
