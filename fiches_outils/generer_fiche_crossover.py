@@ -61,7 +61,16 @@ settext(S[26], '■ One-piece machined body: no weak joint between the two conne
 S[27].left = Emu(4089400); S[27].top = Emu(y); settext(S[27], 'APPLICATIONS')
 S[28].left = Emu(4089400); S[28].top = Emu(y + 200000)
 settext(S[28], '■ Connect tools and BHA to a string with a different connection.\n■ Adapt fishing tools, jars, bumper subs and mills to the pipe in the hole.\n■ Adapt PDM, MWD and directional tools to the string.')
-S[31].left = Emu(711200); S[31].width = Emu(2755900); S[31].top = Emu(y + 900000); S[32].left = Emu(711200); S[32].top = Emu(y + 1100000); S[32].width = Emu(6134100)
-settext(S[32], 'Please specify: 1. connection pin and box (type, size, right or left hand)  2. maximum OD  3. required length  4. ID if critical.')
+# textes en 2 colonnes, puis les 3 visuels (fond détouré, voir crossover_images/) sur une ligne
+for i in (31, 32): S[i]._element.getparent().remove(S[i]._element)
+from pptx.util import Pt
+from pptx.dml.color import RGBColor
+from PIL import Image as _I
+GAP = 150000; sc = (6134100 - 2 * GAP) / (1021 + 1269 + 1438); x = 711200; yy = y + 1000000
+for k, lab in ((1, 'BOX x BOX'), (2, 'PIN x BOX'), (3, 'PIN x PIN')):
+    im = _I.open('crossover_images/xo_%d.png' % k); w, h = int(im.size[0] * sc), int(im.size[1] * sc)
+    tb = s.shapes.add_textbox(Emu(x), Emu(yy), Emu(w), Emu(130000)); tf = tb.text_frame; tf.margin_left = tf.margin_top = tf.margin_bottom = 0
+    r = tf.paragraphs[0].add_run(); r.text = lab; r.font.size = Pt(7); r.font.name = 'Ubuntu Mono'; r.font.bold = True; r.font.color.rgb = RGBColor(0x19, 0x4E, 0x9A)
+    s.shapes.add_picture('crossover_images/xo_%d.png' % k, Emu(x), Emu(yy + 150000), Emu(w), Emu(h)); x += w + GAP
 P.save('Fiche_technique_Crossover.pptx')
 print(len(rows), 'lignes', end, y)
