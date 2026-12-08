@@ -339,8 +339,8 @@ def build_devis(USED, LANG):
         ws[f'H{r}'] = f'=IF(C{r}="Oui",IF(AND(G{r}="Coût réel +15 %",F{r}=""),0,N(E{r})*N(F{r})),0)'
         ws[f'H{r}'].number_format = '#,##0.00'; ws[f'H{r}'].font = font(10.5, True); ws[f'H{r}'].alignment = Alignment(horizontal='center', vertical='center')
         dv_list(ws, f'C{r}', 'G'); dv_list(ws, f'G{r}', listcol, strict)
-    optrow(6, '👷  Opérateur · tarif journalier', 'Non', '€/jour/pers', 'L', False)
-    optrow(7, '👷  Opérateur · Mob / Demob', 'Non', '€/pers', 'L', False)
+    optrow(6, '👷  Opérateur 1 · tarif journalier', 'Non', '€/jour/pers', 'L', False); ws['D6'] = 'Directional Driller'
+    optrow(7, '👷  Opérateurs · Mob / Demob (Qté = nombre de personnes)', 'Non', '€/pers', 'L', False)
     optrow(8, '🔧  Serrage · prix par serrage (Qté = nombre de serrages)', 'Non', '€/serrage', 'L', False)
     optrow(9, '🚚  Transport MOB', 'Oui', 'Coût réel +15 %', 'M', True)
     optrow(10, '🚚  Transport DEMOB', 'Oui', 'Coût réel +15 %', 'M', True)
@@ -358,11 +358,11 @@ def build_devis(USED, LANG):
     for r, t, v, note in [(18, 'Afficher les prix des lignes du forfait sur le devis', 'Non', 'Oui : chaque ligne garde ses tarifs ; Non : « incl. » ; LIH seulement : « incl. » partout sauf la colonne LIH / DBR, qui garde sa valeur. Dans tous les cas le prix final du forfait apparaît dans le bandeau.'),
                           (19, 'Inclure le serrage dans le forfait', 'Oui', 'Le prix du serrage s’ajoute au montant calculé du forfait.'),
                           (20, 'Inclure le transport dans le forfait', 'Oui', 'Le transport MOB et DEMOB (s’ils ont un prix forfaitaire) s’ajoute au montant calculé.'),
-                          (21, 'Inclure l’opérateur dans le forfait', 'Oui', 'Les lignes opérateur (tarif journalier et mob / demob, si « Oui » plus haut) s’ajoutent au montant calculé.')]:
+                          (21, 'Inclure l’opérateur dans le forfait', 'Oui', 'Les lignes opérateur (4 tarifs journaliers et mob / demob, si « Oui » dans l’option) s’ajoutent au montant calculé.')]:
         label(ws, f'B{r}', t); inp(ws, f'C{r}', v, None, 'center'); dv_list(ws, f'C{r}', 'R' if r == 18 else 'G'); ws.row_dimensions[r].height = 36 if r == 18 else 22
         ws[f'D{r}'] = note; ws[f'D{r}'].font = font(9, i=True, c=MUTED); ws[f'D{r}'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells(f'D{r}:H{r}')
     label(ws, 'B22', 'Montant calculé du forfait (lignes + serrage + transport + opérateur)')
-    ws['C22'] = 'C17+IF(AND(C19="Oui",C8="Oui"),H8,0)+IF(C20="Oui",IF(C9="Oui",H9,0)+IF(C10="Oui",H10,0),0)+IF(C21="Oui",H6+H7,0)'; ws['C22'] = '=' + ws['C22'].value
+    ws['C22'] = 'C17+IF(AND(C19="Oui",C8="Oui"),H8,0)+IF(C20="Oui",IF(C9="Oui",H9,0)+IF(C10="Oui",H10,0),0)+IF(C21="Oui",H6+H7+H35+H36+H37,0)'; ws['C22'] = '=' + ws['C22'].value
     ws['C22'].number_format = '#,##0.00 "€"'; ws['C22'].font = font(10.5, True); ws['C22'].alignment = Alignment(horizontal='center', vertical='center')
     label(ws, 'B23', 'Montant du forfait retenu : saisir pour remplacer le calcul'); inp(ws, 'C23', None, '#,##0.00', 'center'); ws['C23'].font = font(11, True, BLUE)
     ws['D23'] = 'Laisser vide = montant calculé. Saisir un montant (remise, prix négocié) : les lignes de calcul et leurs tarifs ne changent pas, seul le montant du forfait facturé change.'
@@ -379,6 +379,9 @@ def build_devis(USED, LANG):
     for i, t in enumerate(["Transport « Coût réel +15 % » : aucun montant affiché. Choisir « Forfait » pour imposer un prix.",
                            "Lignes couvertes par le forfait : mettre « Oui » dans « Inclus au forfait » (onglet 2). « Sans UC » : stand-by + opérations sans l'UC (ex. grapple sans redressage) ; « Stand-by seul » : stand-by uniquement. Elles s’affichent « incl. » sur le devis."]):
         ws[f'B{31+i}'] = t; ws[f'B{31+i}'].font = font(9.5, c=MUTED)
+    section(ws, 34, 2, 8, '👷  OPÉRATEURS 2 À 4 · suite de la ligne 6 (un tarif journalier par opérateur : Qté = nombre de jours)')
+    for r, nom, titre in [(35, '👷  Opérateur 2 · tarif journalier', 'MWD'), (36, '👷  Opérateur 3 · tarif journalier', 'Fishing Operator'), (37, '👷  Opérateur 4 · tarif journalier', 'Whipstock Operator')]:
+        optrow(r, nom, 'Non', '€/jour/pers', 'L', False); ws[f'D{r}'] = titre
     if EXEMPLE:
         ws['C6'] = 'Oui'; ws['F6'] = 750; ws['C7'] = 'Oui'; ws['F7'] = 300; ws['C8'] = 'Oui'; ws['E8'] = 4; ws['F8'] = 180
         ws['C13'] = 'Oui'; ws['D14'] = 'Location du stabilisateur et des 3 XO'
@@ -388,7 +391,7 @@ def build_devis(USED, LANG):
     # --- feuille de calcul masquée « Flux » : liste compactée des lignes à afficher
     wsF = new_sheet(wb, 'Flux', '9FB6CE'); wsF.sheet_state = 'hidden'
     for i, h in enumerate(['actif', 'rang', 'type', '#', 'libellé', 'qté', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6'], 1): wsF.cell(1, i).value = h
-    FR0 = 2; B0 = FR0 + NM; FR1 = B0 + 9               # lignes matériel puis blocs serrage / transport / opérateurs / forfait
+    FR0 = 2; B0 = FR0 + NM; FR1 = B0 + 12               # lignes matériel puis blocs serrage / transport / opérateurs / forfait
     for i in range(NM):
         r = 2 + i; m = M1 + i
         forfd = f'AND(OR({MT}$K{m}="Oui",{MT}$K{m}="Sans UC",{MT}$K{m}="Stand-by seul"),{OP}$C$13="Oui")'; forf = f'AND({forfd},{OP}$C$18<>"Oui")'; lihm = f'{OP}$C$18="LIH seulement"'
@@ -418,18 +421,21 @@ def build_devis(USED, LANG):
     f_head(B0, f'{OP}$C$8="Oui"', 'sec_tight'); f_line(B0 + 1, 8, 'tight', None, fo)
     f_head(B0 + 2, f'OR({OP}$C$9="Oui",{OP}$C$10="Oui")', 'sec_tr'); f_line(B0 + 3, 9, 'tr_mob', None, ft); f_line(B0 + 4, 10, 'tr_dem', None, ft)
     fp = f'AND({OP}$C$13="Oui",{OP}$C$21="Oui")'
-    f_head(B0 + 5, f'OR({OP}$C$6="Oui",{OP}$C$7="Oui")', 'sec_op'); f_line(B0 + 6, 6, 'op_day', None, fp); f_line(B0 + 7, 7, 'op_mob', None, fp)
+    OPR = (6, 35, 36, 37)
+    f_head(B0 + 5, 'OR(' + ','.join(f'{OP}$C${o}="Oui"' for o in OPR + (7,)) + ')', 'sec_op')
+    for k, o in enumerate(OPR): f_line(B0 + 6 + k, o, 'op_day', None, fp)
+    f_line(B0 + 10, 7, 'op_mob', None, fp)
     inc = f'{OP}$C$13="Oui"'
-    wsF[f'A{B0+8}'] = f'=IF({inc},1,0)'; wsF[f'B{B0+8}'] = f'=IF(A{B0+8}=1,COUNTIF(A$2:A{B0+8},1),"")'; wsF[f'C{B0+8}'] = f'=IF(A{B0+8}=1,"FB","")'
+    wsF[f'A{B0+11}'] = f'=IF({inc},1,0)'; wsF[f'B{B0+11}'] = f'=IF(A{B0+11}=1,COUNTIF(A$2:A{B0+11},1),"")'; wsF[f'C{B0+11}'] = f'=IF(A{B0+11}=1,"FB","")'
     days = f'IF({OP}$G$13="{CALC}",{OP}$C$15+{OP}$C$16,IF({OP}$G$13="Forfait par jour",{OP}$E$13,""))'
     sin = f'AND({OP}$C$8="Oui",{OP}$C$19="Oui")'; tin = f'AND(OR({OP}$C$9="Oui",{OP}$C$10="Oui"),{OP}$C$20="Oui")'
-    oin = f'AND(OR({OP}$C$6="Oui",{OP}$C$7="Oui"),{OP}$C$21="Oui")'
+    oin = 'AND(OR(' + ','.join(f'{OP}$C${o}="Oui"' for o in OPR + (7,)) + f'),{OP}$C$21="Oui")'
     parts = f'IF({sin},", "&{T("p_tight")},"")&IF({tin},", "&{T("p_tr")},"")&IF({oin},", "&{T("p_op")},"")'
     incl = f'IF(({parts})="","",{T("incl_pfx")}&" "&MID({parts},3,99))'
-    wsF[f'E{B0+8}'] = f'=UPPER({T("forfait")})&IF({days}<>"","  "&{days}&" "&{T("days")},"")&IF({incl}<>"","   ·   "&{incl},"")&IF({OP}$D$13<>"","   ·   "&{OP}$D$13,"")'
-    wsF[f'J{B0+8}'] = f'=FIXED({OP}$H$13,2)&" € HT"'      # montant du forfait dans la colonne H du devis (toujours visible)
-    wsF[f'E{B0+9}'] = f'=IF({OP}$D$14="","",{OP}$D$14)'
-    wsF[f'A{B0+9}'] = f'=IF(AND({inc},E{B0+9}<>""),1,0)'; wsF[f'B{B0+9}'] = f'=IF(A{B0+9}=1,COUNTIF(A$2:A{B0+9},1),"")'; wsF[f'C{B0+9}'] = f'=IF(A{B0+9}=1,"FD","")'
+    wsF[f'E{B0+11}'] = f'=UPPER({T("forfait")})&IF({days}<>"","  "&{days}&" "&{T("days")},"")&IF({incl}<>"","   ·   "&{incl},"")&IF({OP}$D$13<>"","   ·   "&{OP}$D$13,"")'
+    wsF[f'J{B0+11}'] = f'=FIXED({OP}$H$13,2)&" € HT"'      # montant du forfait dans la colonne H du devis (toujours visible)
+    wsF[f'E{B0+12}'] = f'=IF({OP}$D$14="","",{OP}$D$14)'
+    wsF[f'A{B0+12}'] = f'=IF(AND({inc},E{B0+12}<>""),1,0)'; wsF[f'B{B0+12}'] = f'=IF(A{B0+12}=1,COUNTIF(A$2:A{B0+12},1),"")'; wsF[f'C{B0+12}'] = f'=IF(A{B0+12}=1,"FD","")'
     for rr in range(FR0, FR1 + 1):
         for cc in 'DEFGHIJKL':
             if wsF[f'{cc}{rr}'].value is None: wsF[f'{cc}{rr}'] = '=""'
