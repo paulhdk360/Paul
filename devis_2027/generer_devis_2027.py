@@ -427,7 +427,7 @@ def build_devis(USED, LANG):
     parts = f'IF({sin},", "&{T("p_tight")},"")&IF({tin},", "&{T("p_tr")},"")&IF({oin},", "&{T("p_op")},"")'
     incl = f'IF(({parts})="","",{T("incl_pfx")}&" "&MID({parts},3,99))'
     wsF[f'E{B0+8}'] = f'=UPPER({T("forfait")})&IF({days}<>"","  "&{days}&" "&{T("days")},"")&IF({incl}<>"","   ·   "&{incl},"")&IF({OP}$D$13<>"","   ·   "&{OP}$D$13,"")'
-    wsF[f'L{B0+8}'] = f'=FIXED({OP}$H$13,2)&" € HT"'
+    wsF[f'J{B0+8}'] = f'=FIXED({OP}$H$13,2)&" € HT"'      # montant du forfait dans la colonne H du devis (toujours visible)
     wsF[f'E{B0+9}'] = f'=IF({OP}$D$14="","",{OP}$D$14)'
     wsF[f'A{B0+9}'] = f'=IF(AND({inc},E{B0+9}<>""),1,0)'; wsF[f'B{B0+9}'] = f'=IF(A{B0+9}=1,COUNTIF(A$2:A{B0+9},1),"")'; wsF[f'C{B0+9}'] = f'=IF(A{B0+9}=1,"FD","")'
     for rr in range(FR0, FR1 + 1):
@@ -436,11 +436,11 @@ def build_devis(USED, LANG):
     FL = lambda col: f'Flux!${col}${FR0}:${col}${FR1}'
 
     ws = wsD
-    for col, w in zip('ABCDEFGHIJK', (1.5, 4.5, 46, 5, 10, 10, 10, 12, 9.5, 9.5, 1.5)): ws.column_dimensions[col].width = w
+    for col, w in zip('ABCDEFGHIJK', (1.5, 4.5, 45, 5, 10, 10, 10, 14, 9.5, 9.5, 1.5)): ws.column_dimensions[col].width = w
     for r in (1, 2, 3):
         for c in range(1, 12): ws.cell(r, c).fill = fill(NAVY if r < 3 else CYAN)
-    ws.row_dimensions[1].height = 34; ws.row_dimensions[2].height = 22; ws.row_dimensions[3].height = 5
-    img = XLImage(LOGO); img.width, img.height = 140, 32; ws.add_image(img, 'B1')
+    ws.row_dimensions[1].height = 40; ws.row_dimensions[2].height = 26; ws.row_dimensions[3].height = 5
+    img = XLImage(LOGO); img.width, img.height = 250, 57; ws.add_image(img, 'B1')
     ws.merge_cells('D1:J1'); ws['D1'] = '=' + T('title'); ws['D1'].font = font(14, True, 'FFFFFF'); ws['D1'].alignment = Alignment(horizontal='right', vertical='center')
     ws.merge_cells('D2:J2'); DT = f'IF({AF}$C$7="","",IF(ISNUMBER({AF}$C$7),TEXT(DAY({AF}$C$7),"00")&"/"&TEXT(MONTH({AF}$C$7),"00")&"/"&YEAR({AF}$C$7),{AF}$C$7&""))'   # date saisie en vraie date ou en texte
     ws['D2'] = f'=IF({AF}$C$6="","","N° "&{AF}$C$6)&IF(AND({AF}$C$6<>"",{AF}$C$7<>"")," · ","")&{DT}'
@@ -453,7 +453,7 @@ def build_devis(USED, LANG):
         x.value = '=UPPER(' + T(key) + ')'; x.font = font(7.5, True, MUTED); x.alignment = Alignment(vertical='bottom', indent=1)
         y.value = txt0(formula); y.font = font(10.5, True); y.alignment = Alignment(vertical='top', indent=1, wrap_text=True)
         for k in range(c1, c2 + 1): ws.cell(r+1, k).border = Border(bottom=thin())
-    GR = [(2, 3), (4, 7), (8, 10)]; a = lambda c: AF + c
+    GR = [(2, 3), (4, 6), (7, 8)]; a = lambda c: AF + c      # blocs d'infos : jamais dans les colonnes I:J (repliées par défaut)
     for r, items in [(5, [('client', '=' + a('$C$8')), ('offer', '=' + a('$C$6')), ('date', '=' + DT)]),
                      (7, [('attn', '=' + a('$C$9')), ('well', '=' + a('$C$10')), ('by', '=' + a('$F$6'))]),
                      (9, [('inco', f'=IF({a("$F$13")}="",TRIM({a("$F$10")}&" "&{a("$F$14")}),{T("inco_out")}&" "&TRIM({a("$F$10")}&" "&{a("$F$14")})&"   ·   "&{T("inco_ret")}&" "&TRIM({a("$F$13")}&" "&{a("$F$15")}))'), ('valid', '=' + a('$F$9')), ('mail', '=' + a('$F$7'))]),
@@ -517,7 +517,7 @@ def build_devis(USED, LANG):
     ws.row_dimensions[r4 + 2].height = 10
     r5 = r4 + 3
     ws.merge_cells(f'B{r5}:J{r5}'); ws[f'B{r5}'] = '=' + T('accept'); ws[f'B{r5}'].font = font(9, True, NAVY); ws[f'B{r5}'].alignment = Alignment(indent=1)
-    for c1, c2, key in [(2, 3, 'sig_name'), (4, 7, 'sig_date'), (8, 10, 'sig_sig')]:
+    for c1, c2, key in [(2, 3, 'sig_name'), (4, 6, 'sig_date'), (7, 8, 'sig_sig')]:
         ws.merge_cells(start_row=r5 + 1, start_column=c1, end_row=r5 + 4, end_column=c2)
         ws.cell(r5 + 1, c1).value = '=' + T(key); ws.cell(r5 + 1, c1).font = font(8, c=MUTED); ws.cell(r5 + 1, c1).alignment = Alignment(vertical='top', indent=1)
         for rr in range(r5 + 1, r5 + 5):
