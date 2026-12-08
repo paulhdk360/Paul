@@ -66,8 +66,10 @@ for i in (31, 32): S[i]._element.getparent().remove(S[i]._element)
 from pptx.util import Pt
 from pptx.dml.color import RGBColor
 from PIL import Image as _I
-GAP = 150000; sc = (6134100 - 2 * GAP) / (1021 + 1269 + 1438); x = 711200; yy = y + 1000000
-for k, lab in ((1, 'BOX x BOX'), (2, 'PIN x BOX'), (3, 'PIN x PIN')):
+GAP = 700000; sc = 0.72 * (6134100 - GAP) / (1021 + 1438); x = 711200 + 1100000; yy = y + 950000
+im = _I.open('crossover_images/xo_2.png'); W = 4200000      # Pin x Box en haut de page, au-dessus des bandes bleues
+s.shapes.add_picture('crossover_images/xo_2.png', Emu(711200), Emu(900000), Emu(W), Emu(int(W * im.size[1] / im.size[0])))
+for k, lab in ((1, 'BOX x BOX'), (3, 'PIN x PIN')):
     im = _I.open('crossover_images/xo_%d.png' % k); w, h = int(im.size[0] * sc), int(im.size[1] * sc)
     tb = s.shapes.add_textbox(Emu(x), Emu(yy), Emu(w), Emu(130000)); tf = tb.text_frame; tf.margin_left = tf.margin_top = tf.margin_bottom = 0
     r = tf.paragraphs[0].add_run(); r.text = lab; r.font.size = Pt(7); r.font.name = 'Ubuntu Mono'; r.font.bold = True; r.font.color.rgb = RGBColor(0x19, 0x4E, 0x9A)
