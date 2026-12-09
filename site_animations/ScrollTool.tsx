@@ -63,7 +63,7 @@ function createScene(THREE, container, opts) {
   const GAP0 = 0.04, GAP1 = 1.6, total0 = parts.reduce((s, p) => s + p.len, 0) + GAP0 * (parts.length - 1);
   const root = new THREE.Group(); parts.forEach(p => root.add(p.obj)); scene.add(root);
   // étiquettes HTML
-  const labels = parts.map(p => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;font:600 12px/1 "Ubuntu Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#eaf2fa;padding:6px 9px;border:1px solid rgba(0,174,239,.7);background:rgba(8,32,63,.72);border-radius:3px;white-space:nowrap;text-align:center;line-height:1.35;opacity:0;transition:opacity .25s'; container.appendChild(d); return d });
+  const labels = parts.map((p, pi) => { const d = document.createElement('div'); d.onclick = () => { opts && opts.onPick && opts.onPick(pi) }; d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;cursor:pointer;font:600 12px/1 "Ubuntu Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#eaf2fa;padding:6px 9px;border:1px solid rgba(0,174,239,.7);background:rgba(8,32,63,.72);border-radius:3px;white-space:nowrap;text-align:center;line-height:1.35;opacity:0;transition:opacity .25s'; container.appendChild(d); return d });
   container.style.position = container.style.position || 'relative';
   let lang = opts && opts.lang || 'fr', prog = 0;
   const ease = t => t * t * (3 - 2 * t), clamp = (a, b, x) => Math.min(b, Math.max(a, x)), seg = (a, b, x) => ease(clamp(0, 1, (x - a) / (b - a)));
@@ -82,7 +82,7 @@ function createScene(THREE, container, opts) {
     const cx = centers[3] * f, d = dist * (1 - .6 * f), up = 1.1 * (1 - f) + .2 * f;
     root.position.y = up; cam.position.set(cx, up + .8, d); cam.lookAt(cx, up, 0);
     cam.updateProjectionMatrix();
-    parts.forEach((q, i) => { v.set(centers[i], .9, 0); root.localToWorld(v); v.project(cam); const on = explode > .55 || (f > .3 && i === 3); labels[i].style.opacity = on ? 1 : 0; labels[i].innerHTML = '<b style="font-weight:700">' + q.label[lang] + '</b><br><span style="color:#00aeef;font-weight:500">' + q.sub + '</span>'; labels[i].style.transform = `translate(${((v.x + 1) / 2 * W()).toFixed(0)}px,${((1 - v.y) / 2 * H() - (i % 2 ? 40 : 78)).toFixed(0)}px) translate(-50%,0)` });
+    parts.forEach((q, i) => { v.set(centers[i], .9, 0); root.localToWorld(v); v.project(cam); const on = explode > .55 || (f > .3 && i === 3); labels[i].style.opacity = on ? 1 : 0; labels[i].style.pointerEvents = on ? 'auto' : 'none'; labels[i].innerHTML = '<b style="font-weight:700">' + q.label[lang] + '</b><br><span style="color:#00aeef;font-weight:500">' + q.sub + '</span>'; labels[i].style.transform = `translate(${((v.x + 1) / 2 * W()).toFixed(0)}px,${((1 - v.y) / 2 * H() - (i % 2 ? 40 : 78)).toFixed(0)}px) translate(-50%,0)` });
     renderer.render(scene, cam);
   }
   let raf = 0, dirty = true; const loop = () => { raf = requestAnimationFrame(loop); if (dirty) { frame(); dirty = false } }; loop();
