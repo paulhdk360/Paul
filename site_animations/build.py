@@ -1,9 +1,9 @@
 # Génère ScrollTool.tsx (composant Framer) et demo.html à partir de core.js : python3 -I build.py
 core = open('core.js').read()
 STEPS = [
- ("Un outil, des pièces maîtrisées", "One tool, fully controlled parts", "Chaque outil est assemblé, inspecté et réparé dans notre atelier de Lons.", "Every tool is assembled, inspected and repaired in our Lons workshop."),
- ("On le démonte pièce par pièce", "Taken apart piece by piece", "Raccords, crossover, corps, stabilisateur, fraise : tout est traçable et remplaçable.", "Top sub, crossover, body, stabilizer, mill: every part is traceable and replaceable."),
- ("Le détail qui fait la différence", "The detail that matters", "Connexions REG, IF, EU : nous adaptons l’outil à votre garniture.", "REG, IF and EU connections: we adapt the tool to your string."),
+ ("Une BHA assemblée en atelier", "A BHA assembled in our workshop", "Crossover, drill collar, stabilisateur, section mill et taper mill : connexions 6-5/8\" REG contrôlées avant départ.", "Crossover, drill collar, stabilizer, section mill and taper mill: 6-5/8\" REG connections checked before dispatch."),
+ ("Chaque élément, traçable", "Every element, traceable", "Du crossover 4-1/2\" IF jusqu’à la taper mill, chaque pièce est identifiée et remplaçable.", "From the 4-1/2\" IF crossover to the taper mill, every part is identified and replaceable."),
+ ("Section Mill 11 700, couteaux sortis", "Section Mill 11 700, knives out", "Les couteaux s’ouvrent au fond pour découper le tubage à la profondeur voulue.", "The knives open downhole to cut the casing at the required depth."),
  ("Prêt pour le puits", "Ready for the well", "Stock de 2 500 outils, équipes mobilisables sous 24/48h.", "2,500 tools in stock, crews ready within 24/48h.")]
 tsx = '''// Composant Framer : outil de fond de puits 3D piloté par le scroll (FR / EN).
 // Framer > Assets > Code > New component > coller ce fichier. Placer le composant en pleine largeur dans la page.

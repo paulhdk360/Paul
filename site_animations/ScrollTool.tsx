@@ -27,18 +27,21 @@ function createScene(THREE, container, opts) {
   const mBlue = M(BLUE, 0.55, 0.32), mBlack = M(BLACK, 0.7, 0.35), mSteel = M(STEEL, 0.9, 0.35), mDeep = M(DEEP, 0.6, 0.4), mCarb = M(0xc9a64a, 0.8, 0.3);
   const lathe = (pts, mat) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 64); const m = new THREE.Mesh(g, mat); m.rotation.z = -Math.PI / 2; return m };   // axe de l'outil = X
   const thread = (r, len, mat) => { const g = new THREE.Group(); const n = 14; for (let i = 0; i < n; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.035, 8, 48), mat); t.rotation.y = Math.PI / 2; t.position.x = -len / 2 + (i + .5) * len / n; g.add(t) } g.add(lathe([[0, -len / 2], [r * .95, -len / 2], [r * .95, len / 2], [0, len / 2]], mat)); return g };
-  // segments : de gauche (haut de la garniture) à droite (fond)
+  // BHA, de gauche (haut, vers la garniture) à droite (fond) : XO, drill collar, stabilisateur, section mill, taper mill
   const parts = [];
-  const add = (obj, len, key, label) => { parts.push({ obj, len, key, label }); scene.add(obj) };
-  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.55, 0], [.55, 1.6], [.46, 1.75], [.46, 2.2], [0, 2.2]], mBlue)); const t = thread(.38, .9, mSteel); t.position.x = -.4; g.add(t); add(g, 2.7, 'top', { fr: 'Raccord de tête', en: 'Top sub' }) }
-  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.52, 0], [.52, 1.8], [0, 1.8]], mBlue)); g.add(lathe([[0, 1.8], [.52, 1.8], [.38, 2.4], [.38, 3.4], [0, 3.4]], mBlack)); add(g, 3.4, 'xo', { fr: 'Crossover', en: 'Crossover' }) }
-  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.4, 0], [.4, 3.6], [0, 3.6]], mDeep)); for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.41, .04, 8, 48), mSteel); r.rotation.y = Math.PI / 2; r.position.x = .6 + i * .8; g.add(r) } add(g, 3.6, 'body', { fr: 'Corps de l’outil', en: 'Tool body' }) }
-  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.4, 0], [.4, 2.4], [0, 2.4]], mBlack)); for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2, .12, .34), mBlue); b.position.x = 1.2; const w = new THREE.Group(); w.add(b); b.position.y = .55; w.rotation.x = i * Math.PI / 2; g.add(w) } add(g, 2.4, 'stab', { fr: 'Stabilisateur', en: 'Stabilizer' }) }
-  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.4, 0], [.4, 1.2], [.55, 1.5], [.55, 2.4], [.3, 2.8], [0, 2.9]], mSteel)); for (let i = 0; i < 12; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(.28, .14, .16), mCarb); const a = i / 12 * Math.PI * 2; c.position.set(2.1, Math.cos(a) * .55, Math.sin(a) * .55); c.rotation.x = -a; g.add(c) } add(g, 2.9, 'mill', { fr: 'Fraise carbure', en: 'Carbide mill' }) }
+  const add = (obj, len, label, sub) => { parts.push({ obj, len, label, sub }); scene.add(obj) };
+  const pin = (g, len, L) => { const t = thread(.3, .7, mSteel); t.position.x = L + .35; g.add(t) };            // filetage mâle vers le fond
+  const knives = [];
+  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.5, 0], [.5, 1.1], [.36, 1.7], [.36, 2.3], [0, 2.3]], mBlue)); g.children[0].material = mBlue;
+    const b = lathe([[0, 1.1], [.5, 1.1], [.36, 1.7], [.36, 2.3], [0, 2.3]], mBlack); g.add(b); pin(g, 0, 2.3); add(g, 2.3, { fr: 'Crossover', en: 'Crossover' }, '6-5/8" REG Pin × 4-1/2" IF Box') }
+  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.5, 0], [.5, 5.6], [0, 5.6]], mDeep)); for (const x of [.25, 5.35]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.505, .03, 8, 48), mSteel); r.rotation.y = Math.PI / 2; r.position.x = x; g.add(r) } pin(g, 0, 5.6); add(g, 5.6, { fr: 'Masse-tige (drill collar)', en: 'Drill collar' }, '6-5/8" REG Pin × Box') }
+  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.46, 0], [.46, 3], [0, 3]], mBlack)); for (let i = 0; i < 4; i++) { const w = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(1.7, .1, .3), mBlue); b.position.set(1.5, .62, 0); w.add(b); w.rotation.x = i * Math.PI / 2 + Math.PI / 4; g.add(w) } pin(g, 0, 3); add(g, 3, { fr: 'Stabilisateur', en: 'Stabilizer' }, '6-5/8" REG Pin') }
+  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.5, 0], [.5, 3.6], [0, 3.6]], mSteel)); for (let i = 0; i < 3; i++) { const w = new THREE.Group(), pv = new THREE.Group(), k = new THREE.Mesh(new THREE.BoxGeometry(1.5, .08, .34), mCarb); k.position.set(.75, 0, 0); pv.add(k); pv.position.set(.6, .52, 0); w.add(pv); w.rotation.x = i * Math.PI * 2 / 3; knives.push(pv); g.add(w) } pin(g, 0, 3.6); add(g, 3.6, { fr: 'Section Mill 11 700 · couteaux', en: 'Section Mill 11 700 · knives' }, '6-5/8" REG Pin') }
+  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.5, 0], [.5, .8], [.3, 3], [.14, 3.2], [0, 3.2]], mSteel)); for (let i = 0; i < 18; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(.4, .09, .13), mCarb), a = i / 18 * Math.PI * 2, k = i % 3; c.position.set(1.2 + k * .7, Math.cos(a) * (.48 - k * .08), Math.sin(a) * (.48 - k * .08)); c.rotation.x = -a; g.add(c) } pin(g, 0, 3.2); add(g, 3.2, { fr: 'Taper Mill', en: 'Taper mill' }, '6-5/8" REG Pin') }
   const GAP0 = 0.04, GAP1 = 1.6, total0 = parts.reduce((s, p) => s + p.len, 0) + GAP0 * (parts.length - 1);
   const root = new THREE.Group(); parts.forEach(p => root.add(p.obj)); scene.add(root);
   // étiquettes HTML
-  const labels = parts.map(p => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;font:600 12px/1 "Ubuntu Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#eaf2fa;padding:6px 9px;border:1px solid rgba(0,174,239,.7);background:rgba(8,32,63,.72);border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .25s'; container.appendChild(d); return d });
+  const labels = parts.map(p => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;font:600 12px/1 "Ubuntu Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#eaf2fa;padding:6px 9px;border:1px solid rgba(0,174,239,.7);background:rgba(8,32,63,.72);border-radius:3px;white-space:nowrap;text-align:center;line-height:1.35;opacity:0;transition:opacity .25s'; container.appendChild(d); return d });
   container.style.position = container.style.position || 'relative';
   let lang = opts && opts.lang || 'fr', prog = 0;
   const ease = t => t * t * (3 - 2 * t), clamp = (a, b, x) => Math.min(b, Math.max(a, x)), seg = (a, b, x) => ease(clamp(0, 1, (x - a) / (b - a)));
@@ -49,14 +52,15 @@ function createScene(THREE, container, opts) {
     const gap = GAP0 + (GAP1 - GAP0) * explode, tot = parts.reduce((s, q) => s + q.len, 0) + gap * (parts.length - 1);
     let x = -tot / 2; const centers = [];
     parts.forEach((q, i) => { const slide = (1 - intro) * (i % 2 ? 9 : -9); q.obj.position.set(x + slide, (1 - intro) * (i % 2 ? 2 : -2), 0); q.obj.rotation.x = (1 - intro) * 2 + explode * (i * .35); centers.push(x + q.len / 2); x += q.len + gap });
+    const open = seg(.56, .7, p) * (1 - seg(.74, .84, p)); knives.forEach(k => { k.rotation.z = open * 1.25 });
     root.rotation.y = -.55 + p * 1.4 + (1 - intro) * .6; root.rotation.z = -.12 + explode * .1;
     const aspect = W() / H(), th = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     const dist = (tot / 2 * 1.18) / (th * Math.min(aspect, 2.4));                      // tout l'outil tient dans la largeur
     const f = seg(.5, .66, p) * (1 - seg(.72, .86, p));                                  // zoom sur le crossover (phase 3)
-    const cx = centers[1] * f, d = dist * (1 - .6 * f), up = 1.1 * (1 - f) + .2 * f;
+    const cx = centers[3] * f, d = dist * (1 - .72 * f), up = 1.1 * (1 - f) + .2 * f;
     root.position.y = up; cam.position.set(cx, up + .8, d); cam.lookAt(cx, up, 0);
     cam.updateProjectionMatrix();
-    parts.forEach((q, i) => { v.set(centers[i], .9, 0); root.localToWorld(v); v.project(cam); const on = explode > .55 || (f > .3 && i === 1); labels[i].style.opacity = on ? 1 : 0; labels[i].textContent = q.label[lang]; labels[i].style.transform = `translate(${((v.x + 1) / 2 * W()).toFixed(0)}px,${((1 - v.y) / 2 * H() - 40).toFixed(0)}px) translate(-50%,0)` });
+    parts.forEach((q, i) => { v.set(centers[i], .9, 0); root.localToWorld(v); v.project(cam); const on = explode > .55 || (f > .3 && i === 3); labels[i].style.opacity = on ? 1 : 0; labels[i].innerHTML = '<b style="font-weight:700">' + q.label[lang] + '</b><br><span style="color:#00aeef;font-weight:500">' + q.sub + '</span>'; labels[i].style.transform = `translate(${((v.x + 1) / 2 * W()).toFixed(0)}px,${((1 - v.y) / 2 * H() - 40).toFixed(0)}px) translate(-50%,0)` });
     renderer.render(scene, cam);
   }
   let raf = 0, dirty = true; const loop = () => { raf = requestAnimationFrame(loop); if (dirty) { frame(); dirty = false } }; loop();
@@ -64,7 +68,7 @@ function createScene(THREE, container, opts) {
   return { setProgress(x) { prog = clamp(0, 1, x); dirty = true }, setLang(l) { lang = l; dirty = true }, destroy() { cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); labels.forEach(l => l.remove()); renderer.domElement.remove() } };
 }
 
-const STEPS = [{"fr": ["Un outil, des pièces maîtrisées", "Chaque outil est assemblé, inspecté et réparé dans notre atelier de Lons."], "en": ["One tool, fully controlled parts", "Every tool is assembled, inspected and repaired in our Lons workshop."]}, {"fr": ["On le démonte pièce par pièce", "Raccords, crossover, corps, stabilisateur, fraise : tout est traçable et remplaçable."], "en": ["Taken apart piece by piece", "Top sub, crossover, body, stabilizer, mill: every part is traceable and replaceable."]}, {"fr": ["Le détail qui fait la différence", "Connexions REG, IF, EU : nous adaptons l’outil à votre garniture."], "en": ["The detail that matters", "REG, IF and EU connections: we adapt the tool to your string."]}, {"fr": ["Prêt pour le puits", "Stock de 2 500 outils, équipes mobilisables sous 24/48h."], "en": ["Ready for the well", "2,500 tools in stock, crews ready within 24/48h."]}]
+const STEPS = [{"fr": ["Une BHA assemblée en atelier", "Crossover, drill collar, stabilisateur, section mill et taper mill : connexions 6-5/8" REG contrôlées avant départ."], "en": ["A BHA assembled in our workshop", "Crossover, drill collar, stabilizer, section mill and taper mill: 6-5/8" REG connections checked before dispatch."]}, {"fr": ["Chaque élément, traçable", "Du crossover 4-1/2" IF jusqu’à la taper mill, chaque pièce est identifiée et remplaçable."], "en": ["Every element, traceable", "From the 4-1/2" IF crossover to the taper mill, every part is identified and replaceable."]}, {"fr": ["Section Mill 11 700, couteaux sortis", "Les couteaux s’ouvrent au fond pour découper le tubage à la profondeur voulue."], "en": ["Section Mill 11 700, knives out", "The knives open downhole to cut the casing at the required depth."]}, {"fr": ["Prêt pour le puits", "Stock de 2 500 outils, équipes mobilisables sous 24/48h."], "en": ["Ready for the well", "2,500 tools in stock, crews ready within 24/48h."]}]
 
 export default function ScrollTool(props: { lang: "fr" | "en"; hauteur: number; fond: string; texte: string; accent: string }) {
     const wrap = React.useRef<HTMLDivElement>(null)
