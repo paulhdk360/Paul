@@ -1,6 +1,32 @@
 <meta charset="utf-8">
 <!-- accueil:attr:start --><script>document.documentElement.dataset.home='classic';document.documentElement.dataset.exp='on'</script><!-- accueil:attr:end -->
-<title>Enedril Maquette Site</title>
+<title>Forage dirigé, MWD et fishing | Enedril, Lons (64)</title>
+<!-- seo:start -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><!-- maquette : à retirer à la mise en ligne -->
+<meta name="description" content="Services de forage dirigé, MWD et fishing, 2 500 outils en stock, atelier intégré à Lons. Équipes mobilisables sous 24/48h, jusqu'à 3 000 m TVD.">
+<meta name="theme-color" content="#08203F">
+<link rel="canonical" href="https://www.enedril.com/fr/">
+<link rel="alternate" hreflang="fr" href="https://www.enedril.com/fr/">
+<link rel="alternate" hreflang="en" href="https://www.enedril.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.enedril.com/fr/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Enedril">
+<meta property="og:title" content="Forage dirigé, MWD et fishing | Enedril, Lons (64)"><meta property="og:description" content="Services de forage dirigé, MWD et fishing, 2 500 outils en stock, atelier intégré à Lons. Équipes mobilisables sous 24/48h, jusqu'à 3 000 m TVD.">
+<meta property="og:url" content="https://www.enedril.com/fr/"><meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://www.enedril.com/og-enedril-1200x630.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Enedril", "alternateName": "Enedril Fishing and Drilling Solutions", "url": "https://www.enedril.com", "description": "Directional drilling, MWD and fishing services and tools for geothermal, oil, gas, underground storage and water wells.", "foundingDate": "2013", "telephone": "+33559045045", "email": "info@enedril.fr", "address": {"@type": "PostalAddress", "streetAddress": "3 avenue des Lacs", "postalCode": "64140", "addressLocality": "Lons", "addressCountry": "FR"}, "sameAs": ["https://www.linkedin.com/company/enedril"]}</script>
+<script>
+(function(){var T={"fr": ["Forage dirigé, MWD et fishing | Enedril, Lons (64)", "Services de forage dirigé, MWD et fishing, 2 500 outils en stock, atelier intégré à Lons. Équipes mobilisables sous 24/48h, jusqu'à 3 000 m TVD."], "en": ["Directional Drilling, MWD & Fishing | Enedril, France", "Directional drilling, MWD and fishing services. 2,500 tools in stock, in-house workshop in Lons, France. Crews ready within 24/48h, down to 3,000 m TVD."]};
+document.documentElement.lang=document.documentElement.lang||'fr';
+function m(s){return document.querySelector(s)}
+function seo(){var l=document.documentElement.lang==='en'?'en':'fr',t=T[l];document.title=t[0];
+m('meta[name=description]').content=t[1];m('meta[property="og:title"]').content=t[0];m('meta[property="og:description"]').content=t[1];
+m('meta[property="og:locale"]').content=l==='en'?'en_GB':'fr_FR';m('meta[property="og:locale:alternate"]').content=l==='en'?'fr_FR':'en_GB';
+m('meta[property="og:url"]').content=m('link[rel=canonical]').href='https://www.enedril.com/'+l+'/'}
+seo();new MutationObserver(seo).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(function(){var l=document.documentElement.lang==='en'?'en':'fr';if(document.title!==T[l][0])document.title=T[l][0]}).observe(document.querySelector('title'),{childList:true});})();
+</script>
+<!-- seo:end -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Concept: le site se lit comme un puits dirigé. chaque section porte sa profondeur. */
@@ -916,7 +942,7 @@ const numFix=s=>s.replace(/(\d),(\d)/g,'$1.$2').replace(/(\d) (\d{3})(?!\d)/g,'$
 function toEN(k){if(Object.prototype.hasOwnProperty.call(EN,k))return EN[k];
   if(/^[−\-±\d\s\/",.°–C]+$/.test(k)||/^[−\-]?[\d\/"\- .,]+ à [\d\/"\- .,]+$/.test(k))return numFix(k).replace(' à ',' to ');return null}
 function applyLang(){
-  const en=LANG==='en';document.documentElement.lang=LANG;document.title=en?'Enedril Site Mockup':'Enedril Maquette Site';
+  const en=LANG==='en';document.documentElement.lang=LANG;document.title=en?'Directional Drilling, MWD & Fishing | Enedril, France':'Forage dirigé, MWD et fishing | Enedril, Lons (64)';
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return(!p||['SCRIPT','STYLE'].includes(p.tagName))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
   let n;while(n=w.nextNode()){
     if(!en){if(ORIG.has(n)){n.nodeValue=ORIG.get(n);ORIG.delete(n)}continue}
