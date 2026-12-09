@@ -1,4 +1,4 @@
-# Injecte la section « Forage dirigé » (animation scroll 3D) dans ../enedril-maquette.html, avant #forage : python3 -I integrer_puits.py [three_src]
+# Injecte la section « Forage dirigé » (animation scroll 3D) dans ../enedril-maquette.html, juste après le hero (accueil) : python3 -I integrer_puits.py [three_src]
 import re, sys, json
 THREE = sys.argv[1] if len(sys.argv) > 1 else 'https://unpkg.com/three@0.160.0/build/three.module.js'
 core = open('core_well.js').read()
@@ -20,7 +20,7 @@ css = '''<!-- puits:css:start --><style>
 @media (prefers-reduced-motion:reduce){#puits{height:auto}#puits .stick{position:relative;height:80vh}}
 </style><!-- puits:css:end -->'''
 html = '''<!-- puits:html:start -->
-<section id="puits" data-depth="900" aria-label="Forage dirigé, du puits vertical à la cible"><div class="stick"><div class="view" id="puits-view" role="img" aria-label="Coupe d'un puits dirigé : vertical, kick-off, montée en inclinaison, drain horizontal dans le réservoir"></div>
+<section id="puits" data-depth="50" aria-label="Forage dirigé, du puits vertical à la cible"><div class="stick"><div class="view" id="puits-view" role="img" aria-label="Coupe d'un puits dirigé : vertical, kick-off, montée en inclinaison, drain horizontal dans le réservoir"></div>
 <div class="hud"><div><span id="hd-t1"></span><b id="hd-tvd">0 m</b></div><div><span id="hd-t2"></span><b id="hd-inc">0°</b></div><div><span id="hd-t3"></span><b id="hd-md">0 m</b></div></div>
 <div class="cap"><small id="pz-n"></small><h2 id="pz-h"></h2><p id="pz-p"></p></div><div class="note" id="pz-note"></div></div></section>
 <!-- puits:html:end -->'''
@@ -44,7 +44,7 @@ new MutationObserver(()=>{const l=getLang();if(l!==lang){lang=l;if(sc)sc.setLang
 <!-- puits:js:end -->'''
 p = '../enedril-maquette.html'; s = open(p).read()
 for k in ('css', 'html', 'js'): s = re.sub(r'<!-- puits:%s:start -->.*?<!-- puits:%s:end -->\n?' % (k, k), '', s, flags=re.S)
-assert '<section id="forage"' in s
-s = s.replace('<section id="forage"', css + '\n' + html + '\n\n<section id="forage"', 1)
+assert '<section id="qui-sommes-nous"' in s
+s = s.replace('<section id="qui-sommes-nous"', css + '\n' + html + '\n\n<section id="qui-sommes-nous"', 1)
 s = s.rstrip('\n') + '\n' + js + '\n'
 open(p, 'w').write(s); print('ok')

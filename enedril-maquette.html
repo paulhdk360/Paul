@@ -636,24 +636,26 @@ html[data-exp="on"] .stat b{transition:color .3s}
 
 
 
-<!-- bha:css:start --><style>
-#bha{position:relative;height:430vh;background:radial-gradient(900px 600px at 80% 0,rgba(0,174,239,.16),transparent 70%),var(--deep);color:var(--on-deep)}
-#bha .stick{position:sticky;top:0;height:100vh;overflow:hidden}
-#bha .view{position:absolute;inset:0}
-#bha .cap{position:absolute;left:max(24px,6vw);bottom:calc(9vh + 20px);max-width:540px;pointer-events:none}
-#bha .cap small{color:var(--cyan);font:500 .8rem/1 var(--f-mono);letter-spacing:.14em}
-#bha .cap h2{margin:10px 0 8px;font-size:clamp(2rem,5vw,3.6rem);color:#fff}
-#bha .cap p{color:var(--on-deep-muted);font-size:1.05rem}
-#bha .cta{position:absolute;left:max(24px,6vw);bottom:calc(9vh - 64px);opacity:0;pointer-events:none;transition:opacity .4s}#bha .cta.on{opacity:1;pointer-events:auto}
-#bha .hint{position:absolute;right:max(24px,4vw);bottom:9vh;font:500 .75rem/1 var(--f-mono);letter-spacing:.12em;color:var(--on-deep-muted);text-transform:uppercase}
-@media (max-width:700px){#bha{height:360vh}#bha .cap{bottom:6vh}#bha .cta{position:absolute;left:max(24px,6vw);bottom:calc(9vh - 64px);opacity:0;pointer-events:none;transition:opacity .4s}#bha .cta.on{opacity:1;pointer-events:auto}
-#bha .hint{display:none}}
-@media (prefers-reduced-motion:reduce){#bha{height:auto}#bha .stick{position:relative;height:80vh}}
-</style><!-- bha:css:end -->
-<!-- bha:html:start -->
-<section id="bha" data-depth="40" aria-label="Notre BHA, de l'atelier au puits"><div class="stick"><div class="view" id="bha-view" role="img" aria-label="BHA en 3D : crossover, drill collar, stabilisateur, section mill et taper mill"></div>
-<div class="cap"><small id="bha-n"></small><h2 id="bha-h"></h2><p id="bha-p"></p></div><a class="btn btn-primary cta" id="bha-cta" href="#catalogue"></a><div class="hint" id="bha-hint"></div></div></section>
-<!-- bha:html:end -->
+
+
+<!-- puits:css:start --><style>
+#puits{position:relative;height:430vh;background:linear-gradient(180deg,var(--deep),#061a33);color:var(--on-deep)}
+#puits .stick{position:sticky;top:0;height:100vh;overflow:hidden}#puits .view{position:absolute;inset:0}#puits .stick::after{content:'';position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(0deg,rgba(6,26,51,.94),transparent);pointer-events:none}
+#puits .cap{z-index:2;position:absolute;left:max(24px,6vw);bottom:9vh;max-width:540px;pointer-events:none;text-shadow:0 2px 14px rgba(4,16,31,.9)}
+#puits .cap small{color:var(--cyan);font:500 .8rem/1 var(--f-mono);letter-spacing:.14em}
+#puits .cap h2{margin:10px 0 8px;font-size:clamp(2rem,5vw,3.6rem);color:#fff}#puits .cap p{color:#c9d8e8;font-size:1.05rem}
+#puits .hud{position:absolute;right:max(16px,4vw);top:110px;display:grid;gap:10px;font-family:var(--f-mono);pointer-events:none}
+#puits .hud div{background:rgba(8,32,63,.78);border:1px solid rgba(0,174,239,.55);border-radius:6px;padding:10px 14px;min-width:190px}
+#puits .hud b{display:block;font:600 1.7rem/1.1 var(--f-display);color:#fff;letter-spacing:.02em}#puits .hud span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+#puits .note{z-index:2;position:absolute;right:max(16px,4vw);bottom:9vh;font:500 .7rem/1 var(--f-mono);letter-spacing:.12em;color:var(--on-deep-muted);text-transform:uppercase}
+@media (max-width:700px){#puits{height:360vh}#puits .hud{top:84px;right:12px;left:12px;grid-template-columns:1fr 1fr 1fr}#puits .hud div{min-width:0;padding:8px}#puits .hud b{font-size:1.2rem}#puits .note{display:none}}
+@media (prefers-reduced-motion:reduce){#puits{height:auto}#puits .stick{position:relative;height:80vh}}
+</style><!-- puits:css:end -->
+<!-- puits:html:start -->
+<section id="puits" data-depth="50" aria-label="Forage dirigé, du puits vertical à la cible"><div class="stick"><div class="view" id="puits-view" role="img" aria-label="Coupe d'un puits dirigé : vertical, kick-off, montée en inclinaison, drain horizontal dans le réservoir"></div>
+<div class="hud"><div><span id="hd-t1"></span><b id="hd-tvd">0 m</b></div><div><span id="hd-t2"></span><b id="hd-inc">0°</b></div><div><span id="hd-t3"></span><b id="hd-md">0 m</b></div></div>
+<div class="cap"><small id="pz-n"></small><h2 id="pz-h"></h2><p id="pz-p"></p></div><div class="note" id="pz-note"></div></div></section>
+<!-- puits:html:end -->
 
 <section id="qui-sommes-nous" data-depth="100">
   <div class="wrap">
@@ -725,6 +727,26 @@ html[data-exp="on"] .stat b{transition:color .3s}
   <a class="tel" href="tel:+33559045045">+33 (0)5 59 04 50 45</a>
 </div></section>
 
+
+<!-- bha:css:start --><style>
+#bha{position:relative;height:430vh;background:radial-gradient(900px 600px at 80% 0,rgba(0,174,239,.16),transparent 70%),var(--deep);color:var(--on-deep)}
+#bha .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#bha .view{position:absolute;inset:0}
+#bha .cap{position:absolute;left:max(24px,6vw);bottom:calc(9vh + 20px);max-width:540px;pointer-events:none}
+#bha .cap small{color:var(--cyan);font:500 .8rem/1 var(--f-mono);letter-spacing:.14em}
+#bha .cap h2{margin:10px 0 8px;font-size:clamp(2rem,5vw,3.6rem);color:#fff}
+#bha .cap p{color:var(--on-deep-muted);font-size:1.05rem}
+#bha .cta{position:absolute;left:max(24px,6vw);bottom:calc(9vh - 64px);opacity:0;pointer-events:none;transition:opacity .4s}#bha .cta.on{opacity:1;pointer-events:auto}
+#bha .hint{position:absolute;right:max(24px,4vw);bottom:9vh;font:500 .75rem/1 var(--f-mono);letter-spacing:.12em;color:var(--on-deep-muted);text-transform:uppercase}
+@media (max-width:700px){#bha{height:360vh}#bha .cap{bottom:6vh}#bha .cta{position:absolute;left:max(24px,6vw);bottom:calc(9vh - 64px);opacity:0;pointer-events:none;transition:opacity .4s}#bha .cta.on{opacity:1;pointer-events:auto}
+#bha .hint{display:none}}
+@media (prefers-reduced-motion:reduce){#bha{height:auto}#bha .stick{position:relative;height:80vh}}
+</style><!-- bha:css:end -->
+<!-- bha:html:start -->
+<section id="bha" data-depth="650" aria-label="Notre BHA, de l'atelier au puits"><div class="stick"><div class="view" id="bha-view" role="img" aria-label="BHA en 3D : crossover, drill collar, stabilisateur, section mill et taper mill"></div>
+<div class="cap"><small id="bha-n"></small><h2 id="bha-h"></h2><p id="bha-p"></p></div><a class="btn btn-primary cta" id="bha-cta" href="#catalogue"></a><div class="hint" id="bha-hint"></div></div></section>
+<!-- bha:html:end -->
+
 <section id="catalogue" data-depth="700">
   <div class="wrap">
     <div class="sec-head"><div class="eyebrow">700 m · Catalogue fishing</div><h2>2 500 outils en stock, à la location ou à l'achat</h2><p>Sélection des principaux outils. Le catalogue complet est disponible sur demande, et nous concevons des outils sur mesure avec un atelier partenaire certifié API 5 &amp; 7.</p></div>
@@ -736,24 +758,6 @@ html[data-exp="on"] .stat b{transition:color .3s}
 </section>
 
 
-<!-- puits:css:start --><style>
-#puits{position:relative;height:430vh;background:linear-gradient(180deg,var(--deep),#061a33);color:var(--on-deep)}
-#puits .stick{position:sticky;top:0;height:100vh;overflow:hidden}#puits .view{position:absolute;inset:0}#puits .stick::after{content:'';position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(0deg,rgba(6,26,51,.94),transparent);pointer-events:none}
-#puits .cap{z-index:2;position:absolute;left:max(24px,6vw);bottom:9vh;max-width:540px;pointer-events:none;text-shadow:0 2px 14px rgba(4,16,31,.9)}
-#puits .cap small{color:var(--cyan);font:500 .8rem/1 var(--f-mono);letter-spacing:.14em}
-#puits .cap h2{margin:10px 0 8px;font-size:clamp(2rem,5vw,3.6rem);color:#fff}#puits .cap p{color:#c9d8e8;font-size:1.05rem}
-#puits .hud{position:absolute;right:max(16px,4vw);top:110px;display:grid;gap:10px;font-family:var(--f-mono);pointer-events:none}
-#puits .hud div{background:rgba(8,32,63,.78);border:1px solid rgba(0,174,239,.55);border-radius:6px;padding:10px 14px;min-width:190px}
-#puits .hud b{display:block;font:600 1.7rem/1.1 var(--f-display);color:#fff;letter-spacing:.02em}#puits .hud span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
-#puits .note{z-index:2;position:absolute;right:max(16px,4vw);bottom:9vh;font:500 .7rem/1 var(--f-mono);letter-spacing:.12em;color:var(--on-deep-muted);text-transform:uppercase}
-@media (max-width:700px){#puits{height:360vh}#puits .hud{top:84px;right:12px;left:12px;grid-template-columns:1fr 1fr 1fr}#puits .hud div{min-width:0;padding:8px}#puits .hud b{font-size:1.2rem}#puits .note{display:none}}
-@media (prefers-reduced-motion:reduce){#puits{height:auto}#puits .stick{position:relative;height:80vh}}
-</style><!-- puits:css:end -->
-<!-- puits:html:start -->
-<section id="puits" data-depth="900" aria-label="Forage dirigé, du puits vertical à la cible"><div class="stick"><div class="view" id="puits-view" role="img" aria-label="Coupe d'un puits dirigé : vertical, kick-off, montée en inclinaison, drain horizontal dans le réservoir"></div>
-<div class="hud"><div><span id="hd-t1"></span><b id="hd-tvd">0 m</b></div><div><span id="hd-t2"></span><b id="hd-inc">0°</b></div><div><span id="hd-t3"></span><b id="hd-md">0 m</b></div></div>
-<div class="cap"><small id="pz-n"></small><h2 id="pz-h"></h2><p id="pz-p"></p></div><div class="note" id="pz-note"></div></div></section>
-<!-- puits:html:end -->
 
 <section id="forage" data-depth="1000">
   <div class="wrap"><div class="dir-grid">
@@ -1145,12 +1149,19 @@ function createWell(THREE, container, opts) {
   const crown = new THREE.Mesh(new THREE.BoxGeometry(.5, .16, .5), M(0xdfe6ee, .5, .4)); crown.position.y = 2.7; rig.add(crown);
   const sub = new THREE.Mesh(new THREE.BoxGeometry(1.5, .3, 1), M(0x42566e, .4, .6)); sub.position.y = .27; rig.add(sub);
   rig.position.set(X0 + .05, .12, -.2); scene.add(rig);
-  // ---- tête de forage : trépan + moteur coudé + MWD
-  const head = new THREE.Group(), mb = M(0x2563d6, .5, .35), mk = M(0x111418, .6, .4), mc = M(0xd9aa3c, .55, .7);
-  const bit = new THREE.Mesh(new THREE.ConeGeometry(.13, .28, 16), mc); bit.rotation.z = -Math.PI / 2; bit.position.x = .14; head.add(bit);
-  const motor = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .8, 16), mb); motor.rotation.z = Math.PI / 2; motor.position.x = -.4; head.add(motor);
-  const mwd = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .5, 16), mk); mwd.rotation.z = Math.PI / 2; mwd.position.x = -1; head.add(mwd);
-  const glow = new THREE.PointLight(0x00aeef, 2.5, 3); glow.position.x = -.4; head.add(glow); scene.add(head);
+  // ---- tête de forage : trépan PDC (couronne dorée à lames et taillants, jupe bleue, queue grise) + collier MWD
+  const head = new THREE.Group(), mbl = M(0x1f4fd1, .5, .35), mgr = M(0x8c9199, .7, .45), mgd = M(0xd8a847, .6, .45), mcu = M(0x1a1d22, .8, .35), mk = M(0x111418, .6, .4);
+  const lt = (pts, mat) => { const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 32), mat); m.rotation.z = -Math.PI / 2; return m };
+  head.add(lt([[0, -.62], [.09, -.62], [.09, -.3], [0, -.3]], mgr));                                         // queue (pin)
+  head.add(lt([[0, -.3], [.21, -.3], [.21, 0], [0, 0]], mbl));                                               // jupe bleue
+  head.add(lt([[0, 0], [.21, 0], [.21, .1], [.17, .22], [.09, .29], [0, .31]], mgd));                        // couronne dorée
+  for (let b = 0; b < 6; b++) { const a = b * Math.PI / 3, w = new THREE.Group(); w.rotation.x = a;
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(.3, .045, .07), mgd); blade.position.set(.15, .19, 0); blade.rotation.z = -.55; w.add(blade);
+    for (let q = 0; q < 3; q++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .03, 12), mcu), s = q / 2; c.position.set(.06 + s * .17, .225 - s * .13, .045); c.rotation.set(0, 0, -.55 - 1.4); w.add(c) }
+    head.add(w) }
+  const mwd = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .5, 16), mk); mwd.rotation.z = Math.PI / 2; mwd.position.x = -.88; head.add(mwd);
+  head.scale.setScalar(1.5);
+  const glow = new THREE.PointLight(0x00aeef, 2.5, 3); glow.position.x = -.2; head.add(glow); scene.add(head);
   // impulsions MWD qui remontent le long du puits
   const pulses = []; for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.16, .012, 6, 32), new THREE.MeshBasicMaterial({ color: 0x00aeef, transparent: true, opacity: 0 })); scene.add(r); pulses.push(r) }
   // ---- étiquettes

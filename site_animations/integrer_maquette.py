@@ -23,7 +23,7 @@ css = '''<!-- bha:css:start --><style>
 @media (prefers-reduced-motion:reduce){#bha{height:auto}#bha .stick{position:relative;height:80vh}}
 </style><!-- bha:css:end -->'''
 html = '''<!-- bha:html:start -->
-<section id="bha" data-depth="40" aria-label="Notre BHA, de l'atelier au puits"><div class="stick"><div class="view" id="bha-view" role="img" aria-label="BHA en 3D : crossover, drill collar, stabilisateur, section mill et taper mill"></div>
+<section id="bha" data-depth="650" aria-label="Notre BHA, de l'atelier au puits"><div class="stick"><div class="view" id="bha-view" role="img" aria-label="BHA en 3D : crossover, drill collar, stabilisateur, section mill et taper mill"></div>
 <div class="cap"><small id="bha-n"></small><h2 id="bha-h"></h2><p id="bha-p"></p></div><a class="btn btn-primary cta" id="bha-cta" href="#catalogue"></a><div class="hint" id="bha-hint"></div></div></section>
 <!-- bha:html:end -->'''
 js = '''<!-- bha:js:start -->
@@ -46,7 +46,7 @@ new MutationObserver(()=>{const l=getLang();if(l!==lang){lang=l;if(sc)sc.setLang
 p = '../enedril-maquette.html'; s = open(p).read()
 for k in ('css', 'html', 'js'): s = re.sub(r'<!-- bha:%s:start -->.*?<!-- bha:%s:end -->\n?' % (k, k), '', s, flags=re.S)
 if '<meta charset' not in s: s = '<meta charset="utf-8">\n' + s
-s = s.replace('<section id="qui-sommes-nous"', css + '\n' + html + '\n\n<section id="qui-sommes-nous"', 1)
+s = s.replace('<section id="catalogue"', css + '\n' + html + '\n\n<section id="catalogue"', 1)
 s = s.rstrip('\n') + '\n' + js + '\n'
 # nav : lien d'ancre inutile ; la jauge de profondeur lit data-depth
 open(p, 'w').write(s); print('ok', len(s))

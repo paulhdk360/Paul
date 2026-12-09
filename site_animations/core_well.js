@@ -26,12 +26,19 @@ function createWell(THREE, container, opts) {
   const crown = new THREE.Mesh(new THREE.BoxGeometry(.5, .16, .5), M(0xdfe6ee, .5, .4)); crown.position.y = 2.7; rig.add(crown);
   const sub = new THREE.Mesh(new THREE.BoxGeometry(1.5, .3, 1), M(0x42566e, .4, .6)); sub.position.y = .27; rig.add(sub);
   rig.position.set(X0 + .05, .12, -.2); scene.add(rig);
-  // ---- tête de forage : trépan + moteur coudé + MWD
-  const head = new THREE.Group(), mb = M(0x2563d6, .5, .35), mk = M(0x111418, .6, .4), mc = M(0xd9aa3c, .55, .7);
-  const bit = new THREE.Mesh(new THREE.ConeGeometry(.13, .28, 16), mc); bit.rotation.z = -Math.PI / 2; bit.position.x = .14; head.add(bit);
-  const motor = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .8, 16), mb); motor.rotation.z = Math.PI / 2; motor.position.x = -.4; head.add(motor);
-  const mwd = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .5, 16), mk); mwd.rotation.z = Math.PI / 2; mwd.position.x = -1; head.add(mwd);
-  const glow = new THREE.PointLight(0x00aeef, 2.5, 3); glow.position.x = -.4; head.add(glow); scene.add(head);
+  // ---- tête de forage : trépan PDC (couronne dorée à lames et taillants, jupe bleue, queue grise) + collier MWD
+  const head = new THREE.Group(), mbl = M(0x1f4fd1, .5, .35), mgr = M(0x8c9199, .7, .45), mgd = M(0xd8a847, .6, .45), mcu = M(0x1a1d22, .8, .35), mk = M(0x111418, .6, .4);
+  const lt = (pts, mat) => { const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 32), mat); m.rotation.z = -Math.PI / 2; return m };
+  head.add(lt([[0, -.62], [.09, -.62], [.09, -.3], [0, -.3]], mgr));                                         // queue (pin)
+  head.add(lt([[0, -.3], [.21, -.3], [.21, 0], [0, 0]], mbl));                                               // jupe bleue
+  head.add(lt([[0, 0], [.21, 0], [.21, .1], [.17, .22], [.09, .29], [0, .31]], mgd));                        // couronne dorée
+  for (let b = 0; b < 6; b++) { const a = b * Math.PI / 3, w = new THREE.Group(); w.rotation.x = a;
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(.3, .045, .07), mgd); blade.position.set(.15, .19, 0); blade.rotation.z = -.55; w.add(blade);
+    for (let q = 0; q < 3; q++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .03, 12), mcu), s = q / 2; c.position.set(.06 + s * .17, .225 - s * .13, .045); c.rotation.set(0, 0, -.55 - 1.4); w.add(c) }
+    head.add(w) }
+  const mwd = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .5, 16), mk); mwd.rotation.z = Math.PI / 2; mwd.position.x = -.88; head.add(mwd);
+  head.scale.setScalar(1.5);
+  const glow = new THREE.PointLight(0x00aeef, 2.5, 3); glow.position.x = -.2; head.add(glow); scene.add(head);
   // impulsions MWD qui remontent le long du puits
   const pulses = []; for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.16, .012, 6, 32), new THREE.MeshBasicMaterial({ color: 0x00aeef, transparent: true, opacity: 0 })); scene.add(r); pulses.push(r) }
   // ---- étiquettes
