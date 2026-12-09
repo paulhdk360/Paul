@@ -53,7 +53,7 @@ function createScene(THREE, container, opts) {
     g.add(lathe([[0, 1.5], [.4, 1.5], [.3, 3.2], [.08, 3.9], [0, 3.9]], bk));
     const prof = [[.52, 1.5], [.56, 1.9], [.5, 2.5], [.34, 3.3], [.16, 3.85], [.1, 3.92], [.05, 3.9], [.22, 3.3], [.38, 2.5], [.44, 1.9], [.4, 1.5]].map(p => new THREE.Vector2(p[0], p[1]));
     for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.LatheGeometry(prof, 10, i * Math.PI * 2 / 5, Math.PI * 2 / 5 * .62), au); m.rotation.z = -Math.PI / 2; g.add(m) }
-    pin(g, 0, 3.9); add(g, 3.9, { fr: 'Taper Mill', en: 'Taper mill' }, '6-5/8" REG Pin') }
+    add(g, 3.9, { fr: 'Taper Mill', en: 'Taper mill' }, '6-5/8" REG Pin') }
   const GAP0 = 0.04, GAP1 = 1.6, total0 = parts.reduce((s, p) => s + p.len, 0) + GAP0 * (parts.length - 1);
   const root = new THREE.Group(); parts.forEach(p => root.add(p.obj)); scene.add(root);
   // étiquettes HTML
