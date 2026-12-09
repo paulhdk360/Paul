@@ -52,11 +52,13 @@ function createScene(THREE, container, opts) {
       for (const bx of [2.4, 2.65]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .06, 12), dk); b.position.set(bx, .53, 0); w.add(b) }
       g.add(w) }
     pin(g, 0, 3.6); add(g, 3.6, { fr: 'Section Mill 11 700 · couteaux', en: 'Section Mill 11 700 · knives' }, '6-5/8" REG Pin') }
-  // Taper Mill : arbre bleu + tête conique matricée (grains de carbure), lames avec rainures
-  { const g = new THREE.Group(), bl = M(0x1d6fb0, .5, .35), mx = M(0x8c7358, .35, .95);
-    g.add(lathe([[0, 0], [.4, 0], [.4, 1.3], [0, 1.3]], bl));
-    g.add(lathe([[0, 1.3], [.56, 1.3], [.56, 1.6], [.4, 3.1], [.16, 3.9], [.1, 3.9], [0, 3.9]], mx));
-    for (let i = 0; i < 6; i++) { const w = new THREE.Group(), cut = new THREE.Mesh(new THREE.BoxGeometry(2.2, .16, .12), bl); cut.position.set(2.7, .38, 0); cut.rotation.z = -.2; w.add(cut); w.rotation.x = i * Math.PI / 3; g.add(w) }
+  // Taper Mill : arbre noir, bague dorée, tête conique fendue en 5 pétales matricés dorés (d'après les visuels)
+  { const g = new THREE.Group(), bk = M(0x15181c, .6, .4), au = new THREE.MeshStandardMaterial({ color: 0xd9aa3c, metalness: .55, roughness: .8, flatShading: true, side: THREE.DoubleSide });
+    g.add(lathe([[0, 0], [.4, 0], [.4, 1.2], [.46, 1.3], [.46, 1.5], [0, 1.5]], bk));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.47, .05, 10, 48), au); ring.rotation.y = Math.PI / 2; ring.position.x = 1.45; g.add(ring);
+    g.add(lathe([[0, 1.5], [.4, 1.5], [.3, 3.2], [.08, 3.9], [0, 3.9]], bk));
+    const prof = [[.52, 1.5], [.56, 1.9], [.5, 2.5], [.34, 3.3], [.16, 3.85], [.1, 3.92], [.05, 3.9], [.22, 3.3], [.38, 2.5], [.44, 1.9], [.4, 1.5]].map(p => new THREE.Vector2(p[0], p[1]));
+    for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.LatheGeometry(prof, 10, i * Math.PI * 2 / 5, Math.PI * 2 / 5 * .62), au); m.rotation.z = -Math.PI / 2; g.add(m) }
     pin(g, 0, 3.9); add(g, 3.9, { fr: 'Taper Mill', en: 'Taper mill' }, '6-5/8" REG Pin') }
   const GAP0 = 0.04, GAP1 = 1.6, total0 = parts.reduce((s, p) => s + p.len, 0) + GAP0 * (parts.length - 1);
   const root = new THREE.Group(); parts.forEach(p => root.add(p.obj)); scene.add(root);
