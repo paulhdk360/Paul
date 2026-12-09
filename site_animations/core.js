@@ -29,9 +29,26 @@ function createScene(THREE, container, opts) {
   { const g = new THREE.Group(); g.add(lathe([[0, 0], [.5, 0], [.5, 1.1], [.36, 1.7], [.36, 2.3], [0, 2.3]], mBlue)); g.children[0].material = mBlue;
     const b = lathe([[0, 1.1], [.5, 1.1], [.36, 1.7], [.36, 2.3], [0, 2.3]], mBlack); g.add(b); pin(g, 0, 2.3); add(g, 2.3, { fr: 'Crossover', en: 'Crossover' }, '6-5/8" REG Pin × 4-1/2" IF Box') }
   { const g = new THREE.Group(); g.add(lathe([[0, 0], [.5, 0], [.5, 5.6], [0, 5.6]], mDeep)); for (const x of [.25, 5.35]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.505, .03, 8, 48), mSteel); r.rotation.y = Math.PI / 2; r.position.x = x; g.add(r) } pin(g, 0, 5.6); add(g, 5.6, { fr: 'Masse-tige (drill collar)', en: 'Drill collar' }, '6-5/8" REG Pin × Box') }
-  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.46, 0], [.46, 3], [0, 3]], mBlack)); for (let i = 0; i < 4; i++) { const w = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(1.7, .1, .3), mBlue); b.position.set(1.5, .62, 0); w.add(b); w.rotation.x = i * Math.PI / 2 + Math.PI / 4; g.add(w) } pin(g, 0, 3); add(g, 3, { fr: 'Stabilisateur', en: 'Stabilizer' }, '6-5/8" REG Pin') }
-  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.5, 0], [.5, 3.6], [0, 3.6]], mSteel)); for (let i = 0; i < 3; i++) { const w = new THREE.Group(), pv = new THREE.Group(), k = new THREE.Mesh(new THREE.BoxGeometry(1.5, .08, .34), mCarb); k.position.set(.75, 0, 0); pv.add(k); pv.position.set(.6, .52, 0); w.add(pv); w.rotation.x = i * Math.PI * 2 / 3; knives.push(pv); g.add(w) } pin(g, 0, 3.6); add(g, 3.6, { fr: 'Section Mill 11 700 · couteaux', en: 'Section Mill 11 700 · knives' }, '6-5/8" REG Pin') }
-  { const g = new THREE.Group(); g.add(lathe([[0, 0], [.5, 0], [.5, .8], [.3, 3], [.14, 3.2], [0, 3.2]], mSteel)); for (let i = 0; i < 18; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(.4, .09, .13), mCarb), a = i / 18 * Math.PI * 2, k = i % 3; c.position.set(1.2 + k * .7, Math.cos(a) * (.48 - k * .08), Math.sin(a) * (.48 - k * .08)); c.rotation.x = -a; g.add(c) } pin(g, 0, 3.2); add(g, 3.2, { fr: 'Taper Mill', en: 'Taper mill' }, '6-5/8" REG Pin') }
+  // Stabilisateur : corps bleu, zone centrale renflée avec 4 lames hélicoïdales rechargées (carbure, gris clair)
+  { const g = new THREE.Group(), bl = M(0x1f4fd1, .45, .35), hf = M(0xd5d9de, .6, .55);
+    g.add(lathe([[0, 0], [.4, 0], [.4, 3.2], [0, 3.2]], bl)); g.add(lathe([[.4, .9], [.55, 1.15], [.55, 2.05], [.4, 2.3]], bl));
+    for (let k = 0; k < 4; k++) for (let i = 0; i < 24; i++) { const t = i / 23, a = k * Math.PI / 2 + t * 1.1, x = .95 + t * 1.3, r = .48 + .1 * Math.sin(Math.PI * t) ** .5, seg = new THREE.Mesh(new THREE.BoxGeometry(.2, .08, .24), (i % 6 < 4) ? hf : bl); seg.position.set(x, Math.cos(a) * r, Math.sin(a) * r); seg.rotation.x = -a; seg.rotation.z = .35; g.add(seg) }
+    pin(g, 0, 3.2); add(g, 3.2, { fr: 'Stabilisateur', en: 'Stabilizer' }, '6-5/8" REG Pin') }
+  // Section Mill : corps vert étagé, fenêtres, couteaux gris à plaquettes carbure
+  { const g = new THREE.Group(), gr = M(0x2fae35, .4, .3), win = M(0x15181b, .5, .6), kn = M(0xb9c0c8, .85, .3), tg = M(0x4a4f55, .6, .7);
+    g.add(lathe([[0, 0], [.46, 0], [.46, 1.1], [.52, 1.2], [.52, 3.6], [0, 3.6]], gr));
+    for (let i = 0; i < 3; i++) { const w = new THREE.Group(); w.rotation.x = i * Math.PI * 2 / 3;
+      const slot = new THREE.Mesh(new THREE.BoxGeometry(1.2, .06, .22), win); slot.position.set(2.3, .525, 0); w.add(slot);
+      const pv = new THREE.Group(), k = new THREE.Mesh(new THREE.BoxGeometry(1.5, .07, .4), kn); k.position.set(.75, 0, 0); pv.add(k);
+      for (let q = 0; q < 3; q++) { const p = new THREE.Mesh(new THREE.BoxGeometry(.3, .09, .3), tg); p.position.set(.5 + q * .4, .07, 0); pv.add(p) }
+      pv.position.set(1.7, .52, 0); w.add(pv); knives.push(pv); g.add(w) }
+    pin(g, 0, 3.6); add(g, 3.6, { fr: 'Section Mill 11 700 · couteaux', en: 'Section Mill 11 700 · knives' }, '6-5/8" REG Pin') }
+  // Taper Mill : arbre bleu + tête conique matricée (grains de carbure), lames avec rainures
+  { const g = new THREE.Group(), bl = M(0x1d6fb0, .5, .35), mx = M(0x8c7358, .35, .95);
+    g.add(lathe([[0, 0], [.4, 0], [.4, 1.3], [0, 1.3]], bl));
+    g.add(lathe([[0, 1.3], [.56, 1.3], [.56, 1.6], [.4, 3.1], [.16, 3.9], [.1, 3.9], [0, 3.9]], mx));
+    for (let i = 0; i < 6; i++) { const w = new THREE.Group(), cut = new THREE.Mesh(new THREE.BoxGeometry(2.2, .16, .12), bl); cut.position.set(2.7, .38, 0); cut.rotation.z = -.2; w.add(cut); w.rotation.x = i * Math.PI / 3; g.add(w) }
+    pin(g, 0, 3.9); add(g, 3.9, { fr: 'Taper Mill', en: 'Taper mill' }, '6-5/8" REG Pin') }
   const GAP0 = 0.04, GAP1 = 1.6, total0 = parts.reduce((s, p) => s + p.len, 0) + GAP0 * (parts.length - 1);
   const root = new THREE.Group(); parts.forEach(p => root.add(p.obj)); scene.add(root);
   // étiquettes HTML
