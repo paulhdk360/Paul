@@ -83,10 +83,10 @@ function createScene(THREE, container, opts) {
     const aspect = W() / H(), th = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     const dist = (tot / 2 * 1.18) / (th * Math.min(aspect, 2.4));                      // tout l'outil tient dans la largeur
     const f = seg(.5, .66, p) * (1 - seg(.72, .86, p));                                  // zoom sur le crossover (phase 3)
-    const cx = centers[3] * f, d = dist * (1 - .72 * f), up = 1.1 * (1 - f) + .2 * f;
+    const cx = centers[3] * f, d = dist * (1 - .6 * f), up = 1.1 * (1 - f) + .2 * f;
     root.position.y = up; cam.position.set(cx, up + .8, d); cam.lookAt(cx, up, 0);
     cam.updateProjectionMatrix();
-    parts.forEach((q, i) => { v.set(centers[i], .9, 0); root.localToWorld(v); v.project(cam); const on = explode > .55 || (f > .3 && i === 3); labels[i].style.opacity = on ? 1 : 0; labels[i].innerHTML = '<b style="font-weight:700">' + q.label[lang] + '</b><br><span style="color:#00aeef;font-weight:500">' + q.sub + '</span>'; labels[i].style.transform = `translate(${((v.x + 1) / 2 * W()).toFixed(0)}px,${((1 - v.y) / 2 * H() - 40).toFixed(0)}px) translate(-50%,0)` });
+    parts.forEach((q, i) => { v.set(centers[i], .9, 0); root.localToWorld(v); v.project(cam); const on = explode > .55 || (f > .3 && i === 3); labels[i].style.opacity = on ? 1 : 0; labels[i].innerHTML = '<b style="font-weight:700">' + q.label[lang] + '</b><br><span style="color:#00aeef;font-weight:500">' + q.sub + '</span>'; labels[i].style.transform = `translate(${((v.x + 1) / 2 * W()).toFixed(0)}px,${((1 - v.y) / 2 * H() - (i % 2 ? 40 : 78)).toFixed(0)}px) translate(-50%,0)` });
     renderer.render(scene, cam);
   }
   let raf = 0, dirty = true; const loop = () => { raf = requestAnimationFrame(loop); if (dirty) { frame(); dirty = false } }; loop();
