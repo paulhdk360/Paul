@@ -40,14 +40,17 @@ function createScene(THREE, container, opts) {
     g.add(lathe([[0, 0], [.4, 0], [.4, 3.2], [0, 3.2]], bl)); g.add(lathe([[.4, .9], [.55, 1.15], [.55, 2.05], [.4, 2.3]], bl));
     for (let k = 0; k < 4; k++) for (let i = 0; i < 24; i++) { const t = i / 23, a = k * Math.PI / 2 + t * 1.1, x = .95 + t * 1.3, r = .48 + .1 * Math.sin(Math.PI * t) ** .5, seg = new THREE.Mesh(new THREE.BoxGeometry(.2, .08, .24), (i % 6 < 4) ? hf : bl); seg.position.set(x, Math.cos(a) * r, Math.sin(a) * r); seg.rotation.x = -a; seg.rotation.z = .35; g.add(seg) }
     pin(g, 0, 3.2); add(g, 3.2, { fr: 'Stabilisateur', en: 'Stabilizer' }, '6-5/8" REG Pin') }
-  // Section Mill : corps vert étagé, fenêtres, couteaux gris à plaquettes carbure
-  { const g = new THREE.Group(), gr = M(0x2fae35, .4, .3), win = M(0x15181b, .5, .6), kn = M(0xb9c0c8, .85, .3), tg = M(0x4a4f55, .6, .7);
-    g.add(lathe([[0, 0], [.46, 0], [.46, 1.1], [.52, 1.2], [.52, 3.6], [0, 3.6]], gr));
+  // Section Mill : corps bleu étagé, couteaux triangulaires gris articulés en tête, plaques carbure beige et boulons (d'après les visuels)
+  { const g = new THREE.Group(), bl = M(0x2b86cf, .45, .32), win = M(0x15181b, .5, .6), kn = M(0xaeb6bf, .85, .35), cb = M(0xb59a74, .35, .9), dk = M(0x2a2f35, .8, .4);
+    g.add(lathe([[0, 0], [.46, 0], [.46, 1.2], [.52, 1.3], [.52, 3.45], [.46, 3.6], [0, 3.6]], bl));
+    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(1.6, 0); sh.lineTo(1.7, .6); sh.lineTo(.3, .08); sh.closePath();
+    const kg = new THREE.ExtrudeGeometry(sh, { depth: .16, bevelEnabled: false }); kg.translate(0, 0, -.08);
     for (let i = 0; i < 3; i++) { const w = new THREE.Group(); w.rotation.x = i * Math.PI * 2 / 3;
-      const slot = new THREE.Mesh(new THREE.BoxGeometry(1.2, .06, .22), win); slot.position.set(2.3, .525, 0); w.add(slot);
-      const pv = new THREE.Group(), k = new THREE.Mesh(new THREE.BoxGeometry(1.5, .07, .4), kn); k.position.set(.75, 0, 0); pv.add(k);
-      for (let q = 0; q < 3; q++) { const p = new THREE.Mesh(new THREE.BoxGeometry(.3, .09, .3), tg); p.position.set(.5 + q * .4, .07, 0); pv.add(p) }
-      pv.position.set(1.7, .52, 0); w.add(pv); knives.push(pv); g.add(w) }
+      const slot = new THREE.Mesh(new THREE.BoxGeometry(1.5, .05, .24), win); slot.position.set(1.9, .525, 0); w.add(slot);
+      const pv = new THREE.Group(), k = new THREE.Mesh(kg, kn); pv.add(k); pv.position.set(1.15, .5, 0); w.add(pv); knives.push(pv);
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(.8, .05, .3), cb); const wp = new THREE.Group(); wp.rotation.x = Math.PI / 3; pad.position.set(3.0, .53, 0); wp.add(pad); w.add(wp);
+      for (const bx of [2.4, 2.65]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .06, 12), dk); b.position.set(bx, .53, 0); w.add(b) }
+      g.add(w) }
     pin(g, 0, 3.6); add(g, 3.6, { fr: 'Section Mill 11 700 · couteaux', en: 'Section Mill 11 700 · knives' }, '6-5/8" REG Pin') }
   // Taper Mill : arbre bleu + tête conique matricée (grains de carbure), lames avec rainures
   { const g = new THREE.Group(), bl = M(0x1d6fb0, .5, .35), mx = M(0x8c7358, .35, .95);
