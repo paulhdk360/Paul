@@ -1,0 +1,84 @@
+# Génère la page « Outils » (défilement des visuels d'outils, façon sites immersifs) : python3 -I page_outils.py [three_src] -> ../enedril-page-outils.html
+import sys
+THREE = sys.argv[1] if len(sys.argv) > 1 else 'https://unpkg.com/three@0.160.0/build/three.module.js'
+core = open('core_gallery.js').read()
+html = r'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outils de fishing & workover · Enedril</title>
+<meta name="description" content="Repêchage, coupe, fraisage, nettoyage, alésage, battage : parcourez les outils de fishing & workover Enedril. 3 500 outils disponibles depuis Lons.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--navy:#06142b;--deep:#0a2a5e;--blue:#2563d6;--cyan:#00aeef;--ink:#eaf1fb;--mut:#8fa6c4;--gold:#d8a847}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--ink);font-family:"Ubuntu Mono",ui-monospace,Menlo,monospace;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);background:linear-gradient(#06142bcc,#06142b00)}
+.nav b{letter-spacing:.14em;font-size:15px}.nav b i{color:var(--cyan);font-style:normal}
+.nav .r{display:flex;gap:18px;align-items:center;font-size:13px}.nav .r a:hover{color:var(--cyan)}
+.lang button{background:none;border:1px solid #ffffff33;color:var(--ink);font:inherit;font-size:12px;padding:3px 9px;cursor:pointer}.lang button.on{background:var(--cyan);border-color:var(--cyan);color:#001}
+.intro{height:100vh;display:grid;place-items:center;text-align:center;padding:0 24px;background:radial-gradient(60% 50% at 50% 55%,#0d2f66 0,#06142b 70%)}
+.intro h1{font-size:clamp(34px,7vw,92px);line-height:1;letter-spacing:-.02em;font-weight:700}
+.intro h1 span{color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
+.intro p{margin-top:22px;color:var(--mut);font-size:clamp(14px,1.6vw,19px)}
+.intro .hint{margin-top:44px;font-size:12px;letter-spacing:.3em;color:var(--cyan);animation:b 1.8s infinite}
+@keyframes b{50%{transform:translateY(8px);opacity:.5}}
+.story{height:760vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(70% 70% at 62% 50%,#0f3a7d 0,#071a38 55%,#050f22 100%)}
+.stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 120px),repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 120px)}
+.big{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:700;font-size:clamp(70px,17vw,300px);line-height:.9;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2px #2a67c866;white-space:nowrap;pointer-events:none;transition:opacity .5s,transform .6s}
+.big.out{opacity:0;transform:translateY(-35%) scale(.96)}
+#gl{position:absolute;inset:0}
+.info{position:absolute;left:clamp(18px,5vw,80px);bottom:clamp(90px,14vh,150px);max-width:min(460px,86vw);z-index:5;transition:opacity .35s,transform .45s}
+.info.out{opacity:0;transform:translateY(16px)}
+.num{color:var(--cyan);font-size:13px;letter-spacing:.3em}
+.info h2{font-size:clamp(28px,4.4vw,56px);line-height:1;margin:8px 0 12px;letter-spacing:-.01em}
+.info p{color:#c5d4ea;font-size:clamp(14px,1.35vw,17px);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}.chips span{border:1px solid #ffffff33;background:#06142b99;padding:4px 10px;font-size:12px;border-radius:2px}
+.chips span em{color:var(--gold);font-style:normal}
+.btn{display:inline-block;background:var(--cyan);color:#001a33;padding:11px 20px;font-weight:700;font-size:14px;transition:transform .2s}.btn:hover{transform:translateX(5px)}
+.rail{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;gap:0;padding:0 clamp(12px,4vw,60px) 18px}
+.rail button{flex:1;background:none;border:0;border-top:2px solid #ffffff26;color:var(--mut);font:inherit;font-size:clamp(10px,1.1vw,13px);text-align:left;padding:9px 6px 0;cursor:pointer;position:relative}
+.rail button.on{color:var(--ink)}.rail button i{position:absolute;left:0;top:-2px;height:2px;background:var(--cyan);width:0}
+.tip{position:absolute;right:clamp(18px,4vw,48px);top:92px;z-index:5;font-size:11px;color:var(--mut);letter-spacing:.2em;text-align:right}
+.outro{min-height:80vh;display:grid;place-items:center;text-align:center;padding:90px 24px;background:linear-gradient(#050f22,#0a2a5e)}
+.outro h2{font-size:clamp(30px,5vw,64px);margin-bottom:18px}.outro p{color:var(--mut);margin-bottom:28px;max-width:560px}
+.fallback{display:none}
+@media (max-width:760px){.info{bottom:100px}.tip{display:none}.rail button{font-size:9px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav class="nav"><b><a href="enedril-maquette.html">ENE<i>DRIL</i></a></b><div class="r"><a href="enedril-maquette.html" data-i="home">Accueil</a><a href="enedril-maquette.html#catalogue" data-i="cat">Catalogue</a><span class="lang"><button data-l="fr" class="on">FR</button> <button data-l="en">EN</button></span></div></nav>
+<section class="intro"><div><h1 data-i="h1">Chaque outil,<br><span>de près.</span></h1><p data-i="sub">3 500 outils de fishing, de maintenance et d'abandon de puits, prêts à partir de Lons.</p><div class="hint" data-i="hint">FAITES DÉFILER ↓</div></div></section>
+<section class="story" id="story"><div class="stage"><div class="big" id="big"></div><div id="gl"></div>
+<div class="tip" data-i="tip">VISUELS 3D ILLUSTRATIFS</div>
+<div class="info" id="info"><div class="num" id="num"></div><h2 id="ttl"></h2><p id="dsc"></p><div class="chips" id="chips"></div><a class="btn" id="cta" href="enedril-maquette.html#catalogue" data-i="btn">Voir dans le catalogue →</a></div>
+<div class="rail" id="rail"></div></div></section>
+<section class="outro"><div><h2 data-i="o1">Un outil à repêcher, couper, fraiser ?</h2><p data-i="o2">Opérateurs et outils prêts à être déployés partout, depuis notre base de Lons.</p><a class="btn" href="enedril-maquette.html#contact" data-i="o3">Demander une offre →</a></div></section>
+<script type="module">
+import * as THREE from "__THREE__";
+__CORE__
+const SC=[
+ {k:'rep',w:{fr:'REPÊCHER',en:'FISH'},t:{fr:'Repêchage',en:'Fishing'},d:{fr:'Récupérer tiges, garnitures et outils coincés.',en:'Recover stuck pipe, tubulars and tools.'},c:{fr:[['Overshot','SFS · SH · XSH · FS'],['Spear','2-3/8" à 20"'],['Aimant','3-3/4" à 15"'],['Die collar','4" à 9-5/8"']],en:[['Overshot','SFS · SH · XSH · FS'],['Spear','2-3/8" to 20"'],['Fishing magnet','3-3/4" to 15"'],['Die collar','4" to 9-5/8"']]},cat:'Repêchage'},
+ {k:'cut',w:{fr:'COUPER',en:'CUT'},t:{fr:'Coupe',en:'Cutting'},d:{fr:'Couper tubages et garnitures en fond de puits.',en:'Cut casing and tubulars downhole.'},c:{fr:[['Section mill','3600 · 5500 · 8200 · 11 700'],['Coupe hydraulique','Pipe cutter'],['Coupe externe','5-5/8" à 8"']],en:[['Section mill','3600 · 5500 · 8200 · 11,700'],['Hydraulic cutter','Pipe cutter'],['External cutter','5-5/8" to 8"']]},cat:'Coupe'},
+ {k:'mill',w:{fr:'FRAISER',en:'MILL'},t:{fr:'Fraisage & surforage',en:'Milling & washover'},d:{fr:'Détruire, usiner et dégager.',en:'Destroy, machine and clear.'},c:{fr:[['Junk mill','2-1/8" à 17-3/8"'],['Taper mill','2-1/2" à 18-1/2"'],['Economill','3-3/4" à 12-1/8"'],['Washover shoe','2-9/16" à 13-3/8"']],en:[['Junk mill','2-1/8" to 17-3/8"'],['Taper mill','2-1/2" to 18-1/2"'],['Economill','3-3/4" to 12-1/8"'],['Washover shoe','2-9/16" to 13-3/8"']]},cat:'Fraisage & surforage'},
+ {k:'cln',w:{fr:'NETTOYER',en:'CLEAN'},t:{fr:'Nettoyage',en:'Cleaning'},d:{fr:'Préparer et nettoyer le puits.',en:'Prepare and clean the well.'},c:{fr:[['Casing scraper','3-5/8" à 7-7/8"'],['Impression block','2-1/8" à 13-1/2"'],['Junk basket','3-1/2" à 13-3/8"'],['RCJB','5-5/8" à 17"']],en:[['Casing scraper','3-5/8" to 7-7/8"'],['Impression block','2-1/8" to 13-1/2"'],['Junk basket','3-1/2" to 13-3/8"'],['RCJB','5-5/8" to 17"']]},cat:'Nettoyage'},
+ {k:'rea',w:{fr:'ALÉSER',en:'REAM'},t:{fr:'Alésage',en:'Reaming'},d:{fr:'Élargir et recalibrer le trou.',en:'Open up and re-gauge the hole.'},c:{fr:[['RTU','DTS 350 · 5700 · 8200'],['DTU','5700 à 18 000'],['Master Driller','8200 · 14 000'],['Hole opener','14-3/4"']],en:[['RTU','DTS 350 · 5700 · 8200'],['DTU','5700 to 18,000'],['Master Driller','8200 · 14,000'],['Hole opener','14-3/4"']]},cat:'Alésage'},
+ {k:'jar',w:{fr:'BATTRE',en:'JAR'},t:{fr:'Battage & impact',en:'Jarring & impact'},d:{fr:'Libérer les garnitures coincées.',en:'Free stuck strings.'},c:{fr:[['Coulisse','3-1/8" à 8"'],['Intensifier','3-1/8" à 6-1/2"'],['Safety joint','3-1/2" à 8"'],['Bumper sub','3-1/2" à 8"']],en:[['Jar','3-1/8" to 8"'],['Intensifier','3-1/8" to 6-1/2"'],['Safety joint','3-1/2" to 8"'],['Bumper sub','3-1/2" to 8"']]},cat:'Battage & impact'}];
+const UI={fr:{home:'Accueil',cat:'Catalogue',h1:'Chaque outil,<br><span>de près.</span>',sub:"3 500 outils de fishing, de maintenance et d'abandon de puits, prêts à partir de Lons.",hint:'FAITES DÉFILER ↓',tip:'VISUELS 3D ILLUSTRATIFS',btn:'Voir dans le catalogue →',o1:'Un outil à repêcher, couper, fraiser ?',o2:'Opérateurs et outils prêts à être déployés partout, depuis notre base de Lons.',o3:'Demander une offre →'},
+ en:{home:'Home',cat:'Catalogue',h1:'Every tool,<br><span>up close.</span>',sub:'3,500 tools for fishing, well maintenance and well abandonment, ready to ship from Lons.',hint:'SCROLL ↓',tip:'ILLUSTRATIVE 3D VISUALS',btn:'See in the catalogue →',o1:'Need to fish, cut or mill?',o2:'Operators and tools ready to deploy anywhere, from our base in Lons.',o3:'Request a quote →'}};
+const story=document.getElementById('story'),big=document.getElementById('big'),info=document.getElementById('info'),rail=document.getElementById('rail');
+let lang=(document.documentElement.lang||'fr'),cur=-1,sc=null;
+try{sc=createGallery(THREE,document.getElementById('gl'),{})}catch(e){console.warn('3D indisponible',e)}
+SC.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<i></i><span></span>';b.onclick=()=>scrollTo({top:story.offsetTop+(story.offsetHeight-innerHeight)*(i/(SC.length-1)+(i==0?.001:0)),behavior:'smooth'});rail.appendChild(b)});
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{const v=UI[l][e.dataset.i];if(v!==undefined)e.innerHTML=v});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ [...rail.children].forEach((b,i)=>b.querySelector('span').textContent=String(i+1).padStart(2,'0')+' '+SC[i].t[l]);const c=cur;cur=-1;show(c<0?0:c)}
+function show(i){if(i===cur)return;const first=cur<0;cur=i;const s=SC[i];
+ const apply=()=>{big.textContent=s.w[lang];document.getElementById('num').textContent=String(i+1).padStart(2,'0')+' / '+String(SC.length).padStart(2,'0');document.getElementById('ttl').textContent=s.t[lang];document.getElementById('dsc').textContent=s.d[lang];
+  document.getElementById('chips').innerHTML=s.c[lang].map(c=>'<span>'+c[0]+' <em>'+c[1]+'</em></span>').join('');document.getElementById('cta').href='enedril-maquette.html#catalogue';big.classList.remove('out');info.classList.remove('out')};
+ if(first){apply()}else{big.classList.add('out');info.classList.add('out');setTimeout(apply,260)}
+ [...rail.children].forEach((b,k)=>b.classList.toggle('on',k===i))}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let tgt=0,sm=0;function tick(){const r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));tgt=p;sm+=(tgt-sm)*.12;if(sc)sc.setProgress(sm);
+ const f=sm*(SC.length-1),idx=Math.round(f);show(Math.min(SC.length-1,Math.max(0,idx)));[...rail.children].forEach((b,k)=>b.querySelector('i').style.width=(k<idx?100:k===idx?Math.min(100,(1-Math.abs(f-k))*100):0)+'%');requestAnimationFrame(tick)}
+setLang(new URLSearchParams(location.search).get('lang')==='en'?'en':'fr');tick();
+</script></body></html>'''
+open('../enedril-page-outils.html', 'w', encoding='utf8').write(html.replace('__THREE__', THREE).replace('__CORE__', core))
+print('ok')

@@ -81,3 +81,12 @@ Ce que la maquette contient : **une seule page** (`enedril-maquette.html`, longu
 - Le **domaine** (`enedril.com` ou `enedril.fr`), l'adresse e-mail de contact, le MWD « 200 °C en option » et le texte des 4 métiers.
 - Les chiffres du hero (98 500 m, 75 puits, 142 interventions, 2 500 outils) : à valider.
 - L'ordre des étapes de la BHA (crossover, drill collar, stabilisateur, section mill, taper mill) : exemple.
+
+---
+## Page supplémentaire : « Outils » (défilement des visuels)
+Une 2ᵉ page existe maintenant : `enedril-page-outils.html` (générée par `site_animations/page_outils.py`, moteur `core_gallery.js`).
+Principe (inspiré des sites immersifs vus en vidéo) : une introduction plein écran, puis une scène épinglée de 6 étapes pilotée par le scroll
+(Repêchage, Coupe, Fraisage & surforage, Nettoyage, Alésage, Battage & impact). À chaque étape : un outil 3D qui glisse et pivote, un mot géant en
+contour derrière l'outil, le texte et les gammes à gauche, une barre de progression cliquable en bas, un bouton vers le catalogue. FR / EN inclus.
+Dans Framer : créer la page « Outils » (/outils, /en/tools) et y coller le code de la page (composant de code), ou recréer les 6 étapes avec les textes du tableau SC du fichier.
+Le menu « Nos solutions » de l'accueil et l'animation BHA pointent déjà vers cette page.
