@@ -32,7 +32,7 @@ Ce que la maquette contient : **une seule page** (`enedril-maquette.html`, longu
 > 13. Contact : formulaire (nom, société, e-mail, téléphone, message), coordonnées : 3 avenue des Lacs, 64140 Lons, info@enedril.fr.
 > Pied de page : liens, mentions légales, CGV, LinkedIn.
 >
-> Prévois les pages : Forage dirigé & MWD, Fishing & Workover, Catalogue d'outils, et une page par catégorie du catalogue. Tout le site doit être localisé en français et en anglais (URL `/fr/…` et `/en/…`). Responsive (desktop, tablette, mobile). Accessibilité : contrastes AA, focus visible, texte alternatif sur les images, animations désactivées si l'utilisateur demande moins de mouvement.
+> Prévois les pages : Accueil, Forage dirigé & MWD et Outils (défilement 3D). Le catalogue d'outils reste une SECTION de l'accueil (ancre #catalogue) : ne crée pas de page catalogue ni de pages par catégorie ; tous les liens « Fishing », « Fishing & Workover » et « Catalogue » mènent à cette section. Tout le site doit être localisé en français et en anglais (URL `/fr/…` et `/en/…`). Responsive (desktop, tablette, mobile). Accessibilité : contrastes AA, focus visible, texte alternatif sur les images, animations désactivées si l'utilisateur demande moins de mouvement.
 
 ---
 
@@ -93,3 +93,7 @@ Le menu « Nos solutions » de l'accueil et l'animation BHA pointent déjà vers
 
 ### Composant Framer prêt pour la page « Outils »
 `site_animations/OutilsGallery.tsx` : Framer > Assets > Code > New component > coller le fichier, puis le placer en pleine largeur sur la page « Outils » (propriétés : langue, hauteur, lien catalogue, couleur d'accent). Il contient la scène 3D, le mot géant, la roue à 6 parts et la barre de progression. Les visuels réels des outils pourront remplacer les modèles 3D plus tard.
+
+
+### Règle de navigation (à respecter)
+Il n'y a pas de page « Catalogue » séparée : le catalogue est la section `#catalogue` de l'accueil. Tout clic sur « Fishing », « Fishing & Workover », « Catalogue d'outils » ou « Voir dans le catalogue » doit ouvrir l'accueil à cette section (lien `/#catalogue`, et `/en/#catalogue` en anglais).

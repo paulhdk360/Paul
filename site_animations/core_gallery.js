@@ -54,18 +54,33 @@ function createGallery(THREE, container, opts) {
     g.add(lathe([[0, 0], [0, .52], [2.6, .52], [2.7, .46], [3.6, .46], [3.6, 0]], mBlue)); g.add(lathe([[3.6, 0], [3.6, .34], [5.7, .34], [5.7, 0]], mSteel)); g.add(thread(-.5, .3, mSteel)); g.add(thread(5.7, .28, mSteel));
     g.add(lathe([[1.0, .52], [1.0, .6], [1.3, .6], [1.3, .52]], mBlack)); g.add(ring(2.6, .53, mGold, .05)); g.add(ring(3.6, .47, mSteel, .05));
     g.add(around(6, () => box(.7, .06, .12, mBlack, 4.6, .34, 0))); g.userData = { len: 6.2 }; tools.push(g) }
+  // rendu « hologramme » : arêtes cyan en surimpression, léger auto-éclairage, base à anneaux, faisceau de scan
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x6fe3ff, transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false });
+  tools.forEach(g => g.traverse(o => { if (o.isMesh && o.geometry) { if (o.material && o.material.emissive && o.material.color) { o.material.emissive.copy(o.material.color); o.material.emissiveIntensity = .22 }
+    if (!o.userData.edge && o.geometry.type !== 'TorusGeometry') { const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 35), lineMat); e.userData.edge = 1; o.add(e) } } }));
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: .5, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
+  const baseMat = new THREE.MeshBasicMaterial({ color: 0x19c3ff, transparent: true, opacity: .45, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
+  const bases = [], beams = [];
+  tools.forEach((g, i) => { const b = new THREE.Group(); [2.8, 3.8, 5.0, 6.4].forEach((r, k) => { const m = new THREE.Mesh(new THREE.RingGeometry(r - .02, r + .02 + k * .01, 160), baseMat); m.rotation.x = -Math.PI / 2; b.add(m) });
+    for (let k = 0; k < 48; k++) { const t = new THREE.Mesh(new THREE.PlaneGeometry(.04, k % 4 ? .25 : .5), baseMat), a = k / 48 * Math.PI * 2; t.rotation.x = -Math.PI / 2; t.position.set(Math.cos(a) * 6.9, 0, Math.sin(a) * 6.9); t.rotation.z = a + Math.PI / 2; b.add(t) }
+    scene.add(b); bases.push(b);
+    const bm = new THREE.Mesh(new THREE.PlaneGeometry(.05, 3.4), beamMat); g.add(bm); beams.push(bm) });
   const N = tools.length, STEP = 24;
   tools.forEach(t => { const L = t.userData.len, s = 5.6 / L; t.scale.setScalar(s); t.position.set(-L * s / 2 + .0, 0, 0); const h = new THREE.Group(); h.add(t); h.userData.base = t; scene.add(h); t.userData.holder = h; tools[tools.indexOf(t)] = h });
   const clamp = (a, b, x) => Math.min(b, Math.max(a, x));
-  let prog = 0, raf = 0, t0 = performance.now();
+  let prog = 0, raf = 0, t0 = performance.now(), mx = 0, my = 0, tmx = 0, tmy = 0;
+  const onMove = e => { tmx = (e.clientX / innerWidth - .5) * 2; tmy = (e.clientY / innerHeight - .5) * 2 }; addEventListener('pointermove', onMove);
   function frame() {
-    const aspect = W() / H(), f = prog * (N - 1), time = (performance.now() - t0) / 1000;
+    const aspect = W() / H(), f = prog * (N - 1), time = (performance.now() - t0) / 1000; mx += (tmx - mx) * .06; my += (tmy - my) * .06;
     tools.forEach((h, i) => { const d = i - f, a = Math.abs(d);
       h.visible = a < 1.6; h.position.set(d * STEP * .6 + (aspect < 1 ? 0 : 3.2), (aspect < 1 ? 2.6 : .6) + d * -.6, -a * 3);
-      h.rotation.set(.12 - d * .1, -.35 + d * .9 + Math.sin(time * .5) * .18, -.2 - d * .08); h.scale.setScalar(clamp(.55, 1, 1 - a * .4) * (aspect < 1 ? .5 : 1)); });
+      h.rotation.set(.12 - d * .1, -.35 + d * .9 + Math.sin(time * .5) * .18, -.2 - d * .08); h.scale.setScalar(clamp(.55, 1, 1 - a * .4) * (aspect < 1 ? .5 : 1));
+      h.rotation.y += mx * .25; h.rotation.x += my * .12;
+      const b = bases[i]; b.visible = h.visible; b.position.set(h.position.x, h.position.y - 3.4 * h.scale.x, h.position.z); b.rotation.y = time * .25 * (i % 2 ? 1 : -1); b.scale.setScalar(h.scale.x * .9);
+      const bm = beams[i], tl = h.userData.base, L = tl.userData.len; bm.position.set(((time * .35 + i * .2) % 1) * L, 0, 0); bm.material.opacity = .5; });
     cam.aspect = aspect; cam.position.set(0, 1.2, 15); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); renderer.render(scene, cam);
   }
   const loop = () => { raf = requestAnimationFrame(loop); frame() }; loop();
   const ro = new ResizeObserver(() => { renderer.setSize(W(), H()) }); ro.observe(container);
-  return { count: N, setProgress(p) { prog = clamp(0, 1, p) }, destroy() { cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); renderer.domElement.remove() } };
+  return { count: N, setProgress(p) { prog = clamp(0, 1, p) }, destroy() { removeEventListener('pointermove', onMove); cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); renderer.domElement.remove() } };
 }
