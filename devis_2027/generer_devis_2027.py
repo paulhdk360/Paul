@@ -357,7 +357,7 @@ def build_devis(USED, LANG):
     ws['D18'] = ('Forfait habituel : 3 jours de stand-by + 2 jours d’opérations + toutes les utilisations de charge (UC), sur les lignes « Inclus au forfait » de l’onglet 2. '
                  'Laisser « Montant du forfait retenu » (ligne 26) vide pour utiliser ce calcul (plus serrage, transport et opérateur si cochés), ou y saisir le montant à facturer. Qté sert pour le mode « par jour » (nombre de jours).')
     ws['D18'].font = font(9, i=True, c=MUTED); ws['D18'].alignment = Alignment(wrap_text=True, vertical='top', indent=1); ws.merge_cells('D18:H20')
-    for r, t, v, note in [(21, 'Afficher les prix des lignes du forfait sur le devis', 'Non', 'Oui : chaque ligne garde ses tarifs ; Non : « incl. » ; LIH seulement : « incl. » partout sauf la colonne LIH / DBR, qui garde sa valeur ; LIH + Redress : idem plus la colonne Inspection (redress). Dans tous les cas le prix final du forfait apparaît dans le bandeau.'),
+    for r, t, v, note in [(21, 'Afficher les prix des lignes du forfait sur le devis', 'Non', 'Oui : chaque ligne garde ses tarifs ; Non : « incl. » ; LIH seulement : « incl. » partout sauf la colonne LIH / DBR, qui garde sa valeur ; LIH + Redress : idem plus la colonne UC (redress). Dans tous les cas le prix final du forfait apparaît dans le bandeau.'),
                           (22, 'Inclure le serrage dans le forfait', 'Oui', 'Le prix du serrage s’ajoute au montant calculé du forfait.'),
                           (23, 'Inclure le transport dans le forfait', 'Oui', 'Le transport MOB et DEMOB (s’ils ont un prix forfaitaire) s’ajoute au montant calculé.'),
                           (24, 'Inclure l’opérateur dans le forfait', 'Oui', 'Les lignes opérateur (4 tarifs journaliers et mob / demob, si « Oui » dans l’option) s’ajoutent au montant calculé.')]:
@@ -402,8 +402,8 @@ def build_devis(USED, LANG):
         wsF[f'F{r}'] = f'=IF(C{r}="ITM",{MT}$L{m},"")'
         for col, mc in zip('GHIJKL', 'EFGHIJ'):
             core = f'IF({forf},{T("incl")},IF({MT}${mc}{m}="","",{MT}${mc}{m}))'
+            if col == 'I': core = f'IF(AND({forf},NOT({redm})),{T("incl")},IF({MT}${mc}{m}="","",{MT}${mc}{m}))'      # UC (redress) : visible en mode « LIH + Redress »
             if col == 'J': core = f'IF(AND({forf},NOT({lihm})),{T("incl")},IF({MT}${mc}{m}="","",{MT}${mc}{m}))'      # LIH : visible en mode « LIH seulement"
-            if col == 'K': core = f'IF(AND({forf},NOT({redm})),{T("incl")},IF({MT}${mc}{m}="","",{MT}${mc}{m}))'      # Inspection (redress) : visible en mode « LIH + Redress »
             if col in 'KL': core = f'IF({OP}$C${29 if col == "K" else 30}<>"Oui","",{core})'      # colonnes facultatives (onglet 3)
             wsF[f'{col}{r}'] = f'=IF(C{r}="ITM",{core},"")'
     def f_head(r, flag, hkey):
