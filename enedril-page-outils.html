@@ -167,21 +167,23 @@ function createGallery(THREE, container, opts) {
   const N = tools.length, STEP = 24;
   tools.forEach(t => { const L = t.userData.len, s = 5.6 / L; t.scale.setScalar(s); t.position.set(-L * s / 2 + .0, 0, 0); const h = new THREE.Group(); h.add(t); h.userData.base = t; scene.add(h); t.userData.holder = h; tools[tools.indexOf(t)] = h });
   const clamp = (a, b, x) => Math.min(b, Math.max(a, x));
-  let prog = 0, raf = 0, t0 = performance.now(), mx = 0, my = 0, tmx = 0, tmy = 0;
+  const SG = !!(opts && opts.single); let tgt = 0, running = true; let prog = 0, raf = 0, t0 = performance.now(), mx = 0, my = 0, tmx = 0, tmy = 0;
   const onMove = e => { tmx = (e.clientX / innerWidth - .5) * 2; tmy = (e.clientY / innerHeight - .5) * 2 }; addEventListener('pointermove', onMove);
   function frame() {
+    if (SG) prog += (tgt - prog) * .08;
     const aspect = W() / H(), f = prog * (N - 1), time = (performance.now() - t0) / 1000; mx += (tmx - mx) * .06; my += (tmy - my) * .06;
     tools.forEach((h, i) => { const d = i - f, a = Math.abs(d);
-      h.visible = a < 1.6; h.position.set(d * STEP * .6 + (aspect < 1 ? 0 : 3.2), (aspect < 1 ? 2.6 : .6) + d * -.6, -a * 3);
-      h.rotation.set(.12 - d * .1, -.35 + d * .9 + Math.sin(time * .5) * .18, -.2 - d * .08); h.scale.setScalar(clamp(.55, 1, 1 - a * .4) * (aspect < 1 ? .5 : 1));
+      h.visible = a < 1.6; h.position.set(d * STEP * .6 + (SG ? 0 : aspect < 1 ? 0 : 3.2), (SG ? .2 : aspect < 1 ? 2.6 : .6) + d * -.6, -a * 3);
+      h.rotation.set(.12 - d * .1, -.35 + d * .9 + Math.sin(time * .5) * .18, -.2 - d * .08); h.scale.setScalar(clamp(.55, 1, 1 - a * .4) * (SG ? .62 : aspect < 1 ? .5 : 1));
       h.rotation.y += mx * .25; h.rotation.x += my * .12;
-      const b = bases[i]; b.visible = h.visible; b.position.set(h.position.x, h.position.y - 3.4 * h.scale.x, h.position.z); b.rotation.y = time * .25 * (i % 2 ? 1 : -1); b.scale.setScalar(h.scale.x * .9);
+      const b = bases[i]; b.visible = h.visible && !SG; b.position.set(h.position.x, h.position.y - 3.4 * h.scale.x, h.position.z); b.rotation.y = time * .25 * (i % 2 ? 1 : -1); b.scale.setScalar(h.scale.x * .9);
       const bm = beams[i], tl = h.userData.base, L = tl.userData.len; bm.position.set(((time * .35 + i * .2) % 1) * L, 0, 0); bm.material.opacity = .5; });
     cam.aspect = aspect; cam.position.set(0, 1.2, 15); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); renderer.render(scene, cam);
   }
-  const loop = () => { raf = requestAnimationFrame(loop); frame() }; loop();
+  const loop = () => { raf = requestAnimationFrame(loop); if (running) frame() }; loop();
+  let io = null; if (SG && window.IntersectionObserver) { io = new IntersectionObserver(es => { running = es[0].isIntersecting }); io.observe(container) }
   const ro = new ResizeObserver(() => { renderer.setSize(W(), H()) }); ro.observe(container);
-  return { count: N, setProgress(p) { prog = clamp(0, 1, p) }, destroy() { removeEventListener('pointermove', onMove); cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); renderer.domElement.remove() } };
+  return { count: N, setProgress(p) { prog = clamp(0, 1, p) }, setIndex(i) { tgt = clamp(0, 1, i / (N - 1)) }, destroy() { if (io) io.disconnect(); removeEventListener('pointermove', onMove); cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); renderer.domElement.remove() } };
 }
 
 const SC=[
