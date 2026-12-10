@@ -666,12 +666,17 @@ footer .wrap{gap:48px}
 </style><!-- aere:css:end -->
 <!-- cat3d:css:start --><style>
 .cat{grid-template-columns:240px minmax(0,1fr) 380px}
-.cat3d{position:relative;min-height:440px;border-radius:var(--r,14px);overflow:hidden;background:radial-gradient(80% 70% at 50% 45%,#134488 0,#071a38 62%,#050f22 100%);color:#eaf1fb}
-.cat3d::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 60px)}
-.cat3d .v{position:absolute;inset:0}
-.cat3d .cap{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:end;gap:12px;font:500 .72rem/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#7fdcff}
-.cat3d .cap b{display:block;color:#fff;font-size:1rem;letter-spacing:.04em;text-transform:none;font-family:var(--f-body)}
-.cat3d .cap span{opacity:.6;font-size:.62rem;text-align:right}
+.cat3d{position:relative;min-height:440px;border-radius:var(--r,14px);overflow:hidden;background:linear-gradient(160deg,#fbfdff 0,#e3edf9 100%);border:1px solid var(--line)}
+.cat3d .shd{position:absolute;left:50%;bottom:26%;width:62%;height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,#0a2a5e33,transparent);filter:blur(4px)}
+.cat3d .v,.cat3d .ph{position:absolute;inset:0;transition:opacity .45s ease}
+.cat3d .ph{width:100%;height:100%;object-fit:contain;padding:36px 24px 84px;opacity:0;pointer-events:none}
+.cat3d.img .ph{opacity:1}.cat3d.img .v,.cat3d.img .shd{opacity:0}
+.cat3d .cap{position:absolute;left:22px;right:22px;bottom:20px;font:500 .7rem/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sky,#0a66c2)}
+.cat3d .cap b{display:block;margin-top:4px;color:var(--ink);font:700 1.25rem/1.2 var(--f-body);letter-spacing:0;text-transform:none}
+.cat3d .cap span{display:block;margin-top:6px;color:var(--muted);font-size:.62rem;letter-spacing:.1em}
+.tools tbody tr{cursor:pointer;transition:background .2s}
+.tools tbody tr:hover{background:#f1f6fd}
+.tools tbody tr.sel{background:#e8f1fd;box-shadow:inset 3px 0 0 var(--cyan,#00aeef)}
 @media (max-width:1100px){.cat{grid-template-columns:200px minmax(0,1fr)}.cat3d{grid-column:1/-1;order:-1;min-height:300px}}
 @media (max-width:760px){.cat{grid-template-columns:1fr}}
 </style><!-- cat3d:css:end -->
@@ -802,7 +807,7 @@ footer .wrap{gap:48px}
     <div class="sec-head"><div class="eyebrow">700 m · Catalogue fishing</div><h2>2 500 outils en stock, à la location ou à l'achat</h2><p>Sélection des principaux outils. Le catalogue complet est disponible sur demande, et nous concevons des outils sur mesure avec un atelier partenaire certifié API 5 &amp; 7.</p></div>
     <div class="cat">
       <div class="tabs" role="tablist" aria-label="Catégories d'outils" id="tabs"></div>
-      <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div><div class="cat3d" id="cat3d" aria-hidden="true"><div class="v" id="cat3d-v"></div><div class="cap"><div><small id="cat3d-k"></small><b id="cat3d-n"></b></div><span id="cat3d-i"></span></div></div>
+      <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div><div class="cat3d" id="cat3d"><div class="shd"></div><div class="v" id="cat3d-v" aria-hidden="true"></div><img class="ph" id="cat3d-img" alt=""><div class="cap"><small id="cat3d-k"></small><b id="cat3d-n"></b><span id="cat3d-i"></span></div></div>
     </div>
   </div>
 </section>
@@ -1322,44 +1327,46 @@ function createGallery(THREE, container, opts) {
     g.add(lathe([[0, 0], [0, .52], [2.6, .52], [2.7, .46], [3.6, .46], [3.6, 0]], mBlue)); g.add(lathe([[3.6, 0], [3.6, .34], [5.7, .34], [5.7, 0]], mSteel)); g.add(thread(-.5, .3, mSteel)); g.add(thread(5.7, .28, mSteel));
     g.add(lathe([[1.0, .52], [1.0, .6], [1.3, .6], [1.3, .52]], mBlack)); g.add(ring(2.6, .53, mGold, .05)); g.add(ring(3.6, .47, mSteel, .05));
     g.add(around(6, () => box(.7, .06, .12, mBlack, 4.6, .34, 0))); g.userData = { len: 6.2 }; tools.push(g) }
-  // rendu « hologramme » : arêtes cyan en surimpression, léger auto-éclairage, base à anneaux, faisceau de scan
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x6fe3ff, transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false });
-  tools.forEach(g => g.traverse(o => { if (o.isMesh && o.geometry) { if (o.material && o.material.emissive && o.material.color) { o.material.emissive.copy(o.material.color); o.material.emissiveIntensity = .22 }
-    if (!o.userData.edge && o.geometry.type !== 'TorusGeometry') { const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 35), lineMat); e.userData.edge = 1; o.add(e) } } }));
-  const beamMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: .5, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
   const baseMat = new THREE.MeshBasicMaterial({ color: 0x19c3ff, transparent: true, opacity: .45, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
-  const bases = [], beams = [];
+  const bases = [];
   tools.forEach((g, i) => { const b = new THREE.Group(); [3.8, 5.6].forEach((r, k) => { const m = new THREE.Mesh(new THREE.RingGeometry(r - .02, r + .02 + k * .01, 160), baseMat); m.rotation.x = -Math.PI / 2; b.add(m) });
-    scene.add(b); bases.push(b);
-    const bm = new THREE.Mesh(new THREE.PlaneGeometry(.05, 3.4), beamMat); g.add(bm); beams.push(bm) });
+    scene.add(b); bases.push(b) });
   const N = tools.length, STEP = 24;
   tools.forEach(t => { const L = t.userData.len, s = 5.6 / L; t.scale.setScalar(s); t.position.set(-L * s / 2 + .0, 0, 0); const h = new THREE.Group(); h.add(t); h.userData.base = t; scene.add(h); t.userData.holder = h; tools[tools.indexOf(t)] = h });
   const clamp = (a, b, x) => Math.min(b, Math.max(a, x));
-  const SG = !!(opts && opts.single); let tgt = 0, running = true; let prog = 0, raf = 0, t0 = performance.now(), mx = 0, my = 0, tmx = 0, tmy = 0;
+  const SG = !!(opts && opts.single); let tgt = 0, running = true, spinT = 0, spinC = 0; let prog = 0, raf = 0, t0 = performance.now(), mx = 0, my = 0, tmx = 0, tmy = 0;
   const onMove = e => { tmx = (e.clientX / innerWidth - .5) * 2; tmy = (e.clientY / innerHeight - .5) * 2 }; addEventListener('pointermove', onMove);
   function frame() {
+    spinC += (spinT - spinC) * .07;
     if (SG) prog += (tgt - prog) * .08;
     const aspect = W() / H(), f = prog * (N - 1), time = (performance.now() - t0) / 1000; mx += (tmx - mx) * .06; my += (tmy - my) * .06;
     tools.forEach((h, i) => { const d = i - f, a = Math.abs(d);
       h.visible = a < 1.6; h.position.set(d * STEP * .6 + (SG ? 0 : aspect < 1 ? 0 : 3.2), (SG ? .2 : aspect < 1 ? 2.6 : .6) + d * -.6, -a * 3);
       h.rotation.set(.12 - d * .1, -.35 + d * .9 + Math.sin(time * .5) * .18, -.2 - d * .08); h.scale.setScalar(clamp(.55, 1, 1 - a * .4) * (SG ? .62 : aspect < 1 ? .5 : 1));
-      h.rotation.y += mx * .25; h.rotation.x += my * .12;
+      h.rotation.y += mx * .25 + spinC; h.rotation.x += my * .12;
       const b = bases[i]; b.visible = h.visible && !SG; b.position.set(h.position.x, h.position.y - 3.4 * h.scale.x, h.position.z); b.rotation.y = time * .25 * (i % 2 ? 1 : -1); b.scale.setScalar(h.scale.x * .9);
-      const bm = beams[i], tl = h.userData.base, L = tl.userData.len; bm.position.set(((time * .35 + i * .2) % 1) * L, 0, 0); bm.material.opacity = .5; });
+    });
     cam.aspect = aspect; cam.position.set(0, 1.2, 15); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); renderer.render(scene, cam);
   }
   const loop = () => { raf = requestAnimationFrame(loop); if (running) frame() }; loop();
   let io = null; if (SG && window.IntersectionObserver) { io = new IntersectionObserver(es => { running = es[0].isIntersecting }); io.observe(container) }
   const ro = new ResizeObserver(() => { renderer.setSize(W(), H()) }); ro.observe(container);
-  return { count: N, setProgress(p) { prog = clamp(0, 1, p) }, setIndex(i) { tgt = clamp(0, 1, i / (N - 1)) }, destroy() { if (io) io.disconnect(); removeEventListener('pointermove', onMove); cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); renderer.domElement.remove() } };
+  return { count: N, setProgress(p) { prog = clamp(0, 1, p) }, kick() { spinT += Math.PI * 2 }, setIndex(i) { tgt = clamp(0, 1, i / (N - 1)) }, destroy() { if (io) io.disconnect(); removeEventListener('pointermove', onMove); cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); renderer.domElement.remove() } };
 }
 
-const NAMES={'Repêchage':['Overshot','Overshot'],'Coupe':['Section mill','Section mill'],'Fraisage & surforage':['Junk mill','Junk mill'],'Nettoyage':['Racleur de tubage','Casing scraper'],'Alésage':['Élargisseur','Reamer'],'Battage & impact':['Coulisse de battage','Jar']};
+// Chaque outil du tableau peut avoir son propre visuel : déposer images/outils/<nom>.png (ou .webp / .jpg) ; sinon la 3D de la famille est affichée.
 const EN_K={'Repêchage':'Fishing','Coupe':'Cutting','Fraisage & surforage':'Milling & washover','Nettoyage':'Cleaning','Alésage':'Reaming','Battage & impact':'Jarring & impact'};
-const host=document.getElementById('cat3d-v');let g=null;try{g=createGallery(THREE,host,{single:true})}catch(e){console.warn('3D indisponible',e);document.getElementById('cat3d').style.display='none'}
-const keys=Object.keys(NAMES);let cur='Repêchage';
-function paint(){const en=document.documentElement.lang==='en',i=keys.indexOf(cur);document.getElementById('cat3d-k').textContent=en?EN_K[cur]:cur;document.getElementById('cat3d-n').textContent=NAMES[cur][en?1:0];document.getElementById('cat3d-i').textContent=(en?'Illustrative 3D visual':'Visuel 3D illustratif')+' · '+String(i+1).padStart(2,'0')+'/'+String(keys.length).padStart(2,'0')}
-const old=window.show;window.show=function(k){old(k);if(NAMES[k]){cur=k;if(g)g.setIndex(keys.indexOf(k));paint()}};
-paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const keys=Object.keys(EN_K),slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const box=document.getElementById('cat3d'),img=document.getElementById('cat3d-img'),cache={};
+let g=null;try{g=createGallery(THREE,document.getElementById('cat3d-v'),{single:true})}catch(e){console.warn('3D indisponible',e)}
+function probe(sl,cb){if(sl in cache)return cb(cache[sl]);const ex=['png','webp','jpg'];let i=0;const t=()=>{if(i>=ex.length){cache[sl]=false;return cb(false)}const u='images/outils/'+sl+'.'+ex[i++],im=new Image();im.onload=()=>{cache[sl]=u;cb(u)};im.onerror=t;im.src=u};t()}
+let cur='Repêchage',row=0,tok=0;
+const lang=()=>document.documentElement.lang==='en'?'en':'fr';
+function caption(){const c=CAT[cur].rows[row],en=lang()==='en';document.getElementById('cat3d-k').textContent=en?EN_K[cur]:cur;document.getElementById('cat3d-n').textContent=en?(c[1]||c[0]):c[0];document.getElementById('cat3d-i').textContent=(box.classList.contains('img')?'':(en?'Illustrative 3D visual · ':'Visuel 3D illustratif · '))+c[2]}
+function select(k,ri,kick){const fam=k!==cur;cur=k;row=ri;const my=++tok;[...panel.querySelectorAll('tbody tr')].forEach((r,i)=>r.classList.toggle('sel',i===ri));
+ const c=CAT[k].rows[ri];if(g){g.setIndex(keys.indexOf(k));if(kick&&!fam)g.kick()}
+ probe(slug(c[1]||c[0]),u=>{if(my!==tok)return;if(u){img.src=u;img.alt=c[0];box.classList.add('img')}else box.classList.remove('img');caption()});caption()}
+const old=window.show;window.show=function(k){old(k);if(!CAT[k])return;[...panel.querySelectorAll('tbody tr')].forEach((r,i)=>{const go=()=>{if(!(cur===k&&row===i))select(k,i,true)};r.addEventListener('click',go);r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go()})});select(k,0,false)};
+window.show(cur);new MutationObserver(caption).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 </script>
 <!-- cat3d:js:end -->

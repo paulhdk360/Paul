@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
 .gauge .ln{position:absolute;right:0;top:0;bottom:0;width:2px;background:repeating-linear-gradient(0deg,#00e5ff99 0 1px,transparent 1px 12px);box-shadow:0 0 8px #00e5ff55}
 .gauge .mk{position:absolute;right:-5px;width:14px;height:14px;border:2px solid #fff;background:#00e5ff;border-radius:50%;box-shadow:0 0 14px #00e5ff;transform:translateY(-7px)}
 .gauge .rd{position:absolute;right:20px;transform:translateY(-8px);white-space:nowrap;color:#fff}
-#gl{filter:drop-shadow(0 0 22px #00aeef55)}
+#gl{filter:none}
 .big{background:linear-gradient(180deg,#00e5ff,#2563d6);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.5px #19c3ff;color:transparent;opacity:.28;filter:drop-shadow(0 0 18px #00aeef66)}
 .big.out{opacity:0}
 .big.gl{animation:gl .5s steps(2,end)}
@@ -75,7 +75,7 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .stage::after,.hud,.sys{display:none}
-.floor{opacity:.5}
+.floor{opacity:.3}
 .big{opacity:.12;font-size:clamp(60px,13vw,220px)}
 .info{bottom:auto;top:50%;transform:translateY(-50%);left:clamp(24px,6vw,96px);max-width:min(430px,86vw)}
 .info.out{transform:translateY(calc(-50% + 16px))}
@@ -93,9 +93,7 @@ a{color:inherit;text-decoration:none}
 </style></head><body>
 <nav class="nav"><b><a href="enedril-maquette.html">ENE<i>DRIL</i></a></b><div class="r"><a href="enedril-maquette.html" data-i="home">Accueil</a><a href="enedril-maquette.html#catalogue" data-i="cat">Catalogue</a><span class="lang"><button data-l="fr" class="on">FR</button> <button data-l="en">EN</button></span></div></nav>
 <section class="intro"><div><h1 data-i="h1">Chaque outil,<br><span>de près.</span></h1><p data-i="sub">3 500 outils de fishing, de maintenance et d'abandon de puits, prêts à partir de Lons.</p><div class="hint" data-i="hint">FAITES DÉFILER ↓</div></div></section>
-<section class="story" id="story"><div class="stage"><div class="wheel" id="wheel"><svg viewBox="-500 -500 1000 1000" id="wsvg"><g id="wrot"></g><circle class="hub" r="46"/><circle class="ring" r="330"/></svg></div><div class="floor"></div><div class="big" id="big"></div><div id="gl"></div><div class="hud"><i></i><i></i><i></i><i></i></div>
-<div class="sys"><b>ENEDRIL // TOOL SCAN</b><br><span id="sysn">OUTIL 01/06</span><br><span id="sysa">ROT 000°</span></div>
-<div class="gauge"><div class="ln"></div><div class="mk" id="gmk"></div><div class="rd" id="grd">0 m</div></div>
+<section class="story" id="story"><div class="stage"><div class="wheel" id="wheel"><svg viewBox="-500 -500 1000 1000" id="wsvg"><g id="wrot"></g><circle class="hub" r="46"/><circle class="ring" r="330"/></svg></div><div class="floor"></div><div class="big" id="big"></div><div id="gl"></div><div class="gauge"><div class="ln"></div><div class="mk" id="gmk"></div><div class="rd" id="grd">0 m</div></div>
 <div class="tip" data-i="tip">VISUELS 3D ILLUSTRATIFS</div>
 <div class="info" id="info"><div class="num" id="num"></div><h2 id="ttl"></h2><p id="dsc"></p><div class="chips" id="chips"></div><a class="btn" id="cta" href="enedril-maquette.html#catalogue" data-i="btn">Voir dans le catalogue →</a></div>
 <div class="rail" id="rail"></div></div></section>
@@ -125,10 +123,10 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.querySelecto
 function show(i){if(i===cur)return;const first=cur<0;cur=i;const s=SC[i];
  const apply=()=>{big.textContent=s.w[lang];document.getElementById('num').textContent=String(i+1).padStart(2,'0')+' / '+String(SC.length).padStart(2,'0');document.getElementById('ttl').textContent=s.t[lang];document.getElementById('dsc').textContent=s.d[lang];
   document.getElementById('chips').innerHTML=s.c[lang].slice(0,3).map(c=>'<span>'+c[0]+' <em>'+c[1]+'</em></span>').join('');document.getElementById('cta').href='enedril-maquette.html#catalogue';big.classList.remove('out');info.classList.remove('out')};
- if(first){apply()}else{big.classList.add('out');info.classList.add('out');setTimeout(()=>{apply();big.classList.remove('gl');void big.offsetWidth;big.classList.add('gl')},260)}document.getElementById('sysn').textContent=(lang==='fr'?'OUTIL ':'TOOL ')+String(i+1).padStart(2,'0')+'/'+String(SC.length).padStart(2,'0');
+ if(first){apply()}else{big.classList.add('out');info.classList.add('out');setTimeout(apply,260)}
  [...rail.children].forEach((b,k)=>b.classList.toggle('on',k===i));slices.forEach((p,k)=>p.classList.toggle('on',k===i))}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-let tgt=0,sm=0;function tick(){const r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));tgt=p;sm+=(tgt-sm)*.12;if(sc)sc.setProgress(sm);document.getElementById('gmk').style.top=(sm*100)+'%';document.getElementById('grd').style.top=(sm*100)+'%';document.getElementById('grd').textContent=Math.round(sm*3000).toLocaleString('fr-FR')+' m';document.getElementById('sysa').textContent='ROT '+String(Math.round((sm*720)%360)).padStart(3,'0')+'°';wrot.setAttribute('transform','rotate('+(-sm*(SC.length-1)*360/SC.length).toFixed(2)+')');
+let tgt=0,sm=0;function tick(){const r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));tgt=p;sm+=(tgt-sm)*.12;if(sc)sc.setProgress(sm);document.getElementById('gmk').style.top=(sm*100)+'%';document.getElementById('grd').style.top=(sm*100)+'%';document.getElementById('grd').textContent=Math.round(sm*3000).toLocaleString('fr-FR')+' m';wrot.setAttribute('transform','rotate('+(-sm*(SC.length-1)*360/SC.length).toFixed(2)+')');
  const f=sm*(SC.length-1),idx=Math.round(f);show(Math.min(SC.length-1,Math.max(0,idx)));[...rail.children].forEach((b,k)=>b.querySelector('i').style.width=(k<idx?100:k===idx?Math.min(100,(1-Math.abs(f-k))*100):0)+'%');requestAnimationFrame(tick)}
 setLang(new URLSearchParams(location.search).get('lang')==='en'?'en':'fr');tick();
 </script></body></html>'''
