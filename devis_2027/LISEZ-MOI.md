@@ -58,3 +58,10 @@ Les 7 articles complets (période de location, usure et dommages, transport et r
 
 ## Date et titre
 Le sous-titre « N° offre · date » gère une date saisie en texte ou en date, et l'absence de n° ou de date.
+
+## Devis de VENTE (`generer_devis_vente_2027.py`)
+Même fonctionnement que le devis de location : onglets 1 Affaire, 2 Articles, 3 Options, 4 Devis (FR / EN, un exemple chacun).
+- **2 Articles** : bannières de groupe, référence, quantité, prix unitaire HT, remise de ligne, délai et remarque (facultatifs).
+- **3 Options** : emballage, certificats, test avant expédition, 2 options libres, transport (coût réel +15 % ou forfait) ; remise globale et TVA ; **prix global** (un seul prix, lignes en « incl. » ou avec leurs prix) ; colonnes facultatives Remise / Délai / Remarque.
+- **4 Devis** : récapitulatif HT / remise / TVA / TTC, conditions de vente (à relire par le juridique), bon pour accord.
+Après modification, appuyer sur Ctrl + Alt + L sur l'onglet 4 pour actualiser les lignes.
