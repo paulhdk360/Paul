@@ -73,8 +73,25 @@ a{color:inherit;text-decoration:none}
 .fallback{display:none}
 @media (max-width:760px){.info{bottom:100px}.tip{display:none}.rail button{font-size:9px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.stage::after,.hud,.sys{display:none}
+.floor{opacity:.5}
+.big{opacity:.12;font-size:clamp(60px,13vw,220px)}
+.info{bottom:auto;top:50%;transform:translateY(-50%);left:clamp(24px,6vw,96px);max-width:min(430px,86vw)}
+.info.out{transform:translateY(calc(-50% + 16px))}
+.info h2{font-size:clamp(26px,3.6vw,48px);margin:14px 0 20px}
+.info p{line-height:1.75}
+.chips{gap:10px;margin:26px 0 34px}
+.wheel{opacity:.55;left:70%;top:78%;width:min(96vh,84vw)}
+.wheel text{font-size:22px}
+.rail{justify-content:center;gap:14px;padding-bottom:28px}
+.rail button{flex:none;width:clamp(26px,6vw,64px);border-top-width:3px;padding:0;font-size:0;height:14px;margin:0}
+.rail button.on{border-top-color:var(--cyan)}.rail button i{display:none}
+.tip{top:auto;bottom:30px;right:clamp(24px,4vw,56px);opacity:.6}
+.gauge{height:34vh;opacity:.75}
+@media (max-width:760px){.info{top:auto;bottom:90px;transform:none}.info.out{transform:translateY(16px)}.wheel{left:50%;top:88%;opacity:.35}}
 </style></head><body>
-<nav class="nav"><b><a href="enedril-maquette.html">ENE<i>DRIL</i></a></b><div class="r"><a href="enedril-maquette.html" data-i="home">Accueil</a><a href="enedril-maquette.html#catalogue" data-i="fish">Fishing &amp; Workover</a><a href="enedril-maquette.html#catalogue" data-i="cat">Catalogue</a><span class="lang"><button data-l="fr" class="on">FR</button> <button data-l="en">EN</button></span></div></nav>
+<nav class="nav"><b><a href="enedril-maquette.html">ENE<i>DRIL</i></a></b><div class="r"><a href="enedril-maquette.html" data-i="home">Accueil</a><a href="enedril-maquette.html#catalogue" data-i="cat">Catalogue</a><span class="lang"><button data-l="fr" class="on">FR</button> <button data-l="en">EN</button></span></div></nav>
 <section class="intro"><div><h1 data-i="h1">Chaque outil,<br><span>de près.</span></h1><p data-i="sub">3 500 outils de fishing, de maintenance et d'abandon de puits, prêts à partir de Lons.</p><div class="hint" data-i="hint">FAITES DÉFILER ↓</div></div></section>
 <section class="story" id="story"><div class="stage"><div class="wheel" id="wheel"><svg viewBox="-500 -500 1000 1000" id="wsvg"><g id="wrot"></g><circle class="hub" r="46"/><circle class="ring" r="330"/></svg></div><div class="floor"></div><div class="big" id="big"></div><div id="gl"></div><div class="hud"><i></i><i></i><i></i><i></i></div>
 <div class="sys"><b>ENEDRIL // TOOL SCAN</b><br><span id="sysn">OUTIL 01/06</span><br><span id="sysa">ROT 000°</span></div>
@@ -107,7 +124,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.querySelecto
  [...rail.children].forEach((b,i)=>b.querySelector('span').textContent=String(i+1).padStart(2,'0')+' '+SC[i].t[l]);labels.forEach((t,i)=>t.textContent=SC[i].t[l].split(' ')[0]);const c=cur;cur=-1;show(c<0?0:c)}
 function show(i){if(i===cur)return;const first=cur<0;cur=i;const s=SC[i];
  const apply=()=>{big.textContent=s.w[lang];document.getElementById('num').textContent=String(i+1).padStart(2,'0')+' / '+String(SC.length).padStart(2,'0');document.getElementById('ttl').textContent=s.t[lang];document.getElementById('dsc').textContent=s.d[lang];
-  document.getElementById('chips').innerHTML=s.c[lang].map(c=>'<span>'+c[0]+' <em>'+c[1]+'</em></span>').join('');document.getElementById('cta').href='enedril-maquette.html#catalogue';big.classList.remove('out');info.classList.remove('out')};
+  document.getElementById('chips').innerHTML=s.c[lang].slice(0,3).map(c=>'<span>'+c[0]+' <em>'+c[1]+'</em></span>').join('');document.getElementById('cta').href='enedril-maquette.html#catalogue';big.classList.remove('out');info.classList.remove('out')};
  if(first){apply()}else{big.classList.add('out');info.classList.add('out');setTimeout(()=>{apply();big.classList.remove('gl');void big.offsetWidth;big.classList.add('gl')},260)}document.getElementById('sysn').textContent=(lang==='fr'?'OUTIL ':'TOOL ')+String(i+1).padStart(2,'0')+'/'+String(SC.length).padStart(2,'0');
  [...rail.children].forEach((b,k)=>b.classList.toggle('on',k===i));slices.forEach((p,k)=>p.classList.toggle('on',k===i))}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));

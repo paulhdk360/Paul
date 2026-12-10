@@ -61,8 +61,7 @@ function createGallery(THREE, container, opts) {
   const beamMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: .5, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
   const baseMat = new THREE.MeshBasicMaterial({ color: 0x19c3ff, transparent: true, opacity: .45, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false });
   const bases = [], beams = [];
-  tools.forEach((g, i) => { const b = new THREE.Group(); [2.8, 3.8, 5.0, 6.4].forEach((r, k) => { const m = new THREE.Mesh(new THREE.RingGeometry(r - .02, r + .02 + k * .01, 160), baseMat); m.rotation.x = -Math.PI / 2; b.add(m) });
-    for (let k = 0; k < 48; k++) { const t = new THREE.Mesh(new THREE.PlaneGeometry(.04, k % 4 ? .25 : .5), baseMat), a = k / 48 * Math.PI * 2; t.rotation.x = -Math.PI / 2; t.position.set(Math.cos(a) * 6.9, 0, Math.sin(a) * 6.9); t.rotation.z = a + Math.PI / 2; b.add(t) }
+  tools.forEach((g, i) => { const b = new THREE.Group(); [3.8, 5.6].forEach((r, k) => { const m = new THREE.Mesh(new THREE.RingGeometry(r - .02, r + .02 + k * .01, 160), baseMat); m.rotation.x = -Math.PI / 2; b.add(m) });
     scene.add(b); bases.push(b);
     const bm = new THREE.Mesh(new THREE.PlaneGeometry(.05, 3.4), beamMat); g.add(bm); beams.push(bm) });
   const N = tools.length, STEP = 24;
