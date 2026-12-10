@@ -90,3 +90,6 @@ Principe (inspiré des sites immersifs vus en vidéo) : une introduction plein �
 contour derrière l'outil, le texte et les gammes à gauche, une barre de progression cliquable en bas, un bouton vers le catalogue. FR / EN inclus.
 Dans Framer : créer la page « Outils » (/outils, /en/tools) et y coller le code de la page (composant de code), ou recréer les 6 étapes avec les textes du tableau SC du fichier.
 Le menu « Nos solutions » de l'accueil et l'animation BHA pointent déjà vers cette page.
+
+### Composant Framer prêt pour la page « Outils »
+`site_animations/OutilsGallery.tsx` : Framer > Assets > Code > New component > coller le fichier, puis le placer en pleine largeur sur la page « Outils » (propriétés : langue, hauteur, lien catalogue, couleur d'accent). Il contient la scène 3D, le mot géant, la roue à 6 parts et la barre de progression. Les visuels réels des outils pourront remplacer les modèles 3D plus tard.
