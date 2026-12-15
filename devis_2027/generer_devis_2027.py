@@ -394,7 +394,7 @@ def build_devis(USED, LANG):
     for col, w in zip('ABCDEFGHI', (5, 11, 18, 52, 8, 16, 10, 16, 2)): ws.column_dimensions[col].width = w
     banner(ws, 'ARTICLES EN VENTE (FACULTATIF)', "Pour ajouter à l'offre de location des articles vendus (pièces, consommables, outils). « Non » = aucun bloc vente sur le devis.", 9)
     ws.merge_cells('B5:C5'); label(ws, 'B5', 'Ajouter les articles en vente au devis ?'); inp(ws, 'D5', 'Non', None, 'center'); dv_list(ws, 'D5', 'G')
-    ws['E5'] = 'Oui : un bloc « ARTICLES EN VENTE » (avec son total € HT) s\'affiche sur le devis, après le matériel en location et le forfait. Il n\'entre pas dans le forfait.'
+    ws['E5'] = 'Oui : un bloc « ARTICLES EN VENTE » (avec son total € HT) s\'affiche sur le devis, après le matériel en location (et le serrage), au-dessus du transport. Il n\'entre pas dans le forfait.'
     ws['E5'].font = font(9, i=True, c=MUTED); ws['E5'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells('E5:H5'); ws.row_dimensions[5].height = 30
     for i, h in enumerate(['#', 'Bannière ?', 'Référence\n(facultatif)', 'Description  (ou titre de bannière)', 'Qté', 'Prix unitaire\n€ HT', 'Remise\n%', 'Total\n€ HT'], 1):
         c = ws.cell(7, i); c.value = h; c.font = font(9, True, 'FFFFFF'); c.fill = fill(BLUE if i < 8 else '7A8CA3'); c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
@@ -426,7 +426,8 @@ def build_devis(USED, LANG):
     # --- feuille de calcul masquée « Flux » : liste compactée des lignes à afficher
     wsF = new_sheet(wb, 'Flux', '9FB6CE'); wsF.sheet_state = 'hidden'
     for i, h in enumerate(['actif', 'rang', 'type', '#', 'libellé', 'qté', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6'], 1): wsF.cell(1, i).value = h
-    FR0 = 2; B0 = FR0 + NM; FR1 = B0 + 12 + NV + 2       # lignes matériel puis blocs serrage / transport / opérateurs / forfait
+    FR0 = 2; B0 = FR0 + NM; B0T = B0 + 2 + NV + 2          # le bloc « articles en vente » (NV + 2 lignes) s'insère après le serrage, au-dessus du transport
+    FR1 = B0 + 12 + NV + 2       # lignes matériel puis blocs serrage / transport / opérateurs / forfait
     for i in range(NM):
         r = 2 + i; m = M1 + i
         forfd = f'AND(OR({MT}$K{m}="Oui",{MT}$K{m}="Sans UC",{MT}$K{m}="Stand-by seul"),{OP}$C$16="Oui")'; forf = f'AND({forfd},{OP}$C$21<>"Oui")'; lihm = f'OR({OP}$C$21="LIH seulement",{OP}$C$21="LIH + Redress")'; redm = f'{OP}$C$21="LIH + Redress"'
@@ -455,25 +456,25 @@ def build_devis(USED, LANG):
         wsF[f'I{r}'] = f'=IF({masked},{T("incl")},IF({cost},"—",{OP}$H${o}))'
     fo = f'AND({OP}$C$16="Oui",{OP}$C$22="Oui")'; ft = f'AND({OP}$C$16="Oui",{OP}$C$23="Oui")'
     f_head(B0, f'{OP}$C$11="Oui"', 'sec_tight'); f_line(B0 + 1, 11, 'tight', None, fo)
-    f_head(B0 + 2, f'OR({OP}$C$12="Oui",{OP}$C$13="Oui")', 'sec_tr'); f_line(B0 + 3, 12, 'tr_mob', None, ft); f_line(B0 + 4, 13, 'tr_dem', None, ft)
+    f_head(B0T + 2, f'OR({OP}$C$12="Oui",{OP}$C$13="Oui")', 'sec_tr'); f_line(B0T + 3, 12, 'tr_mob', None, ft); f_line(B0T + 4, 13, 'tr_dem', None, ft)
     fp = f'AND({OP}$C$16="Oui",{OP}$C$24="Oui")'
     OPR = (6, 7, 8, 9)
-    f_head(B0 + 5, 'OR(' + ','.join(f'{OP}$C${o}="Oui"' for o in OPR + (10,)) + ')', 'sec_op')
-    for k, o in enumerate(OPR): f_line(B0 + 6 + k, o, 'op_day', None, fp)
-    f_line(B0 + 10, 10, 'op_mob', None, fp)
+    f_head(B0T + 5, 'OR(' + ','.join(f'{OP}$C${o}="Oui"' for o in OPR + (10,)) + ')', 'sec_op')
+    for k, o in enumerate(OPR): f_line(B0T + 6 + k, o, 'op_day', None, fp)
+    f_line(B0T + 10, 10, 'op_mob', None, fp)
     inc = f'{OP}$C$16="Oui"'
-    wsF[f'A{B0+11}'] = f'=IF({inc},1,0)'; wsF[f'B{B0+11}'] = f'=IF(A{B0+11}=1,COUNTIF(A$2:A{B0+11},1),"")'; wsF[f'C{B0+11}'] = f'=IF(A{B0+11}=1,"FB","")'
+    wsF[f'A{B0T+11}'] = f'=IF({inc},1,0)'; wsF[f'B{B0T+11}'] = f'=IF(A{B0T+11}=1,COUNTIF(A$2:A{B0T+11},1),"")'; wsF[f'C{B0T+11}'] = f'=IF(A{B0T+11}=1,"FB","")'
     days = f'IF({OP}$G$16="{CALC}",{OP}$C$18+{OP}$C$19,IF({OP}$G$16="Forfait par jour",{OP}$E$16,""))'
     sin = f'AND({OP}$C$11="Oui",{OP}$C$22="Oui")'; tin = f'AND(OR({OP}$C$12="Oui",{OP}$C$13="Oui"),{OP}$C$23="Oui")'
     oin = 'AND(OR(' + ','.join(f'{OP}$C${o}="Oui"' for o in OPR + (10,)) + f'),{OP}$C$24="Oui")'
     parts = f'IF({sin},", "&{T("p_tight")},"")&IF({tin},", "&{T("p_tr")},"")&IF({oin},", "&{T("p_op")},"")'
     incl = f'IF(({parts})="","",{T("incl_pfx")}&" "&MID({parts},3,99))'
-    wsF[f'E{B0+11}'] = f'=UPPER({T("forfait")})&IF({days}<>"","  "&{days}&" "&{T("days")},"")&IF({incl}<>"","   ·   "&{incl},"")&IF({OP}$D$16<>"","   ·   "&{OP}$D$16,"")'
-    wsF[f'J{B0+11}'] = f'=FIXED({OP}$H$16,2)&" € HT"'      # montant du forfait dans la colonne H du devis (toujours visible)
-    wsF[f'E{B0+12}'] = f'=IF({OP}$D$17="","",{OP}$D$17)'
-    wsF[f'A{B0+12}'] = f'=IF(AND({inc},E{B0+12}<>""),1,0)'; wsF[f'B{B0+12}'] = f'=IF(A{B0+12}=1,COUNTIF(A$2:A{B0+12},1),"")'; wsF[f'C{B0+12}'] = f'=IF(A{B0+12}=1,"FD","")'
+    wsF[f'E{B0T+11}'] = f'=UPPER({T("forfait")})&IF({days}<>"","  "&{days}&" "&{T("days")},"")&IF({incl}<>"","   ·   "&{incl},"")&IF({OP}$D$16<>"","   ·   "&{OP}$D$16,"")'
+    wsF[f'J{B0T+11}'] = f'=FIXED({OP}$H$16,2)&" € HT"'      # montant du forfait dans la colonne H du devis (toujours visible)
+    wsF[f'E{B0T+12}'] = f'=IF({OP}$D$17="","",{OP}$D$17)'
+    wsF[f'A{B0T+12}'] = f'=IF(AND({inc},E{B0T+12}<>""),1,0)'; wsF[f'B{B0T+12}'] = f'=IF(A{B0T+12}=1,COUNTIF(A$2:A{B0T+12},1),"")'; wsF[f'C{B0T+12}'] = f'=IF(A{B0T+12}=1,"FD","")'
     # ---- bloc « ARTICLES EN VENTE » (onglet 3b) : en-tête, une ligne par article ou bannière, total
-    V0 = B0 + 13; vinc = f'{VS}$D$5="Oui"'; vany = f'{VS}$H${V2+2}>0'
+    V0 = B0 + 2; vinc = f'{VS}$D$5="Oui"'; vany = f'{VS}$H${V2+2}>0'
     wsF[f'A{V0}'] = f'=IF(AND({vinc},{vany}),1,0)'; wsF[f'B{V0}'] = f'=IF(A{V0}=1,COUNTIF(A$2:A{V0},1),"")'; wsF[f'C{V0}'] = f'=IF(A{V0}=1,"HDR","")'
     wsF[f'E{V0}'] = f'={T("sec_sale")}'; wsF[f'F{V0}'] = f'={T("h_qty")}'; wsF[f'G{V0}'] = f'={T("h_disc")}'; wsF[f'H{V0}'] = f'={T("h_pu")}'; wsF[f'I{V0}'] = f'={T("h_tot")}'
     for i in range(NV):
