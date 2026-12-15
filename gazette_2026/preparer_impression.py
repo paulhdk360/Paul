@@ -1,7 +1,8 @@
-# Fichiers pour l'imprimeur (gazette 10 pages : couverture A3 papier épais, intérieur A4, poster dépliable A3), avec 3 mm de fonds perdus.
-# Usage : python3 -I preparer_impression.py <Gazette_10p.pdf> <Poster_A3_double_page.pdf> <dossier_sortie>
-# Structure : couverture = feuille A3 paysage pliée (recto : dos p.10 | couverture p.1 ; verso : intérieur de couverture p.2 | intérieur du dos vierge)
-#             intérieur  = p.3 à 6 en 2 feuilles A4 recto-verso ; poster = feuille A3 pliée (recto : face arrière vierge | p.7 ; verso : double page photos p.8-9)
+# Fichiers pour l'imprimeur (gazette 12 pages : couverture A3 papier épais, intérieur A4, poster dépliable A3), avec 3 mm de fonds perdus.
+# Usage : python3 -I preparer_impression.py <Gazette_12p.pdf> <Poster_A3_double_page.pdf> <dossier_sortie>
+# Structure : couverture = feuille A3 paysage pliée (recto : dos p.12 | couverture p.1 ; verso : intérieur de couverture p.2 | intérieur du dos vierge)
+#             intérieur  = p.3 à 6 en 2 feuilles A4 recto-verso ; poster = feuille A3 pliée (recto : face arrière vierge | p.7 ; verso : double page photos p.10-11) ;
+#             carte = feuille A3 (recto : double page p.8-9 ; verso vierge)
 import sys,os,io
 import numpy as np,pypdfium2 as pdfium
 from PIL import Image
@@ -35,8 +36,9 @@ def save(name,pages):
     w=PdfWriter()
     for p in pages:w.add_page(bleed(p))
     w.write(os.path.join(OUT,name))
-save('01_Couverture_A3_papier_epais.pdf',[a3(a4(9),a4(0)),a3(a4(1),blank(*A4))])
+save('01_Couverture_A3_papier_epais.pdf',[a3(a4(11),a4(0)),a3(a4(1),blank(*A4))])
 save('02_Interieur_A4_papier_courant.pdf',[a4(i) for i in (2,3,4,5)])
 pp=PageObject.create_blank_page(width=2*A4[0],height=A4[1]);pp.merge_page(pos.pages[0])
 save('03_Poster_depliable_A3.pdf',[a3(blank(*A4),a4(6)),pp])
+save('04_Carte_double_page_A3.pdf',[a3(a4(7),a4(8)),a3(None,None)])
 print('ok')
