@@ -7,6 +7,13 @@ Deux classeurs Excel, dans deux fichiers séparés :
 - Les fichiers `_exemple` sont remplis avec un exemple (tarifs fictifs).
 - `generer_devis_2027.py` recrée les quatre fichiers : `python3 generer_devis_2027.py <dossier> [exemple]`.
 
+## Articles en vente dans le devis de location (option)
+Onglet **3b Vente** (entre 3 Options et 4 Devis) : pour ajouter à l'offre de location des articles vendus (pièces, consommables, outils). Mettre « Oui » en C5 : un bloc **ARTICLES EN VENTE** (en-tête Qté / Remise / Prix unitaire / Total, une ligne par article, total € HT) s'affiche sur le devis après le forfait. « Non » = aucun bloc.
+- 20 lignes : référence (facultative), description, quantité, prix unitaire HT, remise % (facultative). Total calculé automatiquement.
+- Le total des ventes n'entre pas dans le forfait ni dans la tool list (qui ne contient que le matériel en location).
+- Après modification, Ctrl + Alt + L sur l'onglet 4 Devis pour actualiser les lignes.
+- Les conditions du devis restent celles de la location ; pour une vente complète, utiliser le devis de vente.
+
 ## Du devis à la tool list
 Dans le devis, onglet 2, copier B6:D29 (Bannière, Description, Qté) et coller en B6 de l'onglet « 1 Matériel » du classeur Tool List.
 Une quantité de 2 donne 2 lignes ; une bannière (ex. « BHA #1 ») donne une ligne de titre. Les références se saisissent dans la tool list.
