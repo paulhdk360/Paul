@@ -391,30 +391,36 @@ def build_devis(USED, LANG):
 
     # ================= 3b VENTE (facultatif) : articles vendus en plus de la location, affichés dans un bloc du devis
     ws = wsV
-    for col, w in zip('ABCDEFGH', (5, 20, 58, 8, 17, 11, 17, 2)): ws.column_dimensions[col].width = w
-    banner(ws, 'ARTICLES EN VENTE (FACULTATIF)', "Pour ajouter à l'offre de location des articles vendus (pièces, consommables, outils). « Non » = aucun bloc vente sur le devis.", 8)
-    label(ws, 'B5', 'Ajouter les articles en vente au devis ?'); inp(ws, 'C5', 'Non', None, 'center'); dv_list(ws, 'C5', 'G')
-    ws['D5'] = 'Oui : un bloc « ARTICLES EN VENTE » (avec son total € HT) s\'affiche sur le devis, après le matériel en location et le forfait. Il n\'entre pas dans le forfait.'
-    ws['D5'].font = font(9, i=True, c=MUTED); ws['D5'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells('D5:G5'); ws.row_dimensions[5].height = 30
-    for i, h in enumerate(['#', 'Référence\n(facultatif)', 'Description', 'Qté', 'Prix unitaire\n€ HT', 'Remise\n%', 'Total\n€ HT'], 1):
-        c = ws.cell(7, i); c.value = h; c.font = font(9, True, 'FFFFFF'); c.fill = fill(BLUE if i < 7 else '7A8CA3'); c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+    for col, w in zip('ABCDEFGHI', (5, 11, 18, 52, 8, 16, 10, 16, 2)): ws.column_dimensions[col].width = w
+    banner(ws, 'ARTICLES EN VENTE (FACULTATIF)', "Pour ajouter à l'offre de location des articles vendus (pièces, consommables, outils). « Non » = aucun bloc vente sur le devis.", 9)
+    ws.merge_cells('B5:C5'); label(ws, 'B5', 'Ajouter les articles en vente au devis ?'); inp(ws, 'D5', 'Non', None, 'center'); dv_list(ws, 'D5', 'G')
+    ws['E5'] = 'Oui : un bloc « ARTICLES EN VENTE » (avec son total € HT) s\'affiche sur le devis, après le matériel en location et le forfait. Il n\'entre pas dans le forfait.'
+    ws['E5'].font = font(9, i=True, c=MUTED); ws['E5'].alignment = Alignment(wrap_text=True, vertical='center', indent=1); ws.merge_cells('E5:H5'); ws.row_dimensions[5].height = 30
+    for i, h in enumerate(['#', 'Bannière ?', 'Référence\n(facultatif)', 'Description  (ou titre de bannière)', 'Qté', 'Prix unitaire\n€ HT', 'Remise\n%', 'Total\n€ HT'], 1):
+        c = ws.cell(7, i); c.value = h; c.font = font(9, True, 'FFFFFF'); c.fill = fill(BLUE if i < 8 else '7A8CA3'); c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
     ws.row_dimensions[7].height = 32
     for r in range(V1, V2 + 1):
         ws.row_dimensions[r].height = 21
-        ws[f'A{r}'] = f'=IF(AND(C{r}<>"",N(D{r})>0),COUNTIFS(C${V1}:C{r},"<>",D${V1}:D{r},">0"),"")'; ws[f'A{r}'].font = font(10, True, MUTED); ws[f'A{r}'].alignment = Alignment(horizontal='center', vertical='center')
-        inp(ws, f'B{r}', None, None, 'center'); inp(ws, f'C{r}'); inp(ws, f'D{r}', None, '0', 'center'); inp(ws, f'E{r}', None, '#,##0.00', 'center'); inp(ws, f'F{r}', None, '0%', 'center')
-        ws[f'G{r}'] = f'=IF(AND(C{r}<>"",N(D{r})>0),N(D{r})*N(E{r})*(1-N(F{r})),0)'; ws[f'G{r}'].number_format = '#,##0.00;-#,##0.00;;@'; ws[f'G{r}'].font = font(10, True); ws[f'G{r}'].alignment = Alignment(horizontal='center', vertical='center')
-    dvr = DataValidation(type='decimal', operator='between', formula1='0', formula2='1', allow_blank=True, showErrorMessage=True, error='Remise entre 0 % et 100 %.'); ws.add_data_validation(dvr); dvr.add(f'F{V1}:F{V2}')
-    ws.cell(V2 + 2, 3).value = 'TOTAL ARTICLES EN VENTE (€ HT)'; ws.cell(V2 + 2, 3).font = font(10.5, True, NAVY); ws.cell(V2 + 2, 3).alignment = Alignment(horizontal='right', vertical='center')
-    ws.cell(V2 + 2, 7).value = f'=SUM(G{V1}:G{V2})'; ws.cell(V2 + 2, 7).number_format = '#,##0.00 "€"'; ws.cell(V2 + 2, 7).font = font(11, True, BLUE); ws.cell(V2 + 2, 7).alignment = Alignment(horizontal='center', vertical='center')
-    ws.cell(V2 + 3, 3).value = f'Capacité : {NV} lignes. Une ligne compte si elle a une description et une quantité. Prix HT ; la remise s\'applique au prix unitaire. Colonne grise : calcul.'; ws.cell(V2 + 3, 3).font = font(9, i=True, c=MUTED)
-    ws.cell(V2 + 4, 3).value = 'Après modification, appuyer sur Ctrl + Alt + L sur l\'onglet 4 Devis pour actualiser les lignes.'; ws.cell(V2 + 4, 3).font = font(9, i=True, c=MUTED)
+        ws[f'A{r}'] = f'=IF(AND(D{r}<>"",B{r}<>"Oui",N(E{r})>0),COUNTIFS(D${V1}:D{r},"<>",B${V1}:B{r},"<>Oui",E${V1}:E{r},">0"),"")'; ws[f'A{r}'].font = font(10, True, MUTED); ws[f'A{r}'].alignment = Alignment(horizontal='center', vertical='center')
+        inp(ws, f'B{r}', None, None, 'center'); inp(ws, f'C{r}', None, None, 'center'); inp(ws, f'D{r}'); inp(ws, f'E{r}', None, '0', 'center'); inp(ws, f'F{r}', None, '#,##0.00', 'center'); inp(ws, f'G{r}', None, '0%', 'center')
+        ws[f'H{r}'] = f'=IF(AND(D{r}<>"",B{r}<>"Oui",N(E{r})>0),N(E{r})*N(F{r})*(1-N(G{r})),0)'; ws[f'H{r}'].number_format = '#,##0.00;-#,##0.00;;@'; ws[f'H{r}'].font = font(10, True); ws[f'H{r}'].alignment = Alignment(horizontal='center', vertical='center')
+    dv_list(ws, f'B{V1}:B{V2}', 'G')
+    dvr = DataValidation(type='decimal', operator='between', formula1='0', formula2='1', allow_blank=True, showErrorMessage=True, error='Remise entre 0 % et 100 %.'); ws.add_data_validation(dvr); dvr.add(f'G{V1}:G{V2}')
+    ws.conditional_formatting.add(f'A{V1}:G{V2}', FormulaRule(formula=[f'$B{V1}="Oui"'], fill=fill('C9DAF0'), font=Font(name=F, bold=True, color=NAVY)))
+    ws.cell(V2 + 2, 4).value = 'TOTAL ARTICLES EN VENTE (€ HT)'; ws.cell(V2 + 2, 4).font = font(10.5, True, NAVY); ws.cell(V2 + 2, 4).alignment = Alignment(horizontal='right', vertical='center')
+    ws.cell(V2 + 2, 8).value = f'=SUM(H{V1}:H{V2})'; ws.cell(V2 + 2, 8).number_format = '#,##0.00 "€"'; ws.cell(V2 + 2, 8).font = font(11, True, BLUE); ws.cell(V2 + 2, 8).alignment = Alignment(horizontal='center', vertical='center')
+    ws.cell(V2 + 3, 4).value = f'Capacité : {NV} lignes (bannières comprises). Bannière : « Oui » dans la colonne Bannière, titre dans Description (bandeau sur le devis, ex. « Pièces de rechange »). Un article compte s\'il a une description et une quantité. Prix HT ; la remise s\'applique au prix unitaire.'
+    ws.cell(V2 + 3, 4).font = font(9, i=True, c=MUTED)
+    ws.cell(V2 + 4, 4).value = 'Après modification, appuyer sur Ctrl + Alt + L sur l\'onglet 4 Devis pour actualiser les lignes.'; ws.cell(V2 + 4, 4).font = font(9, i=True, c=MUTED)
     ws.freeze_panes = 'A8'
     if EXEMPLE:
-        ws['C5'] = 'Oui'
-        for i, (ref, d, q, pu, rem) in enumerate([('KIT-JT-01', 'Kit de joints et filetages de rechange (jeu complet)', 2, 180, 0), ('BK-5875', 'Panier de repêchage 5-7/8" (basket catcher), remplacement', 1, 950, 0.05), ('CONSO-FSH', 'Lot de consommables fishing (graisse, fil de sécurité…)', 1, 320, 0)]):
-            r = V1 + i; ws[f'B{r}'] = ref; ws[f'C{r}'] = d; ws[f'D{r}'] = q; ws[f'E{r}'] = pu
-            if rem: ws[f'F{r}'] = rem
+        ws['D5'] = 'Oui'
+        for i, (ban, ref, d, q, pu, rem) in enumerate([('Oui', '', 'Pièces de rechange', None, None, 0), ('', 'KIT-JT-01', 'Kit de joints et filetages de rechange (jeu complet)', 2, 180, 0), ('', 'BK-5875', 'Panier de repêchage 5-7/8" (basket catcher), remplacement', 1, 950, 0.05),
+                                                       ('Oui', '', 'Consommables', None, None, 0), ('', 'CONSO-FSH', 'Lot de consommables fishing (graisse, fil de sécurité…)', 1, 320, 0)]):
+            r = V1 + i
+            for col, v in zip('BCDEF', (ban, ref, d, q, pu)):
+                if v not in (None, ''): ws[f'{col}{r}'] = v
+            if rem: ws[f'G{r}'] = rem
 
     # ================= 4 DEVIS (portrait A4) : flux dynamique, sans lignes vides entre matériel et prestations
     # --- feuille de calcul masquée « Flux » : liste compactée des lignes à afficher
@@ -466,19 +472,20 @@ def build_devis(USED, LANG):
     wsF[f'J{B0+11}'] = f'=FIXED({OP}$H$16,2)&" € HT"'      # montant du forfait dans la colonne H du devis (toujours visible)
     wsF[f'E{B0+12}'] = f'=IF({OP}$D$17="","",{OP}$D$17)'
     wsF[f'A{B0+12}'] = f'=IF(AND({inc},E{B0+12}<>""),1,0)'; wsF[f'B{B0+12}'] = f'=IF(A{B0+12}=1,COUNTIF(A$2:A{B0+12},1),"")'; wsF[f'C{B0+12}'] = f'=IF(A{B0+12}=1,"FD","")'
-    # ---- bloc « ARTICLES EN VENTE » (onglet 3b) : en-tête, une ligne par article, total
-    V0 = B0 + 13; vinc = f'{VS}$C$5="Oui"'; vany = f'{VS}$G${V2+2}>0'
+    # ---- bloc « ARTICLES EN VENTE » (onglet 3b) : en-tête, une ligne par article ou bannière, total
+    V0 = B0 + 13; vinc = f'{VS}$D$5="Oui"'; vany = f'{VS}$H${V2+2}>0'
     wsF[f'A{V0}'] = f'=IF(AND({vinc},{vany}),1,0)'; wsF[f'B{V0}'] = f'=IF(A{V0}=1,COUNTIF(A$2:A{V0},1),"")'; wsF[f'C{V0}'] = f'=IF(A{V0}=1,"HDR","")'
     wsF[f'E{V0}'] = f'={T("sec_sale")}'; wsF[f'F{V0}'] = f'={T("h_qty")}'; wsF[f'G{V0}'] = f'={T("h_disc")}'; wsF[f'H{V0}'] = f'={T("h_pu")}'; wsF[f'I{V0}'] = f'={T("h_tot")}'
     for i in range(NV):
         r = V0 + 1 + i; m = V1 + i
-        wsF[f'A{r}'] = f'=IF(AND({vinc},{VS}$C{m}<>"",N({VS}$D{m})>0),1,0)'; wsF[f'B{r}'] = f'=IF(A{r}=1,COUNTIF(A$2:A{r},1),"")'; wsF[f'C{r}'] = f'=IF(A{r}=1,"LIN","")'
-        wsF[f'E{r}'] = f'=IF(A{r}=1,{VS}$C{m}&IF({VS}$B{m}<>"","  ·  "&{T("pn")}&" "&{VS}$B{m},""),"")'
-        wsF[f'F{r}'] = f'=IF(A{r}=1,{VS}$D{m},"")'; wsF[f'G{r}'] = f'=IF(AND(A{r}=1,N({VS}$F{m})>0),TEXT({VS}$F{m},"0%"),"")'
-        wsF[f'H{r}'] = f'=IF(AND(A{r}=1,{VS}$E{m}<>""),{VS}$E{m},"")'; wsF[f'I{r}'] = f'=IF(A{r}=1,{VS}$G{m},"")'
+        ban = f'{VS}$B{m}="Oui"'
+        wsF[f'A{r}'] = f'=IF(AND({vinc},{vany},{VS}$D{m}<>"",OR({ban},N({VS}$E{m})>0)),1,0)'; wsF[f'B{r}'] = f'=IF(A{r}=1,COUNTIF(A$2:A{r},1),"")'; wsF[f'C{r}'] = f'=IF(A{r}=1,IF({ban},"BAN","LIN"),"")'
+        wsF[f'E{r}'] = f'=IF(A{r}=1,IF({ban},UPPER({VS}$D{m}),{VS}$D{m}&IF({VS}$C{m}<>"","  ·  "&{T("pn")}&" "&{VS}$C{m},"")),"")'
+        wsF[f'F{r}'] = f'=IF(AND(A{r}=1,NOT({ban})),{VS}$E{m},"")'; wsF[f'G{r}'] = f'=IF(AND(A{r}=1,NOT({ban}),N({VS}$G{m})>0),TEXT({VS}$G{m},"0%"),"")'
+        wsF[f'H{r}'] = f'=IF(AND(A{r}=1,NOT({ban}),{VS}$F{m}<>""),{VS}$F{m},"")'; wsF[f'I{r}'] = f'=IF(AND(A{r}=1,NOT({ban})),{VS}$H{m},"")'
     rT = V0 + NV + 1
     wsF[f'A{rT}'] = f'=A{V0}'; wsF[f'B{rT}'] = f'=IF(A{rT}=1,COUNTIF(A$2:A{rT},1),"")'; wsF[f'C{rT}'] = f'=IF(A{rT}=1,"TOT","")'
-    wsF[f'E{rT}'] = f'=UPPER({T("sale_tot")})&"  ("&{T("ht")}&")"'; wsF[f'I{rT}'] = f'={VS}$G${V2+2}'
+    wsF[f'E{rT}'] = f'=UPPER({T("sale_tot")})&"  ("&{T("ht")}&")"'; wsF[f'I{rT}'] = f'={VS}$H${V2+2}'
     for rr in range(FR0, FR1 + 1):
         for cc in 'DEFGHIJKL':
             if wsF[f'{cc}{rr}'].value is None: wsF[f'{cc}{rr}'] = '=""'
@@ -628,4 +635,4 @@ def build_tl():
     wb.calculation.fullCalcOnLoad = True; wb.active = 0
     out = os.path.join(OUTDIR, f'Tool_List_Enedril_2027{SUF}.xlsx'); wb.save(out); print('ok', out)
 
-build_devis(20 if EXEMPLE else 3, 1); build_devis(20 if EXEMPLE else 3, 2); build_tl()
+build_devis(22 if EXEMPLE else 3, 1); build_devis(22 if EXEMPLE else 3, 2); build_tl()
