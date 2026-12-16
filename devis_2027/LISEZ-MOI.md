@@ -8,7 +8,7 @@ Deux classeurs Excel, dans deux fichiers séparés :
 - `generer_devis_2027.py` recrée les quatre fichiers : `python3 generer_devis_2027.py <dossier> [exemple]`.
 
 ## Articles en vente dans le devis de location (option)
-Onglet **3b Vente** (entre 3 Options et 4 Devis) : pour ajouter à l'offre de location des articles vendus (pièces, consommables, outils). Mettre « Oui » en D5 : un bloc **ARTICLES EN VENTE** (en-tête Qté / Remise / Prix unitaire / Total, une ligne par article, total € HT) s'affiche sur le devis après le matériel et le serrage, au-dessus du transport. « Non » = aucun bloc.
+Onglet **3b Vente** (entre 3 Options et 4 Devis) : pour ajouter à l'offre de location des articles vendus (pièces, consommables, outils). Mettre « Oui » en D5 : un bloc **ARTICLES EN VENTE** (en-tête Qté / Remise / Prix unitaire / Total, une ligne par article, total € HT) s'affiche sur le devis juste après le matériel, au-dessus du serrage. « Non » = aucun bloc.
 - 20 lignes : bannière (facultative), référence (facultative), description, quantité, prix unitaire HT, remise % (facultative). Total calculé automatiquement.
 - **Bannières** : « Oui » dans la colonne Bannière, titre dans Description (ex. « Pièces de rechange », « Consommables ») : bandeau marine sur le devis, comme pour le matériel.
 - Le total des ventes n'entre pas dans le forfait ni dans la tool list (qui ne contient que le matériel en location).
