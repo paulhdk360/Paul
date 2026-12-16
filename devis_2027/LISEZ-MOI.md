@@ -73,3 +73,6 @@ Même fonctionnement que le devis de location : onglets 1 Affaire, 2 Articles, 3
 - **3 Options** : emballage, certificats, test avant expédition, 2 options libres, transport (coût réel +15 % ou forfait) ; remise globale et TVA ; **prix global** (un seul prix, lignes en « incl. » ou avec leurs prix) ; colonnes facultatives Remise / Délai / Remarque.
 - **4 Devis** : récapitulatif HT / remise / TVA / TTC, conditions de vente (à relire par le juridique), bon pour accord.
 Après modification, appuyer sur Ctrl + Alt + L sur l'onglet 4 pour actualiser les lignes.
+
+## Facturation des week-ends et jours fériés (option)
+Ce n'est plus un champ de l'onglet 1 : c'est une option de l'onglet **3 Options** (ligne 14). « Oui » ajoute sur le devis la ligne « Week-ends et jours fériés facturés en sus » (EN : « Weekends and public holidays invoiced in addition »), juste avant le forfait ; l'intitulé facultatif (colonne D) la complète. « Non » = aucune ligne.

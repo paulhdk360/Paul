@@ -229,7 +229,7 @@ def build_devis(USED, LANG):
      'title': ('OFFRE DE LOCATION', 'EQUIPMENT RENTAL QUOTATION'), 'client': ('Client', 'Company'), 'attn': ("À l'attention de", 'Attention'),
      'well': ('Puits / Chantier', 'Well / Location'), 'rig': ('Rig', 'Rig'), 'offer': ("N° d'offre", 'Offer N°'), 'date': ('Date', 'Date'),
      'valid': ("Validité de l'offre", 'Validity'), 'inco': ('Incoterm', 'Incoterm'), 'lead': ('Délai de mise à dispo', 'Lead time'),
-     'pay': ('Conditions de règlement', 'Payment terms'), 'we': ('Facturation WE et jours fériés', 'Weekend & holiday billing'),
+     'pay': ('Conditions de règlement', 'Payment terms'), 'we': ('Facturation des week-ends et jours fériés', 'Weekend and public holiday billing'), 'we_line': ('Week-ends et jours fériés facturés en sus', 'Weekends and public holidays invoiced in addition'),
      'by': ('Établi par', 'Established by'), 'mail': ('E-mail', 'E-mail'), 'tel': ('Téléphone', 'Phone'),
      'sec_eq': ('MATÉRIEL', 'EQUIPMENT'), 'h_n': ('#', '#'), 'h_desc': ('Description', 'Description'), 'h_qty': ('Qté', 'Qty'),
      'h_s': ('Stand-by (S)\n€ / jour / item', 'Stand-by (S)\ndaily rate / item'), 'h_o': ('Opérations (O)\n€ / jour / item', 'Operations (O)\ndaily rate / item'),
@@ -267,17 +267,17 @@ def build_devis(USED, LANG):
         ws['F1'] = 'EXEMPLE · tarifs fictifs'; ws['F1'].font = font(11, True, 'FFFFFF'); ws['F1'].fill = fill(RED); ws['F1'].alignment = Alignment(horizontal='center', vertical='center')
     section(ws, 5, 2, 3, "L'AFFAIRE"); section(ws, 5, 5, 6, "L'OFFRE")
     for r, t in [(6, "N° d'offre"), (7, 'Date'), (8, 'Client'), (9, "À l'attention de"), (10, 'Puits / Chantier')]: label(ws, f'B{r}', t)
-    for r, t in [(6, 'Établi par'), (7, 'E-mail'), (8, 'Téléphone'), (9, "Validité de l'offre"), (10, 'Incoterm aller (ou unique)'), (11, 'Conditions de règlement'), (12, 'Facturation WE et jours fériés'), (13, 'Incoterm retour (si différent)'), (14, 'Lieu / puits / projet aller'), (15, 'Lieu / puits / projet retour')]: label(ws, f'E{r}', t)
+    for r, t in [(6, 'Établi par'), (7, 'E-mail'), (8, 'Téléphone'), (9, "Validité de l'offre"), (10, 'Incoterm aller (ou unique)'), (11, 'Conditions de règlement'), (12, 'Incoterm retour (si différent)'), (13, 'Lieu / puits / projet aller'), (14, 'Lieu / puits / projet retour')]: label(ws, f'E{r}', t)
     for ref in ('C6', 'C8', 'C9', 'C10'): inp(ws, ref)
     inp(ws, 'C7', None, 'dd/mm/yyyy')
     inp(ws, 'F6'); dv_list(ws, 'F6', 'A', False)
     for r in (7, 8): ws[f'F{r}'].font = font(10.5, c=MUTED); ws[f'F{r}'].alignment = Alignment(vertical='center', indent=1); ws[f'F{r}'].border = Border(bottom=thin())
     ws['F7'] = '=IFERROR(VLOOKUP(F6,Listes!$A$2:$B$12,2,FALSE),"")'; ws['F8'] = '+33 (0)5 59 04 50 45'
-    for ref, col, v in (('F9', 'E', '15 jours / 15 days'), ('F10', 'D', 'EXW'), ('F11', 'F', '30 jours date de facture / 30 days invoice date'), ('F12', 'G', 'Non')):
+    for ref, col, v in (('F9', 'E', '15 jours / 15 days'), ('F10', 'D', 'EXW'), ('F11', 'F', '30 jours date de facture / 30 days invoice date')):
         inp(ws, ref, v); dv_list(ws, ref, col, col == 'G')
-    inp(ws, 'F13'); dv_list(ws, 'F13', 'D', False)   # facultatif : laisser vide si l'incoterm est le même à l'aller et au retour
-    inp(ws, 'F14', 'Lons' if not EXEMPLE else 'Puits Lacq-12'); inp(ws, 'F15')   # lieu nommé de l'incoterm (ville, puits, projet) ; retour vide = pas de lieu
-    for r in range(6, 16): ws.row_dimensions[r].height = 22
+    inp(ws, 'F12'); dv_list(ws, 'F12', 'D', False)   # facultatif : laisser vide si l'incoterm est le même à l'aller et au retour
+    inp(ws, 'F13', 'Lons' if not EXEMPLE else 'Puits Lacq-12'); inp(ws, 'F14')   # lieu nommé de l'incoterm (ville, puits, projet) ; retour vide = pas de lieu
+    for r in range(6, 15): ws.row_dimensions[r].height = 22
     ws['B17'] = '➜ Étape suivante : onglet « 2 Matériel »'; ws['B17'].font = font(11, True, BLUE)
     if EXEMPLE:
         ws['C6'] = '26-OFF-0123'; ws['C7'] = datetime.date(2026, 10, 28); ws['C8'] = 'Geopetrol'; ws['C9'] = 'M. Dupont'; ws['C10'] = 'Puits Lacq-12 · CLU108'
@@ -348,6 +348,11 @@ def build_devis(USED, LANG):
     optrow(11, '🔧  Serrage · prix par serrage (Qté = nombre de serrages)', 'Non', '€/serrage', 'L', False)
     optrow(12, '🚚  Transport MOB', 'Oui', 'Coût réel +15 %', 'M', True)
     optrow(13, '🚚  Transport DEMOB', 'Oui', 'Coût réel +15 %', 'M', True)
+    ws.row_dimensions[14].height = 26
+    ws['B14'] = '📅  Facturation des week-ends et jours fériés'; ws['B14'].font = font(10.5, True, NAVY); ws['B14'].alignment = Alignment(vertical='center', indent=1)
+    inp(ws, 'C14', 'Non', None, 'center'); inp(ws, 'D14'); dv_list(ws, 'C14', 'G')
+    ws['E14'] = "Oui : une ligne « week-ends et jours fériés facturés » s'ajoute au devis, avant le forfait. L'intitulé (colonne D) complète la ligne si besoin (ex. majoration)."
+    ws['E14'].font = font(8.5, c=MUTED); ws['E14'].alignment = Alignment(vertical='center', wrap_text=True); ws.merge_cells('E14:H14')
     section(ws, 15, 2, 8, '📦  FORFAIT · bandeau final du devis, avec son coût')
     optrow(16, 'Forfait', 'Non', CALC, 'N', True)
     ws['H16'] = f'=IF(C16="Oui",IF(C26<>"",C26,IF(G16="{CALC}",IF(F16<>"",F16,C25),N(E16)*N(F16))),0)'
@@ -384,7 +389,7 @@ def build_devis(USED, LANG):
                            "Lignes couvertes par le forfait : mettre « Oui » dans « Inclus au forfait » (onglet 2). « Sans UC » : stand-by + opérations sans l'UC (ex. grapple sans redressage) ; « Stand-by seul » : stand-by uniquement. Elles s’affichent « incl. » sur le devis."]):
         ws[f'B{34+i}'] = t; ws[f'B{34+i}'].font = font(9.5, c=MUTED)
     if EXEMPLE:
-        ws['C6'] = 'Oui'; ws['F6'] = 750; ws['C10'] = 'Oui'; ws['F10'] = 300; ws['C11'] = 'Oui'; ws['E11'] = 4; ws['F11'] = 180
+        ws['C14'] = 'Oui'; ws['C6'] = 'Oui'; ws['F6'] = 750; ws['C10'] = 'Oui'; ws['F10'] = 300; ws['C11'] = 'Oui'; ws['E11'] = 4; ws['F11'] = 180
         ws['C16'] = 'Oui'; ws['D17'] = 'Location du stabilisateur et des 3 XO'
     ws.freeze_panes = 'A6'
 
@@ -427,7 +432,7 @@ def build_devis(USED, LANG):
     wsF = new_sheet(wb, 'Flux', '9FB6CE'); wsF.sheet_state = 'hidden'
     for i, h in enumerate(['actif', 'rang', 'type', '#', 'libellé', 'qté', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6'], 1): wsF.cell(1, i).value = h
     FR0 = 2; B0 = FR0 + NM; B0T = B0 + 2 + NV + 2          # le bloc « articles en vente » (NV + 2 lignes) s'insère juste après le matériel, au-dessus du serrage
-    FR1 = B0 + 12 + NV + 2       # lignes matériel puis blocs serrage / transport / opérateurs / forfait
+    FR1 = B0T + 13       # lignes matériel puis blocs serrage / transport / opérateurs / forfait
     for i in range(NM):
         r = 2 + i; m = M1 + i
         forfd = f'AND(OR({MT}$K{m}="Oui",{MT}$K{m}="Sans UC",{MT}$K{m}="Stand-by seul"),{OP}$C$16="Oui")'; forf = f'AND({forfd},{OP}$C$21<>"Oui")'; lihm = f'OR({OP}$C$21="LIH seulement",{OP}$C$21="LIH + Redress")'; redm = f'{OP}$C$21="LIH + Redress"'
@@ -464,16 +469,18 @@ def build_devis(USED, LANG):
     for k, o in enumerate(OPR): f_line(B0T + 6 + k, o, 'op_day', None, fp)
     f_line(B0T + 10, 10, 'op_mob', None, fp)
     inc = f'{OP}$C$16="Oui"'
-    wsF[f'A{B0T+11}'] = f'=IF({inc},1,0)'; wsF[f'B{B0T+11}'] = f'=IF(A{B0T+11}=1,COUNTIF(A$2:A{B0T+11},1),"")'; wsF[f'C{B0T+11}'] = f'=IF(A{B0T+11}=1,"FB","")'
+    wsF[f'A{B0T+11}'] = f'=IF({OP}$C$14="Oui",1,0)'; wsF[f'B{B0T+11}'] = f'=IF(A{B0T+11}=1,COUNTIF(A$2:A{B0T+11},1),"")'; wsF[f'C{B0T+11}'] = f'=IF(A{B0T+11}=1,"FD","")'
+    wsF[f'E{B0T+11}'] = f'={T("we_line")}&IF({OP}$D$14<>"","  ·  "&{OP}$D$14,"")'
+    wsF[f'A{B0T+12}'] = f'=IF({inc},1,0)'; wsF[f'B{B0T+12}'] = f'=IF(A{B0T+12}=1,COUNTIF(A$2:A{B0T+12},1),"")'; wsF[f'C{B0T+12}'] = f'=IF(A{B0T+12}=1,"FB","")'
     days = f'IF({OP}$G$16="{CALC}",{OP}$C$18+{OP}$C$19,IF({OP}$G$16="Forfait par jour",{OP}$E$16,""))'
     sin = f'AND({OP}$C$11="Oui",{OP}$C$22="Oui")'; tin = f'AND(OR({OP}$C$12="Oui",{OP}$C$13="Oui"),{OP}$C$23="Oui")'
     oin = 'AND(OR(' + ','.join(f'{OP}$C${o}="Oui"' for o in OPR + (10,)) + f'),{OP}$C$24="Oui")'
     parts = f'IF({sin},", "&{T("p_tight")},"")&IF({tin},", "&{T("p_tr")},"")&IF({oin},", "&{T("p_op")},"")'
     incl = f'IF(({parts})="","",{T("incl_pfx")}&" "&MID({parts},3,99))'
-    wsF[f'E{B0T+11}'] = f'=UPPER({T("forfait")})&IF({days}<>"","  "&{days}&" "&{T("days")},"")&IF({incl}<>"","   ·   "&{incl},"")&IF({OP}$D$16<>"","   ·   "&{OP}$D$16,"")'
-    wsF[f'J{B0T+11}'] = f'=FIXED({OP}$H$16,2)&" € HT"'      # montant du forfait dans la colonne H du devis (toujours visible)
-    wsF[f'E{B0T+12}'] = f'=IF({OP}$D$17="","",{OP}$D$17)'
-    wsF[f'A{B0T+12}'] = f'=IF(AND({inc},E{B0T+12}<>""),1,0)'; wsF[f'B{B0T+12}'] = f'=IF(A{B0T+12}=1,COUNTIF(A$2:A{B0T+12},1),"")'; wsF[f'C{B0T+12}'] = f'=IF(A{B0T+12}=1,"FD","")'
+    wsF[f'E{B0T+12}'] = f'=UPPER({T("forfait")})&IF({days}<>"","  "&{days}&" "&{T("days")},"")&IF({incl}<>"","   ·   "&{incl},"")&IF({OP}$D$16<>"","   ·   "&{OP}$D$16,"")'
+    wsF[f'J{B0T+12}'] = f'=FIXED({OP}$H$16,2)&" € HT"'      # montant du forfait dans la colonne H du devis (toujours visible)
+    wsF[f'E{B0T+13}'] = f'=IF({OP}$D$17="","",{OP}$D$17)'
+    wsF[f'A{B0T+13}'] = f'=IF(AND({inc},E{B0T+13}<>""),1,0)'; wsF[f'B{B0T+13}'] = f'=IF(A{B0T+13}=1,COUNTIF(A$2:A{B0T+13},1),"")'; wsF[f'C{B0T+13}'] = f'=IF(A{B0T+13}=1,"FD","")'
     # ---- bloc « ARTICLES EN VENTE » (onglet 3b) : en-tête, une ligne par article ou bannière, total
     V0 = B0; vinc = f'{VS}$D$5="Oui"'; vany = f'{VS}$H${V2+2}>0'
     wsF[f'A{V0}'] = f'=IF(AND({vinc},{vany}),1,0)'; wsF[f'B{V0}'] = f'=IF(A{V0}=1,COUNTIF(A$2:A{V0},1),"")'; wsF[f'C{V0}'] = f'=IF(A{V0}=1,"HDR","")'
@@ -514,8 +521,8 @@ def build_devis(USED, LANG):
     GR = [(2, 3), (4, 6), (7, 8)]; a = lambda c: AF + c      # blocs d'infos : jamais dans les colonnes I:J (repliées par défaut)
     for r, items in [(5, [('client', '=' + a('$C$8')), ('offer', '=' + a('$C$6')), ('date', '=' + DT)]),
                      (7, [('attn', '=' + a('$C$9')), ('well', '=' + a('$C$10')), ('by', '=' + a('$F$6'))]),
-                     (9, [('inco', f'=IF({a("$F$13")}="",TRIM({a("$F$10")}&" "&{a("$F$14")}),{T("inco_out")}&" "&TRIM({a("$F$10")}&" "&{a("$F$14")})&"   ·   "&{T("inco_ret")}&" "&TRIM({a("$F$13")}&" "&{a("$F$15")}))'), ('valid', '=' + a('$F$9')), ('mail', '=' + a('$F$7'))]),
-                     (11, [('pay', '=' + a('$F$11')), ('we', '=' + a('$F$12')), ('tel', '=' + a('$F$8'))])]:
+                     (9, [('inco', f'=IF({a("$F$12")}="",TRIM({a("$F$10")}&" "&{a("$F$13")}),{T("inco_out")}&" "&TRIM({a("$F$10")}&" "&{a("$F$13")})&"   ·   "&{T("inco_ret")}&" "&TRIM({a("$F$12")}&" "&{a("$F$14")}))'), ('valid', '=' + a('$F$9')), ('mail', '=' + a('$F$7'))]),
+                     (11, [('pay', '=' + a('$F$11')), ('tel', '=' + a('$F$8'))])]:
         for (c1, c2), it in zip(GR, items):
             if it: info(r, c1, c2, it[0], it[1])
         ws.row_dimensions[r].height = 15; ws.row_dimensions[r+1].height = 19
