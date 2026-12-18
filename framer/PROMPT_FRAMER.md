@@ -32,7 +32,7 @@ Ce que la maquette contient : **une seule page** (`enedril-maquette.html`, longu
 > 13. Contact : formulaire (nom, société, e-mail, téléphone, message), coordonnées : 3 avenue des Lacs, 64140 Lons, info@enedril.fr.
 > Pied de page : liens, mentions légales, CGV, LinkedIn.
 >
-> Prévois les pages : Accueil, Forage dirigé & MWD et Outils (défilement 3D). Le catalogue d'outils reste une SECTION de l'accueil (ancre #catalogue) : ne crée pas de page catalogue ni de pages par catégorie ; tous les liens « Fishing », « Fishing & Workover » et « Catalogue » mènent à cette section. Tout le site doit être localisé en français et en anglais (URL `/fr/…` et `/en/…`). Responsive (desktop, tablette, mobile). Accessibilité : contrastes AA, focus visible, texte alternatif sur les images, animations désactivées si l'utilisateur demande moins de mouvement.
+> Prévois les pages : Accueil et Forage dirigé & MWD (pas de page « Outils » pour le moment : elle est mise en attente). Le catalogue d'outils reste une SECTION de l'accueil (ancre #catalogue) : ne crée pas de page catalogue ni de pages par catégorie ; tous les liens « Fishing », « Fishing & Workover » et « Catalogue » mènent à cette section. Tout le site doit être localisé en français et en anglais (URL `/fr/…` et `/en/…`). Responsive (desktop, tablette, mobile). Accessibilité : contrastes AA, focus visible, texte alternatif sur les images, animations désactivées si l'utilisateur demande moins de mouvement.
 
 ---
 
@@ -83,17 +83,8 @@ Ce que la maquette contient : **une seule page** (`enedril-maquette.html`, longu
 - L'ordre des étapes de la BHA (crossover, drill collar, stabilisateur, section mill, taper mill) : exemple.
 
 ---
-## Page supplémentaire : « Outils » (défilement des visuels)
-Une 2ᵉ page existe maintenant : `enedril-page-outils.html` (générée par `site_animations/page_outils.py`, moteur `core_gallery.js`).
-Principe (inspiré des sites immersifs vus en vidéo) : une introduction plein écran, puis une scène épinglée de 6 étapes pilotée par le scroll
-(Repêchage, Coupe, Fraisage & surforage, Nettoyage, Alésage, Battage & impact). À chaque étape : un outil 3D qui glisse et pivote, un mot géant en
-contour derrière l'outil, le texte et les gammes à gauche, une barre de progression cliquable en bas, un bouton vers le catalogue. FR / EN inclus.
-Dans Framer : créer la page « Outils » (/outils, /en/tools) et y coller le code de la page (composant de code), ou recréer les 6 étapes avec les textes du tableau SC du fichier.
-Le menu « Nos solutions » de l'accueil et l'animation BHA pointent déjà vers cette page.
-
-### Composant Framer prêt pour la page « Outils »
-`site_animations/OutilsGallery.tsx` : Framer > Assets > Code > New component > coller le fichier, puis le placer en pleine largeur sur la page « Outils » (propriétés : langue, hauteur, lien catalogue, couleur d'accent). Il contient la scène 3D, le mot géant, la roue à 6 parts et la barre de progression. Les visuels réels des outils pourront remplacer les modèles 3D plus tard.
-
+## Page « Outils » (défilement des visuels) : EN ATTENTE
+La page « Outils » (`enedril-page-outils.html`, composant `site_animations/OutilsGallery.tsx`) est mise en stand-by : ne pas la créer dans Framer pour le moment. Les fichiers restent dans le dépôt, prêts à être réutilisés plus tard. Le menu « Nos solutions » et l'animation BHA pointent vers la section `#catalogue` de l'accueil.
 
 ### Règle de navigation (à respecter)
 Il n'y a pas de page « Catalogue » séparée : le catalogue est la section `#catalogue` de l'accueil. Tout clic sur « Fishing », « Fishing & Workover », « Catalogue d'outils » ou « Voir dans le catalogue » doit ouvrir l'accueil à cette section (lien `/#catalogue`, et `/en/#catalogue` en anglais).
