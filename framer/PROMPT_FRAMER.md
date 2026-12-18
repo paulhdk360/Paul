@@ -10,11 +10,11 @@ Ce que la maquette contient : **une seule page** (`enedril-maquette.html`, longu
 
 ## PROMPT À COLLER DANS L'ASSISTANT FRAMER
 
-> Crée le site vitrine bilingue (français par défaut, anglais) d'Enedril, entreprise française indépendante de forage dirigé, MWD et fishing basée à Lons près de Pau (64), fondée en 2013. Clients : géothermie, pétrole et gaz, stockage souterrain, forages d'eau. Ton : technique, sobre, rassurant, orienté devis et urgence. Le concept : « le site se lit comme un puits dirigé » : en descendant la page, la profondeur augmente.
+> Crée le site vitrine bilingue (anglais par défaut, avec possibilité de passer en français) d'Enedril, entreprise française indépendante de forage dirigé, MWD et fishing basée à Lons près de Pau (64), fondée en 2013. Clients : géothermie, pétrole et gaz, stockage souterrain, forages d'eau. Ton : technique, sobre, rassurant, orienté devis et urgence. Le concept : « le site se lit comme un puits dirigé » : en descendant la page, la profondeur augmente.
 >
-> **Style** : thème sombre profond sur les sections hero, forage, entreprise et contact, fond clair (#F3F6F9) ailleurs. Couleurs : bleu profond #08203F (fond sombre), bleu #0A4FA0, bleu ciel #0083CB, cyan #00AEEF (accents, étiquettes techniques), rouge #E2231A (très rare, alertes/urgence), texte #0B1B2E, texte secondaire #51647A, filets #D5DEE8. Typographies : Barlow Condensed (titres, 600), Barlow (texte, 400), JetBrains Mono (étiquettes, chiffres, légendes, majuscules espacées). Coins arrondis modérés (12 px), boutons primaires cyan/bleu pleins, boutons secondaires contour blanc sur fond sombre. Mode sombre automatique en option.
+> **Style** : thème sombre profond sur les sections hero, forage, entreprise et contact, fond clair (#F3F6F9) ailleurs. Couleurs : bleu profond #08203F (fond sombre), bleu #0A4FA0, bleu ciel #0083CB, cyan #00AEEF (accents, étiquettes techniques), rouge #E2231A (très rare, alertes/urgence), texte #0B1B2E, texte secondaire #51647A, filets #D5DEE8. Typographies : Barlow Condensed (titres, 600), Barlow (texte, 400), JetBrains Mono (étiquettes, chiffres, légendes, majuscules espacées). Coins arrondis modérés (12 px), boutons primaires cyan/bleu pleins, boutons secondaires contour blanc sur fond sombre. Un sélecteur de thème (icône soleil/lune) dans la navigation permet de basculer entre mode clair et mode sombre ; le choix suit par défaut la préférence du système et est mémorisé.
 >
-> **Navigation fixe** : logo Enedril à gauche ; menus « Qui sommes-nous » (Notre histoire, Notre atelier, RSE & QHSE), « Nos solutions » (Forage dirigé & MWD, Fishing & Workover, Catalogue d'outils), « Actualités », « Contact » ; à droite, sélecteur de langue FR/EN, bouton « Demander un devis » toujours visible. Au-dessus : barre fine « Lons (64) · Nouvelle-Aquitaine · ISO 9001 » et « Urgence fishing 24/48h · +33 (0)5 59 04 50 45 » (cliquable). Menu burger sur mobile avec le bouton devis et le téléphone d'urgence.
+> **Navigation fixe** : logo Enedril à gauche ; menus « Qui sommes-nous » (Notre histoire, Notre atelier, RSE & QHSE), « Nos solutions » (Forage dirigé & MWD, Fishing & Workover, Catalogue d'outils), « Actualités », « Contact » ; à droite, sélecteur de langue EN/FR (anglais par défaut), sélecteur de thème clair/sombre, bouton « Demander un devis » toujours visible. Au-dessus : barre fine « Lons (64) · Nouvelle-Aquitaine · ISO 9001 » et « Urgence fishing 24/48h · +33 (0)5 59 04 50 45 » (cliquable). Menu burger sur mobile avec le bouton devis et le téléphone d'urgence.
 >
 > **Page d'accueil**, sections dans cet ordre : 
 > 1. Hero : H1 « Forage dirigé & fishing, 3 000 mètres et plus », texte d'intro, deux boutons (Demander un devis / Voir le catalogue d'outils), 4 chiffres animés (98 500 m forés, 75 puits jusqu'à 3 000 m TVD, 142 interventions fishing/workover/P&A, 2 500 outils en stock). À droite, un emplacement plein pour un composant de code (animation 3D « HeroMotor »).
@@ -32,14 +32,15 @@ Ce que la maquette contient : **une seule page** (`enedril-maquette.html`, longu
 > 13. Contact : formulaire (nom, société, e-mail, téléphone, message), coordonnées : 3 avenue des Lacs, 64140 Lons, info@enedril.fr.
 > Pied de page : liens, mentions légales, CGV, LinkedIn.
 >
-> Prévois les pages : Accueil et Forage dirigé & MWD (pas de page « Outils » pour le moment : elle est mise en attente). Le catalogue d'outils reste une SECTION de l'accueil (ancre #catalogue) : ne crée pas de page catalogue ni de pages par catégorie ; tous les liens « Fishing », « Fishing & Workover » et « Catalogue » mènent à cette section. Tout le site doit être localisé en français et en anglais (URL `/fr/…` et `/en/…`). Responsive (desktop, tablette, mobile). Accessibilité : contrastes AA, focus visible, texte alternatif sur les images, animations désactivées si l'utilisateur demande moins de mouvement.
+> Prévois les pages : Accueil et Forage dirigé & MWD (pas de page « Outils » pour le moment : elle est mise en attente). Le catalogue d'outils reste une SECTION de l'accueil (ancre #catalogue) : ne crée pas de page catalogue ni de pages par catégorie ; tous les liens « Fishing », « Fishing & Workover » et « Catalogue » mènent à cette section. Tout le site doit être localisé en français et en anglais (anglais par défaut sur `/…` ou `/en/…`, français sur `/fr/…` ; sélecteur EN/FR dans la navigation). Responsive (desktop, tablette, mobile). Accessibilité : contrastes AA, focus visible, texte alternatif sur les images, animations désactivées si l'utilisateur demande moins de mouvement.
 
 ---
 
 ## ÉTAPES DANS FRAMER, DANS L'ORDRE
 
 ### 1. Réglages du site
-- Nouveau projet vide. **Localization** : activer *Français* (par défaut) et *English*. Slugs par langue (voir SEO).
+- Nouveau projet vide. **Localization** : activer *English* (par défaut) et *Français*. Slugs par langue (voir SEO).
+- **Thème clair/sombre** : créer les variables de couleur en deux modes (clair, sombre) et un interrupteur dans la navigation.
 - **Styles** : créer les styles de couleur et de texte avec les valeurs du prompt (couleurs, Barlow Condensed / Barlow / JetBrains Mono via Google Fonts).
 - **Breakpoints** : Desktop 1200, Tablette 810, Mobile 390.
 
@@ -51,7 +52,7 @@ Ce que la maquette contient : **une seule page** (`enedril-maquette.html`, longu
 
 ### 3. Page d'accueil
 - Construire les 13 sections dans l'ordre ci-dessus.
-- Textes : copier depuis `CONTENU_FR_EN.md` (colonne FR sur la locale française, colonne EN sur l'anglaise).
+- Textes : copier depuis `CONTENU_FR_EN.md` (colonne EN sur la locale anglaise par défaut, colonne FR sur la française).
 - Chiffres animés : composant *Counter* de Framer (ou un petit composant de code).
 - Catalogue : créer une **collection CMS** « Catégories » (6 entrées) et une collection « Outils » (nom FR, nom EN, gamme, catégorie, fiche PDF). Les onglets filtrent par catégorie. Les données de départ sont dans la maquette (variable `CAT` du fichier HTML) et dans `SEO_Enedril_FR_EN.md`.
 - Actualités : *LinkedIn* n'a pas de flux natif dans Framer ; soit un embed, soit une collection CMS mise à jour à la main (3 posts).
