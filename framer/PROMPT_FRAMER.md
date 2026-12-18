@@ -33,6 +33,13 @@ Ce que la maquette contient : **une seule page** (`enedril-maquette.html`, longu
 > Pied de page : liens, mentions légales, CGV, LinkedIn.
 >
 > Prévois les pages : Accueil et Forage dirigé & MWD (pas de page « Outils » pour le moment : elle est mise en attente). Le catalogue d'outils reste une SECTION de l'accueil (ancre #catalogue) : ne crée pas de page catalogue ni de pages par catégorie ; tous les liens « Fishing », « Fishing & Workover » et « Catalogue » mènent à cette section. Tout le site doit être localisé en français et en anglais (anglais par défaut sur `/…` ou `/en/…`, français sur `/fr/…` ; sélecteur EN/FR dans la navigation). Responsive (desktop, tablette, mobile). Accessibilité : contrastes AA, focus visible, texte alternatif sur les images, animations désactivées si l'utilisateur demande moins de mouvement.
+>
+> 
+> ANIMATIONS (to build natively, do NOT import any file): create two Framer code components in Assets > Code, written in React + TypeScript with Three.js loaded from "https://esm.sh/three@0.160.0", each with addPropertyControls (language "en"/"fr" defaulting to "en", background color), transparent background, resize-safe, cleaned up on unmount, static fallback image when the user prefers reduced motion.
+> - "HeroMotor" (hero, right side, fills its container): a vertical 3D directional-drilling assembly, bit pointing down, made of an MWD tool (black body with steel rings), a downhole mud motor with an adjustable bent housing (deep blue) and a PDC bit (steel with gold-coloured cutters). It rotates slowly at rest; on hover or page scroll it explodes into separate parts with small cyan labels (MWD / Mud motor / Bent housing / PDC bit) and the bent housing visibly deflects, then reassembles. Colors: #1F4FD1 blue, #0A2A5E deep blue, #111418 black, #9AA7B5 steel, #00AEEF cyan rim light. Soft studio lighting.
+> - "ScrollTool" (section 7, full width, about 450 vh tall with a sticky 100vh stage, dark background #08203F): a vertical 3D bottom-hole assembly made of crossover, drill collar, stabilizer, section mill and taper mill, driven by scroll progress (0 to 1). 4 steps, text on the left, tool on the right: (1) "A BHA assembled in our workshop": the tool assembles; "Crossover, drill collar, stabilizer, section mill and taper mill: 6-5/8 in. REG connections checked before dispatch." (2) "Every element, traceable": the tool explodes with a cyan label on each part; "From the 4-1/2 in. IF crossover to the taper mill, every part is identified and replaceable." (3) "Section Mill 11 700, knives out": zoom on the section mill with its knives open; "The knives open downhole to cut the casing at the required depth." (4) "Ready for the well": the tool reassembles; "2,500 tools in stock, crews ready within 24/48h." with a button "See the tool catalogue" scrolling to #catalogue. French versions of the texts for the /fr locale: (1) « Une BHA assemblée en atelier » (2) « Chaque élément, traçable » (3) « Section Mill 11 700, couteaux sortis » (4) « Prête pour le puits ».
+> If a 3D component cannot be generated, use a clean static image of a drilling tool with the same texts instead, never leave an empty section.
+> 
 
 ---
 
@@ -45,7 +52,7 @@ Ce que la maquette contient : **une seule page** (`enedril-maquette.html`, longu
 - **Breakpoints** : Desktop 1200, Tablette 810, Mobile 390.
 
 ### 2. Composants à créer d'abord
-- `HeroMotor` : Assets > Code > New component, coller `site_animations/HeroMotor.tsx`. Hauteur du conteneur hero : ~620 px desktop. Propriété *Langue* : lier à la locale Framer.
+- (Optionnel) Les deux animations sont décrites dans le prompt et générées par l'assistant. Si besoin, `HeroMotor` : Assets > Code > New component, coller `site_animations/HeroMotor.tsx`. Hauteur du conteneur hero : ~620 px desktop. Propriété *Langue* : lier à la locale Framer.
 - `ScrollTool` : coller `site_animations/ScrollTool.tsx`. À poser en pleine largeur, hauteur de composant 450 vh. Propriété *Langue* : même liaison.
 - Les deux composants chargent Three.js depuis `esm.sh` (connexion internet nécessaire). Non testés dans Framer : vérifier l'aperçu avant publication.
 - Les ancres du catalogue : le bouton « Voir le catalogue » de ScrollTool pointe vers `#catalogue` (donner cet identifiant à la section).
