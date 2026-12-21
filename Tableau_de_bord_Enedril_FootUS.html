@@ -283,7 +283,7 @@ function confetti(n=90){return;const c=$('#cv'),x=c.getContext('2d');c.width=inn
 function complete(t,on){const before=lvlInfo().n,bb=BADGES.filter(b=>b[2]()).length;
  if(on){t.fait=true;t.faitLe=iso(TODAY);LOG.push({id:t.id,d:iso(TODAY),xp:xpOf(t)});}else{t.fait=false;delete t.faitLe;LOG=LOG.filter(l=>l.id!==t.id)}
  LS('log',LOG);saveT();
- if(on){const L=lvlInfo(),g=doneOn(iso(TODAY));confetti(g===GOAL?220:70);
+ if(on){window.__fg=1;const L=lvlInfo(),g=doneOn(iso(TODAY));confetti(g===GOAL?220:70);
   if(L.n>before){confetti(260);toast('🎉 Promotion : '+L.name+' !')}
   else if(g===GOAL)toast('Objectif du jour atteint, bravo Paul !');
   else if(BADGES.filter(b=>b[2]()).length>bb)toast('🏅 Nouveau trophée débloqué !');
@@ -374,7 +374,7 @@ function ftbUpdate(){
  const L=lvlInfo(),st=streak();
  const lines=[];for(let i=0;i<=20;i++){const x=100+i*50;lines.push(`<line x1="${x}" x2="${x}" y1="0" y2="150" stroke="#fff" stroke-opacity="${i%2?.3:.8}" stroke-width="${i%2?1.5:3}"/>`)}
  const nums=[10,20,30,40,50,40,30,20,10].map((n,i)=>`<text x="${100+(i+1)*100+30}" y="38" fill="#fff" fill-opacity=".75" font-size="24" font-weight="800" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif">${n}</text>`).join('');
- let fgGo=false;if(pct>=100){const kf='fg_'+iso(TODAY);try{if(!sessionStorage.getItem(kf)){sessionStorage.setItem(kf,1);fgGo=true}}catch(e){}}
+ const fgGo=!!window.__fg;window.__fg=0;
  const zone=pct>=100?'OBJECTIF ATTEINT':pct>=70?'PRESQUE':pct>=30?'EN COURS':'DÉBUT';
  const svg=`<svg viewBox="0 0 1200 150" role="img" aria-label="Drive du jour : ${g} jeu(x) sur ${GOAL}"><defs><pattern id="mow" width="100" height="150" patternUnits="userSpaceOnUse" x="100"><rect width="50" height="150" fill="#fff" opacity=".05"/></pattern></defs>
  <rect width="1200" height="150" fill="#0d2a4d"/>
@@ -383,8 +383,8 @@ function ftbUpdate(){
  <line x1="${fd}" x2="${fd}" y1="0" y2="150" stroke="#FFD43B" stroke-width="4" style="transition:all .4s ease-out"/>
  <line x1="${los}" x2="${los}" y1="0" y2="150" stroke="#1CB4FF" stroke-width="4" style="transition:all .4s ease-out"/>
  <g><rect x="${los>900?los-200:los+8}" y="50" width="192" height="50" rx="8" fill="#08153A" fill-opacity=".9" stroke="#1CB4FF"/><text x="${(los>900?los-200:los+8)+10}" y="68" fill="#1CB4FF" font-size="12" font-weight="700" letter-spacing="2" font-family="monospace">${zone}</text><text x="${(los>900?los-200:los+8)+10}" y="92" fill="#fff" font-size="22" font-weight="800" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif">${g}/${GOAL} jeux · ${pct} %</text></g>
- <g stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"><path d="M1160 150V92M1146 92h28M1146 92V42M1174 92V42"/></g>
- ${fgGo?`<g><circle r="6" fill="#fff"><animateMotion dur="1.6s" fill="freeze" path="M${Math.max(60,los-120)} 130 Q${(Math.max(60,los-120)+1160)/2} -40 1160 70" calcMode="spline" keySplines=".3 .1 .5 1" keyTimes="0;1"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.9;1" dur="1.8s" fill="freeze"/></circle></g><text x="1100" y="125" text-anchor="end" fill="#fff" font-size="13" font-weight="700" letter-spacing="2" font-family="monospace" opacity="0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.85;1" dur="1.8s" fill="freeze"/>FIELD GOAL ✓</text>`:''}
+ <g stroke="#0d2a4d" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"><path d="M1160 150V92M1146 92h28M1146 92V42M1174 92V42"/></g>
+ ${fgGo?`<g><ellipse rx="10" ry="6" fill="#8B4513" stroke="#0d2a4d" stroke-width="1.5"><animateMotion dur="1.6s" fill="freeze" path="M${Math.max(60,los-120)} 130 Q${(Math.max(60,los-120)+1160)/2} -40 1160 70" calcMode="spline" keySplines=".3 .1 .5 1" keyTimes="0;1"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.9;1" dur="1.8s" fill="freeze"/></ellipse></g><text x="1100" y="125" text-anchor="end" fill="#0d2a4d" font-size="14" font-weight="700" letter-spacing="2" font-family="monospace" opacity="0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.85;1" dur="1.8s" fill="freeze"/>FIELD GOAL ✓</text>`:''}
  </svg>`;
  const items=[
   `Gagnés : ${k.w} devis`,`Perdus / annulés : ${k.l}`,`${k.rel} devis à relancer`,`${k.att} devis en jeu`,
