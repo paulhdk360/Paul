@@ -6,6 +6,9 @@ import { Badge } from "@/components/Badge";
 import { INDUSTRIES_AFFAIRE, PAYS_AFFAIRE, TYPES_ACTIVITE, TYPES_TRANSACTION } from "@/lib/company";
 import { fmtDate, fmtEUR, fmtNum } from "@/lib/format";
 import { KpiCard } from "@/components/KpiCard";
+import { FootballHero } from "@/components/FootballHero";
+import { MatchTicker } from "@/components/MatchTicker";
+import { MvpCard } from "@/components/MvpCard";
 import { computeAffaireRentabilite } from "@/lib/rentabilite";
 import type {
   Achat,
@@ -236,9 +239,65 @@ export default async function DashboardPage() {
   return (
     <div>
       <div className="font-display text-[30px] font-bold tracking-wide text-navy">Tableau de bord</div>
-      <div className="mb-7 text-[13.5px] text-text-muted">Vue d&apos;ensemble de l&apos;activité</div>
+      <div className="mb-5 text-[13.5px] text-text-muted">Vue d&apos;ensemble de l&apos;activité</div>
 
-      <Section title="Commercial" icon="📣" accent="border-blue">
+      <FootballHero
+        acceptes={countByStatut("Accepté")}
+        refuses={countByStatut("Refusé")}
+        envoyes={countByStatut("Envoyé")}
+        appelsOffres={devisAppelOffres.length}
+        tauxAO={tauxReussiteAO}
+      />
+
+      <MatchTicker
+        items={[
+          `Touchdown : ${countByStatut("Accepté")} devis gagnés`,
+          `Flag : ${countByStatut("Refusé")} devis refusés`,
+          `${countByStatut("Envoyé")} devis en jeu`,
+          `${affairesEnCoursListe.length} chantier(s) sur le terrain`,
+          `Score global : ${fmtEUR(caPrevisionnel)} de CA`,
+          tauxReussiteAO === null ? "" : `Appels d'offres : ${tauxReussiteAO.toFixed(0)} % de réussite`,
+          `Banc de touche : ${materielDispo} outil(s) disponible(s)`,
+        ]}
+      />
+
+      <div className="mb-2 font-display text-[19px] font-semibold uppercase tracking-wider text-navy">🏆 Hall of fame · Les MVP</div>
+      <div className="mb-8 grid grid-cols-3 gap-4 max-[900px]:grid-cols-1">
+        <MvpCard
+          title="MVP client"
+          icon="🏅"
+          number={1}
+          tone="bg-navy"
+          name={topClients[0]?.client?.raison_sociale ?? "En attente du kick-off"}
+          stat={topClients[0] ? fmtEUR(topClients[0].ca) : "—"}
+          sub={topClients[0] ? `${topClients[0].nbAffaires} affaire(s) jouée(s)` : "Aucun client avec un revenu calculé"}
+        />
+        <MvpCard
+          title="Play of the day · meilleure affaire"
+          icon="🎯"
+          number={2}
+          tone="bg-blue"
+          name={affairesRentables[0]?.reference ?? "En attente de la première action"}
+          stat={affairesRentables[0] ? fmtEUR(rentabiliteByAffaire.get(affairesRentables[0].id)?.marge ?? 0) : "—"}
+          sub={
+            affairesRentables[0]
+              ? `Marge · ${clientById.get(affairesRentables[0].client_id ?? "")?.raison_sociale ?? "client non renseigné"}`
+              : "Aucune affaire rentable pour l'instant"
+          }
+          href={affairesRentables[0] ? `/affaires/${affairesRentables[0].id}/rentabilite` : undefined}
+        />
+        <MvpCard
+          title="Joueur le plus utilisé · outil"
+          icon="🔧"
+          number={3}
+          tone="bg-flag/90"
+          name={topOutilsSortis[0]?.outil?.designation ?? "En attente du premier snap"}
+          stat={topOutilsSortis[0] ? `${topOutilsSortis[0].nbSorties} sorties chantier` : "—"}
+          sub={topOutilsSortis[0]?.outil?.famille ?? undefined}
+        />
+      </div>
+
+      <Section title="Commercial" kicker="L'attaque · 1er down" icon="📣" accent="border-blue">
         <SubHeading>Devis</SubHeading>
         <div className="mb-5 grid grid-cols-4 gap-4 max-[1100px]:grid-cols-2 max-[600px]:grid-cols-1">
           <KpiCard label="Devis en préparation" value={countByStatut("Brouillon")} />
@@ -299,7 +358,7 @@ export default async function DashboardPage() {
         </div>
       </Section>
 
-      <Section title="Rentabilité" icon="💰" accent="border-success">
+      <Section title="Rentabilité" kicker="Le scoreboard · 2e down" icon="💰" accent="border-success">
         <SubHeading>Vue d&apos;ensemble</SubHeading>
         <div className="mb-5 grid grid-cols-3 gap-4 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
           <KpiCard label="Chantiers totaux" value={affaires.length} />
@@ -315,7 +374,7 @@ export default async function DashboardPage() {
           <KpiCard label="Marge globale" value={margeGlobalePct === null ? "—" : `${margeGlobalePct.toFixed(1)} %`} />
         </div>
 
-        <SubHeading>Affaires les plus rentables</SubHeading>
+        <SubHeading>🎯 Les meilleures actions · Affaires les plus rentables</SubHeading>
         <div className="mb-5 overflow-x-auto rounded-[10px] border border-border bg-bg-card">
           <table className="w-full min-w-[820px] text-[13px]">
             <thead>
@@ -360,7 +419,7 @@ export default async function DashboardPage() {
           </table>
         </div>
 
-        <SubHeading>Top clients (CA)</SubHeading>
+        <SubHeading>🥇 Classement des joueurs · Top clients (CA)</SubHeading>
         <div className="overflow-x-auto rounded-[10px] border border-border bg-bg-card">
           <table className="w-full min-w-[600px] text-[13px]">
             <thead>
@@ -375,7 +434,7 @@ export default async function DashboardPage() {
             <tbody>
               {topClients.map((r, i) => (
                 <tr key={r.client!.id} className="hover:bg-bg-sunken/50">
-                  <td className="border-b border-border/60 px-3 py-2 text-text-muted">{i + 1}</td>
+                  <td className="border-b border-border/60 px-3 py-2 text-text-muted">{["🥇", "🥈", "🥉"][i] ?? i + 1}</td>
                   <td className="border-b border-border/60 px-3 py-2 font-semibold text-navy">{r.client!.raison_sociale}</td>
                   <td className="border-b border-border/60 px-3 py-2">{r.nbAffaires}</td>
                   <td className="border-b border-border/60 px-3 py-2 font-mono font-semibold">{fmtEUR(r.ca)}</td>
@@ -393,8 +452,8 @@ export default async function DashboardPage() {
         </div>
       </Section>
 
-      <Section title="Exploitation" icon="🔧" accent="border-warning">
-        <SubHeading>Affaires en cours</SubHeading>
+      <Section title="Exploitation" kicker="La défense · 3e down" icon="🔧" accent="border-warning">
+        <SubHeading>🏟️ Sur le terrain · Affaires en cours</SubHeading>
         <div className="mb-5 overflow-x-auto rounded-[10px] border border-border bg-bg-card">
           <table className="w-full min-w-[720px] text-[13px]">
             <thead>
@@ -437,7 +496,7 @@ export default async function DashboardPage() {
           </table>
         </div>
 
-        <SubHeading>Matériel</SubHeading>
+        <SubHeading>🛡️ L&apos;effectif · Matériel</SubHeading>
         <div className="mb-5 grid grid-cols-4 gap-4 max-[1100px]:grid-cols-2 max-[600px]:grid-cols-1">
           <KpiCard label="Disponible" value={materielDispo} />
           <KpiCard label="Réservé / déployé" value={materielDeploye} />
@@ -445,7 +504,7 @@ export default async function DashboardPage() {
           <KpiCard label="Taux d'utilisation" value={`${tauxUtilisation}%`} />
         </div>
 
-        <SubHeading>Outils les plus sortis sur chantier</SubHeading>
+        <SubHeading>🏃 Les titulaires · Outils les plus sortis sur chantier</SubHeading>
         <div className="mb-5 overflow-x-auto rounded-[10px] border border-border bg-bg-card">
           <table className="w-full min-w-[600px] text-[13px]">
             <thead>
@@ -460,7 +519,7 @@ export default async function DashboardPage() {
             <tbody>
               {topOutilsSortis.map((r, i) => (
                 <tr key={r.outil!.id} className="hover:bg-bg-sunken/50">
-                  <td className="border-b border-border/60 px-3 py-2 text-text-muted">{i + 1}</td>
+                  <td className="border-b border-border/60 px-3 py-2 text-text-muted">{["🥇", "🥈", "🥉"][i] ?? i + 1}</td>
                   <td className="border-b border-border/60 px-3 py-2 font-semibold text-navy">{r.outil!.designation}</td>
                   <td className="border-b border-border/60 px-3 py-2">{r.outil!.famille || "—"}</td>
                   <td className="border-b border-border/60 px-3 py-2 font-mono font-semibold">{r.nbSorties}</td>
@@ -480,13 +539,13 @@ export default async function DashboardPage() {
           </table>
         </div>
 
-        <SubHeading>Journées facturées</SubHeading>
+        <SubHeading>⏱️ Temps de jeu · Journées facturées</SubHeading>
         <div className="mb-5 grid grid-cols-2 gap-4 max-[600px]:grid-cols-1">
           <KpiCard label="Jours Operation" value={fmtNum(joursOperation)} />
           <KpiCard label="Jours Stand By" value={fmtNum(joursStandBy)} />
         </div>
 
-        <SubHeading>Transport</SubHeading>
+        <SubHeading>🚌 Le bus de l&apos;équipe · Transport</SubHeading>
         <div className="grid grid-cols-2 gap-4 max-[600px]:grid-cols-1">
           <KpiCard label="Coûts de transport" value={fmtEUR(coutsTransport)} sub="Cumul tickets de service" />
         </div>
@@ -495,13 +554,19 @@ export default async function DashboardPage() {
   );
 }
 
-function Section({ title, icon, accent, children }: { title: string; icon: string; accent: string; children: ReactNode }) {
+function Section({ title, kicker, icon, accent, children }: { title: string; kicker?: string; icon: string; accent: string; children: ReactNode }) {
   return (
     <section className="mb-9">
       <div className={`mb-4 flex items-center gap-2 border-l-4 ${accent} pl-3`}>
         <span className="text-[19px] leading-none">{icon}</span>
         <h2 className="font-display text-[21px] font-semibold text-navy">{title}</h2>
+        {kicker && (
+          <span className="ml-1 rounded-full bg-navy px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-widest text-white">
+            🏈 {kicker}
+          </span>
+        )}
       </div>
+      <div className="turf-line -mt-2 mb-4 h-1.5 rounded-full opacity-80" aria-hidden />
       {children}
     </section>
   );

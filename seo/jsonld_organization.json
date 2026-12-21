@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Enedril",
+  "alternateName": "Enedril Fishing and Drilling Solutions",
+  "url": "https://www.enedril.com",
+  "description": "Directional drilling, MWD and fishing services and tools for geothermal, oil, gas, underground storage and water wells.",
+  "foundingDate": "2013",
+  "telephone": "+33559045045",
+  "email": "info@enedril.fr",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "3 avenue des Lacs",
+    "postalCode": "64140",
+    "addressLocality": "Lons",
+    "addressCountry": "FR"
+  },
+  "sameAs": ["https://www.linkedin.com/company/enedril"]
+}
