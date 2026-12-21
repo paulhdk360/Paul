@@ -1,0 +1,56 @@
+PROMPT FRAMER - Section "Four services, one point of contact" + bandeau "Stuck tool? Stuck string?" : plus clair, plus UX, CTA plus impactant
+(Ne change AUCUN texte existant. Seulement le design, l'ordre, la mise en page et les animations. Version EN et FR identiques.)
+
+OBJECTIF
+La section actuelle est 4 petites cartes blanches identiques, avec des icônes cassées (carrés noirs), sans hiérarchie. Les deux services phares d'Enedril (Directional drilling & MWD, puis Fishing) doivent être mis en avant, Workover et Plug & Abandonment restent en second plan. Le bandeau rouge devient un vrai appel à l'action d'urgence.
+
+PALETTE (tokens)
+- Navy #0B1F3A | Texte courant #4A5B75 | Bleu #1A5CFF | Cyan #00C2FF
+- Orange #FF6B2C (Fishing) | Vert #12C9A0 (Plug & Abandonment) | Violet doux #6C5CE7 (Workover)
+- Rouge urgence #E5231B (CTA) | Fond section : dégradé #F4F8FF -> #FFFFFF, halo cyan 10 % en haut à droite.
+
+0) ICÔNES (bug à corriger)
+- Les icônes actuelles s'affichent en carrés / formes noires : les remplacer par de vraies icônes vectorielles SVG (stroke 2 px, 28 px) dans une pastille ronde 56 px à fond dégradé de la couleur du service, icône en blanc. Directional drilling = trépan / flèche courbe, Fishing = crochet, Workover = clé / engrenage, P&A = bouchon / cercle barré.
+
+1) EN-TÊTE
+- Eyebrow "500 m · Our services" en pastille (fond bleu 10 %, texte bleu mono, point qui pulse).
+- Titre 48 px navy, "one point of contact" en dégradé bleu -> cyan, apparition mot par mot au scroll.
+- Sous-texte 18 px, largeur max 620 px.
+
+2) SERVICE 1 - "Directional drilling & MWD" (grande carte pleine largeur, en premier)
+- Carte large 2 colonnes : à gauche numéro "01 / SERVICE", pastille icône, titre 32 px, texte, lien "Discover ->" en bouton plein bleu. À droite : visuel décoratif d'un puits dirigé (courbe SVG animée qui se dessine au scroll, dégradé bleu -> cyan, petits points de mesure qui pulsent) ou la photo existante si disponible.
+- Fond : dégradé navy -> bleu foncé, texte blanc, halo cyan flou. Rayon 28 px, padding 40 px.
+- Sous le texte, 3 pastilles de faits clés, uniquement ceux du texte existant : "PDM downhole motors", "Rotary Steerable", "MWD up to 200°C".
+- Hover : légère montée de 6 px, la courbe s'accélère.
+
+3) SERVICE 2 - "Fishing" (grande carte, juste en dessous) AVEC CATALOGUE EN TABLEAU
+- Carte large, fond blanc, bord 1 px #DCE8F7, bandeau haut dégradé orange -> rouge de 4 px, rayon 28 px, padding 40 px.
+- Ligne du haut : "02 / SERVICE", pastille icône orange, titre 32 px, texte existant, bouton plein orange "See the tools ->" qui ouvre le catalogue complet.
+- Dessous : un TABLEAU de navigation du catalogue d'outils (c'est le coeur de cette carte) :
+  - Colonnes : Outil | Usage | Fiche technique (lien "PDF ->").
+  - Lignes (12 outils, dans cet ordre) : Overshot, TaperTap, Fishing magnet, RCJB, Super Junk Mill, Scraper, String magnet, Bumper sub, Jar Z, Intensifier, Pipe cutter, Spear. (Colonne Usage : une courte description d'une demi-ligne, à fournir par Enedril, ou à laisser vide pour l'instant, ne rien inventer.)
+  - Style : en-tête sticky fond #F4F8FF, texte mono 12 px majuscules, lignes de 56 px avec séparateur fin, ligne au survol surlignée en orange 8 % avec une flèche qui glisse, première colonne en gras.
+  - Barre de recherche + filtres (pastilles) au-dessus du tableau : All, Retrieval, Milling, Magnets, Jars. Filtrage instantané avec animation de fondu.
+  - Hauteur maximum 420 px avec scroll interne et dégradé de fondu en bas ; bouton "Download full catalogue (PDF)" sous le tableau (fichier Catalogue_outils_Enedril.pdf).
+  - Mobile : le tableau devient une liste de cartes compactes (nom + bouton PDF).
+
+4) SERVICES 3 et 4 - Workover / Plug & Abandonment (2 cartes côte à côte, plus petites)
+- Cartes blanches, bord fin, rayon 24 px, pastille icône colorée (Workover violet, P&A vert), numéro "03 / 04 / SERVICE", titre 24 px, texte, lien "Learn more ->" avec flèche qui glisse au survol.
+- Même hauteur, alignées. Hover : montée de 6 px + ombre colorée 12 %.
+
+5) APPEL À L'ACTION "Stuck tool? Stuck string?" (plus impactant)
+- Bandeau pleine largeur, rayon 28 px, dégradé rouge #E5231B -> #B3130E, texture légère de lignes diagonales à 6 % d'opacité, halo orange à droite.
+- Titre 40 px blanc gras (pas 24 px), texte 18 px blanc à 90 %, le "24 to 48h" mis en évidence dans une pastille blanche texte rouge.
+- À gauche un petit badge "24/7" ou point rouge clignotant "Emergency line" UNIQUEMENT si cette mention existe déjà sur le site, sinon ne pas l'ajouter.
+- Bouton principal : grand (56 px de haut), blanc, texte rouge gras, icône téléphone qui sonne légèrement toutes les 4 s, "+33 (0)5 59 04 50 45" ; un 2e bouton secondaire contour blanc "Send a message" vers le formulaire de contact.
+- Effet de pulsation discrète (halo blanc qui respire autour du bouton principal). Sur mobile le bouton est pleine largeur et reste collé en bas d'écran (sticky) tant que la section est visible. Le numéro est cliquable (tel:).
+- Le bandeau suivant (navy) garde sa position, simplement aligné sur la même largeur de 1200 px.
+
+6) RESPONSIVE
+- Tablette < 1024 px : les cartes Drilling et Fishing restent pleine largeur (visuel passe sous le texte), Workover et P&A en 2 colonnes.
+- Mobile < 640 px : tout en 1 colonne, titres 32 px, marges 16 px, padding vertical sections 56 px (96 px desktop).
+
+7) ANIMATIONS, ACCESSIBILITÉ
+- Apparition en cascade au scroll (stagger 0,12 s, montée de 24 px + fondu), déclenchée une seule fois.
+- prefers-reduced-motion : pas de courbe animée, pas de pulsation, pas de sonnerie de l'icône.
+- Contraste >= 4,5:1 (texte blanc sur navy et sur rouge), focus visibles au clavier, lignes du tableau accessibles (liens PDF avec libellé "Fiche technique Overshot", etc.).
