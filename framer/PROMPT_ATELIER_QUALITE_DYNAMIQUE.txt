@@ -1,0 +1,77 @@
+PROMPT FRAMER - Sections "Workshop" et "Quality, safety and responsibility" : plus UX, plus dynamique
+(Ne change AUCUN texte, ni les images. Seulement le design, la mise en page et les animations. Version EN et FR identiques.)
+
+OBJECTIF
+Les deux sections actuelles (atelier + qualité/RSE) sont des petites cartes blanches pâles, sans hiérarchie ni couleur, avec beaucoup de vide. Les rendre lisibles, vivantes et premium, dans le style Enedril : fond clair, bleu marine, typo Barlow Condensed pour les titres, police mono pour les petites étiquettes.
+
+PALETTE (tokens)
+- Navy #0B1F3A (titres) | Texte courant #4A5B75
+- Bleu #1A5CFF (accent principal) | Cyan #00C2FF (dégradés, halos)
+- Orange #FF6B2C (énergie atelier, chiffres clés) | Vert #12C9A0 (RSE, santé)
+- Fond sections : dégradé très doux #F4F8FF -> #FFFFFF, avec un halo flou cyan 10 % et un halo orange 8 %.
+
+======================================================
+SECTION 1 - "An in-house workshop, tools ready to go"
+======================================================
+Mise en page (desktop, 1200 px max) : 2 colonnes 50/50, alignées en haut, gap 64 px.
+
+COLONNE GAUCHE (texte + 4 chiffres)
+- Eyebrow "200 m · Workshop" : pastille arrondie (fond bleu 10 %, texte bleu, police mono 12 px) avec un petit point qui pulse.
+- Titre : 48 px, navy, "tools ready to go" en dégradé bleu -> cyan. Apparition mot par mot (monte de 16 px + fondu, 0,4 s) au scroll.
+- Paragraphe : 18 px, interligne 1,6, largeur max 460 px.
+- 4 cartes en grille 2 x 2 alignée (fini le décalage en quinconce), gap 16 px :
+  - "2 x 1,000 m²" / "3,500 m²" / "Break-out · Jar tester" / "Hardfacing".
+  - Chaque carte : fond blanc, bord 1 px #DCE8F7, rayon 20 px, padding 24 px, ombre douce teintée (12 %).
+  - Une icône ronde 40 px colorée en haut de la carte (atelier = bleu, cour = cyan, banc de test = orange, rechargement = vert).
+  - Le chiffre clé en grand (36 px, gras, dégradé de la couleur de la carte), le libellé en dessous en 15 px.
+  - Compteur animé pour 2 x 1,000 et 3,500 : montent de 0 à leur valeur à l'entrée dans l'écran (1,2 s, ease-out).
+  - Hover : la carte monte de 6 px, l'ombre grandit, l'icône rebondit légèrement.
+
+COLONNE DROITE (2 photos)
+- Les 2 photos (soudeur + disque de meulage) côte à côte, hauteur 520 px, rayon 28 px, la 2e décalée de 40 px vers le bas pour le dynamisme.
+- Effet parallaxe léger : chaque photo bouge de 20 px à des vitesses différentes au scroll. Zoom lent 1 -> 1,06 au survol.
+- Un badge flottant en bas à gauche de la 1re photo, en verre dépoli (flou 12 px, fond blanc 70 %) : point vert qui pulse + "5 t overhead crane" (reprendre le texte existant de la carte, ne pas inventer).
+- Un liseré dégradé orange -> bleu de 4 px sous les photos.
+
+======================================================
+SECTION 2 - "Quality, safety and responsibility on every job"
+======================================================
+Fond : bande navy très sombre (#0B1F3A) pour casser le rythme avec la section atelier, texte blanc, halos cyan et bleu flous. (Alternative : rester clair si le reste du site est entièrement clair, mais garder les dégradés.)
+
+EN-TÊTE
+- Eyebrow "300 m · CSR & QHSE" en pastille cyan 15 %, texte cyan.
+- Titre 48 px blanc, "on every job" en dégradé cyan -> vert eau. Apparition mot par mot.
+- Sous-texte 18 px, blanc 75 %, largeur max 620 px.
+
+LIGNE 1 - 2 GRANDES CARTES (certifications), grille 2 colonnes
+- "Committed company (CSR)" avec le logo Entreprise Engagée RSE, et "ISO 9001:2015 certified" avec le logo LRQA.
+- Carte en verre (fond blanc 8 %, bord 1 px blanc 18 %, flou d'arrière-plan 16 px, rayon 24 px, padding 32 px). Logo sur un rond blanc de 88 px, titre 26 px, texte 16 px.
+- Fine bordure en dégradé animé (cyan -> bleu -> vert) qui tourne lentement autour de la carte au survol.
+- Un petit badge "Certified" avec coche verte en haut à droite (sans texte inventé : utiliser seulement l'icône coche).
+- Hover : légère inclinaison 3D (3°), reflet lumineux qui suit le curseur.
+
+LIGNE 2 - 4 CARTES PRATIQUES (A structured approach / Equipped and trained teams / Everyday prevention / More responsible energy), grille 4 colonnes égales, hauteur identique
+- Chaque carte reçoit sa couleur : Quality = bleu, Safety = orange, Health = vert, CSR = cyan.
+- Pour chacune : une icône ronde 48 px dégradée (check-list, casque de sécurité, cœur/pouls, feuille), l'étiquette mono colorée (Quality, Safety, Health, CSR), le titre 22 px blanc, le texte 15 px blanc 70 %.
+- Un trait de couleur de 3 px en haut de la carte qui s'étire de gauche à droite à l'apparition.
+- Apparition en cascade (stagger 0,12 s), monte de 24 px + fondu.
+- Hover : carte monte de 8 px, halo de la couleur de la carte derrière, icône pivote de 8°.
+- Corriger le bug de superposition visible sur la capture : aucune carte ne doit chevaucher la suivante (hauteur auto, gap 20 px, alignement en étirement).
+
+BARRE DE CONFIANCE (optionnel, sous la ligne 2)
+- Une ligne de 3 pastilles : coche + "ISO 9001:2015", coche + "CSR charter - UIMM", coche + "QHSE". Seulement des mentions déjà présentes sur le site.
+
+======================================================
+RESPONSIVE
+======================================================
+- Tablette (< 1024 px) : section 1 passe en 1 colonne (texte puis photos côte à côte). Section 2 : certifications en 1 colonne, 4 cartes en 2 x 2.
+- Mobile (< 640 px) : tout en 1 colonne, photos en carrousel horizontal avec snap, cartes chiffres en 2 x 2 compactes, titres 32 px. Marges latérales 16 px.
+- Supprimer tout espace vide excessif : padding vertical des sections 96 px desktop / 56 px mobile.
+
+ACCESSIBILITÉ ET PERFORMANCE
+- Respecter prefers-reduced-motion : pas de parallaxe, pas de compteur animé (afficher la valeur finale), pas d'inclinaison 3D.
+- Contraste texte >= 4,5:1 (texte blanc sur navy, texte #4A5B75 sur blanc).
+- Animations déclenchées une seule fois à l'entrée dans l'écran. Images en lazy loading, WebP.
+
+NOTE
+Dans la capture Framer apparaît "Locale limit exceeded (1/0)": c'est une limite du plan Framer pour les langues, sans lien avec le design.
