@@ -1,0 +1,14 @@
+CORRECTIF PAGE D'ACCUEIL (hero)
+
+1) SUPPRIME l'échelle de profondeur verticale qui est sur le côté gauche (et toute échelle de profondeur / jauge fixe de ce type sur la page d'accueil). Garde le menu principal et rien d'autre à cet endroit.
+
+2) HERO : remplace le visuel actuel par la VIDEO fournie "Doublet_geothermique_J_opposes_3D_1920x1080.mp4" (1280x720 pour mobile), en composant Video natif Framer :
+   - autoplay, muted, loop, playsInline, sans contrôles, object-fit cover, plein écran sous le menu (hauteur 100vh, min 620 px) ;
+   - image d'attente (poster) : "Doublet_geothermique_poster.jpg" ;
+   - voile dégradé marine (#08203F) à gauche, opacité 0.75 -> 0, pour garder le titre lisible ;
+   - titre et sous-titre existants posés à gauche au-dessus de la vidéo, boutons "Demander un devis" et "Voir le catalogue d'outils" inchangés ;
+   - la vidéo montre, en 3D, le forage d'un doublet géothermique : deux puits en J opposés depuis la même plateforme, jusqu'au réservoir à 2 000 m, puis la circulation de l'eau (froide en bleu qui descend dans le puits injecteur, chaude en orange qui remonte par le puits producteur).
+   - sur mobile : utiliser la version 1280x720, recadrée centrée.
+   - si l'utilisateur a activé "réduire les animations" : afficher seulement le poster.
+
+Ne pas recréer l'animation en code ni en images défilantes : uniquement la vidéo.
