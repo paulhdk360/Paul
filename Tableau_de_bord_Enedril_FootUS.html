@@ -14,9 +14,9 @@ nav button{background:transparent;color:#b9c8dc;border-radius:8px 8px 0 0;paddin
 body.wall{background:var(--wall) center/cover fixed no-repeat}body.wall nav button.on{background:#fff}body.wall main>section>.kpis{}
 .card,.kpi{background:rgba(255,255,255,var(--ca,1))}
 header select{background:#ffffff1f;color:#fff;border:1px solid #ffffff55;font-weight:700}header select option{color:#000}
-@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes flame{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.15)}}
-.kpi{transition:transform .15s}.kpi:hover{transform:translateY(-3px) rotate(-.6deg)}.card{animation:pop .25s}.task{transition:background .2s}.task:hover{background:#f3f9ff}
-.hello{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.hello .l{flex:1;min-width:260px}.flame{display:inline-block;animation:flame 1.2s infinite}
+@keyframes pop{0%{opacity:0}100%{opacity:1}}
+.kpi{transition:box-shadow .2s}.kpi:hover{box-shadow:0 2px 10px #0a4fa022}.task{transition:background .2s}.task:hover{background:#f3f9ff}
+.hello{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.hello .l{flex:1;min-width:260px}.flame{display:inline-block}
 .lvl{background:#ffffff22;border-radius:12px;padding:8px 12px;min-width:230px}.xpbar{height:10px;background:#ffffff33;border-radius:6px;overflow:hidden;margin-top:5px}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd35c,#ff8a3d);border-radius:6px;transition:width .6s}
 .ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(#ffd35c calc(var(--p)*1%),#ffffff33 0);display:grid;place-items:center}.ring b{width:60px;height:60px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:18px}
 .badges{display:flex;flex-wrap:wrap;gap:8px}.badge{border-radius:10px;padding:6px 10px;background:var(--pale);font-size:13px}.badge.off{filter:grayscale(1);opacity:.45}
@@ -72,8 +72,8 @@ nav button.on{border-top:4px solid var(--gold)}
 #ftb .sb .w{background:#0A4FA0}#ftb .sb .l{background:#a3211a}#ftb .sb .t b{font-size:21px;letter-spacing:2px}
 #ftb .tk{overflow:hidden;white-space:nowrap;background:#0A4FA0;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;display:flex}
 #ftb .tk>span.live{background:#E2231A;padding:6px 14px;letter-spacing:.3em;z-index:1}
-#ftb .tk>div{overflow:hidden;flex:1;padding:6px 0}
-#ftb .tk i{display:inline-block;font-style:normal;animation:tkr 40s linear infinite;padding-left:100%}
+#ftb .tk>div{overflow:hidden;text-overflow:ellipsis;flex:1;padding:6px 0}
+#ftb .tk i{display:inline-block;font-style:normal;padding-left:12px}
 #ftb .tk:hover i{animation-play-state:paused}
 @keyframes tkr{to{transform:translateX(-100%)}}
 .hello{background:repeating-linear-gradient(90deg,var(--turf1) 0 70px,var(--turf2) 70px 140px);position:relative;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 14px #0004}
@@ -244,7 +244,7 @@ const doneOn=d=>LOG.filter(l=>l.d===d).length;
 const streak=()=>{let s=0,d=new Date(TODAY);if(!doneOn(iso(d)))d=new Date(d.getTime()-DAY);while(doneOn(iso(d))){s++;d=new Date(d.getTime()-DAY)}return s};
 const BADGES=[['🏈','Premier snap',()=>LOG.length>=1],['🔥','3 matchs gagnés d\'affilée',()=>streak()>=3],['⚡','Saison parfaite (7 jours)',()=>streak()>=7],['🏟️','Touchdown du jour',()=>doneOn(iso(TODAY))>=GOAL],['🚀','5 jeux en un match',()=>doneOn(iso(TODAY))>=5],['🏅','25 jeux',()=>LOG.length>=25],['🏆','100 jeux · Hall of Fame',()=>LOG.length>=100],['📬','Zéro pénalité (aucun retard)',()=>!TASKS.some(t=>!t.fait&&t.ech&&fromIso(t.ech)<TODAY)&&TASKS.length>0],['🤝','Défense en place (relances à jour)',()=>ROWS.length>0&&!ROWS.some(aRelancer)]];
 const toast=m=>{const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)};
-function confetti(n=90){const c=$('#cv'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#00AEEF','#0A4FA0','#ffd35c','#E2231A','#2E8B57','#fff','#8B4513'];
+function confetti(n=90){return;const c=$('#cv'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#00AEEF','#0A4FA0','#ffd35c','#E2231A','#2E8B57','#fff','#8B4513'];
  const P=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*300,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*15-4,s:5+Math.random()*7,c:cols[Math.random()*7|0],fb:Math.random()<.22,r:Math.random()*6,vr:(Math.random()-.5)*.5}));let f=0;
  (function a(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.fb?'#8B4513':p.c;if(p.fb){x.beginPath();x.ellipse(0,0,p.s*1.6,p.s*.95,0,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.moveTo(-p.s*.6,0);x.lineTo(p.s*.6,0);x.stroke()}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<110)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
 function complete(t,on){const before=lvlInfo().n,bb=BADGES.filter(b=>b[2]()).length;
@@ -348,16 +348,13 @@ function ftbUpdate(){
  <text x="50" y="75" transform="rotate(-90 50 75)" text-anchor="middle" fill="#fff" font-size="30" font-weight="800" letter-spacing="6" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif">ENEDRIL</text>
  <text x="1150" y="100" transform="rotate(90 1150 100)" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" letter-spacing="3" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif">END ZONE</text>
  ${lines.join('')}${nums}
- <rect x="${los}" width="${fd-los}" height="150" fill="#1CB4FF" opacity=".14" style="transition:all 1.4s cubic-bezier(.2,.8,.2,1)"/>
- <line x1="${fd}" x2="${fd}" y1="0" y2="150" stroke="#FFD43B" stroke-width="4" style="transition:all 1.4s cubic-bezier(.2,.8,.2,1)"/>
- <line x1="${los}" x2="${los}" y1="0" y2="150" stroke="#1CB4FF" stroke-width="4" style="transition:all 1.4s cubic-bezier(.2,.8,.2,1)"/>
+ <rect x="${los}" width="${fd-los}" height="150" fill="#1CB4FF" opacity=".14" style="transition:all .4s ease-out"/>
+ <line x1="${fd}" x2="${fd}" y1="0" y2="150" stroke="#FFD43B" stroke-width="4" style="transition:all .4s ease-out"/>
+ <line x1="${los}" x2="${los}" y1="0" y2="150" stroke="#1CB4FF" stroke-width="4" style="transition:all .4s ease-out"/>
  ${[30,52,74,96,118].map((y,i)=>`<circle cx="${los-(i%2?20:11)}" cy="${y}" r="7" fill="#0B2E6B" stroke="#fff" stroke-width="2"/>`).join('')}
  <g><rect x="${los>900?los-200:los+8}" y="50" width="192" height="50" rx="8" fill="#08153A" fill-opacity=".9" stroke="#1CB4FF"/><text x="${(los>900?los-200:los+8)+10}" y="68" fill="#1CB4FF" font-size="12" font-weight="700" letter-spacing="2" font-family="monospace">${zone}</text><text x="${(los>900?los-200:los+8)+10}" y="92" fill="#fff" font-size="22" font-weight="800" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif">${g}/${GOAL} jeux · ${pct} %</text></g>
- <g>
-  <animateMotion dur="3.4s" repeatCount="indefinite" path="M180,120 Q640,-60 1030,120" rotate="auto"/>
-  <g><animateTransform attributeName="transform" type="rotate" from="0" to="1080" dur="3.4s" repeatCount="indefinite"/>
-  <ellipse rx="16" ry="9" fill="#8B4513" stroke="#4a2408" stroke-width="1.5"/><path d="M-5,0H5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-10,-5Q-8,0 -10,5M10,-5Q8,0 10,5" fill="none" stroke="#fff" stroke-width="1.4"/></g>
- </g></svg>`;
+ <g transform="translate(${Math.max(130,los-34)},118)"><ellipse rx="14" ry="8" fill="#8B4513" stroke="#4a2408" stroke-width="1.5"/><path d="M-5,0H5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+ </svg>`;
  const items=[
   `Touchdown : ${k.w} devis gagné(s)`,`Flag : ${k.l} perdu(s) / annulé(s)`,`${k.rel} devis à relancer`,`${k.att} devis en jeu`,
   k.taux==null?'':`Taux de validation : ${k.taux} %`,k.delai==null?'':`Délai moyen d'envoi : ${k.delai} j`,
