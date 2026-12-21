@@ -108,7 +108,7 @@ th{background:#0b2a52!important;color:#fff!important;font-family:"Barlow Condens
 .toast{border:0;background:#0d2a4d}
 .bars i{background:#3b6ea8}
 .kpi{border-top-width:3px}
-#ftb svg{display:block;width:100%;max-height:96px}#ftb .t{padding-left:16px}#ftb .tk{letter-spacing:.08em;font-weight:600}
+#ftb svg{display:block;width:100%;max-height:96px;background:#0d2a4d}#ftb .t{padding-left:16px}#ftb .tk{letter-spacing:.08em;font-weight:600}
 #ftb .tk>span.live{letter-spacing:.15em}
 </style></head><body>
 <header>
@@ -293,7 +293,7 @@ function vJour(){
  x+=`<div class="grid"><div><div class="card"><h2>Tâches du jour & en retard <span class="cnt">${due.length}</span></h2><form class="quick" id="fQ"><input id="qT" placeholder="Ajouter une tâche rapide et appuyer sur Entrée…"><button>＋</button></form>${due.map(taskRow).join('')||'<div class="empty">Rien en retard, tout est à jour</div>'}<div style="margin-top:10px"><button class="light" onclick="go('taches')">＋ Ajouter une tâche</button></div></div>
  <div class="card"><h2>📆 Prochains matchs (7 jours) <span class="cnt"></span></h2>${TASKS.filter(t=>!t.fait&&t.ech&&fromIso(t.ech)>TODAY&&fromIso(t.ech)<=new Date(TODAY.getTime()+7*DAY)).sort((a,b)=>a.ech.localeCompare(b.ech)).map(taskRow).join('')||'<div class="empty">Rien de prévu</div>'}</div></div>
  <div>${coll('rel','📞 Devis à relancer',k.rel,ROWS.length?dossierTable(ROWS.filter(aRelancer)):'<div class="empty">Connecte un France Chrono (en haut à droite)</div>')}
- ${coll('faire','✏️ Mes devis à faire ('+esc(S.moi||'PH')+') · le playbook',ROWS.filter(aFaireMoi).length,ROWS.length?dossierTable(ROWS.filter(aFaireMoi)):'')}</div></div>`;
+ ${coll('faire','✏️ Mes devis à faire ('+esc(S.moi||'PH')+')',ROWS.filter(aFaireMoi).length,ROWS.length?dossierTable(ROWS.filter(aFaireMoi)):'')}</div></div>`;
  x+=`<div class="card"><h2>🏆 Salle des trophées <span class="cnt">${BADGES.filter(b=>b[2]()).length}/${BADGES.length}</span></h2><div class="badges">${BADGES.map(b=>`<span class="badge ${b[2]()?'':'off'}" title="${b[1]}">${b[0]} ${b[1]}</span>`).join('')}</div></div>`;
  $('#t-jour').innerHTML=x;$('#fQ').onsubmit=e=>{e.preventDefault();const v=$('#qT').value.trim();if(v)addTask({titre:v,ech:iso(TODAY)})}}
 function kpiCards(){if(!ROWS.length)return '<div class="card empty">Connecte le France Chrono pour voir les indicateurs.</div>';const k=kpis();
