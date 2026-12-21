@@ -1,0 +1,47 @@
+PROMPT FRAMER - Section "About us" : plus dynamique, plus de couleur, UX moderne
+(Ne change AUCUN texte, ni la structure du contenu. Seulement le design et les animations.)
+
+OBJECTIF
+Rendre la section "About us" (titre "An independent French company that knows the field", les 4 cartes chiffres, la carte timeline 2013 / 2021 / Today / Tomorrow, les 3 cartes valeurs Respect / Teamwork / Environment) plus vivante, plus colorée, plus claire visuellement. Garder le style premium industriel d'Enedril : fond clair, bleu marine, typo Barlow Condensed.
+
+PALETTE (tokens)
+- Navy      #0B1F3A (titres, texte fort)
+- Bleu élec #1A5CFF (accent principal, liens, puces)
+- Cyan      #00C2FF (dégradés, halos)
+- Orange    #FF6B2C (énergie / chaleur : accent secondaire, chiffres clés)
+- Vert eau  #12C9A0 (environnement)
+- Fond section : dégradé très doux #F4F8FF -> #E8F3FF, avec 2 halos flous (cyan en haut à droite, orange très léger en bas à gauche, opacité 12 %).
+
+1) TITRE ET INTRO
+- Eyebrow "About us" : pastille arrondie fond #1A5CFF à 10 %, texte bleu, petit point qui pulse.
+- Titre : "the field" en dégradé bleu élec -> cyan (texte en dégradé), le reste en navy.
+- Apparition : le texte monte de 16 px avec fondu, mot par mot, 0,4 s, au scroll.
+
+2) QUATRE CARTES CHIFFRES (33 / ~15 / 1,800+ / 20 years)
+- Chaque carte a une icône ronde colorée (employés = bleu, clients = cyan, outils = orange, expérience = vert) et un très grand chiffre (taille 44 px, gras, navy, avec dégradé couleur de la carte).
+- Compteur animé : le chiffre monte de 0 à sa valeur à l'entrée dans l'écran (1,2 s, ease-out).
+- Fond blanc, bord 1 px #DCE8F7, ombre douce colorée (teinte de la carte, 12 % d'opacité), rayon 20 px.
+- Hover : la carte monte de 6 px, l'ombre grandit, l'icône fait un léger rebond.
+- Décalage vertical en quinconce conservé, mais plus régulier (grille 2 x 2 alignée).
+
+3) CARTE TIMELINE (2013 / 2021 / Today / Tomorrow)
+- Transformer en vraie timeline verticale : une ligne qui se dessine au scroll (dégradé bleu -> cyan -> orange), une pastille ronde colorée par étape.
+- L'année en gros, en couleur (2013 bleu, 2021 cyan, Today orange avec petit badge "NOW" qui pulse, Tomorrow vert).
+- Chaque étape apparaît l'une après l'autre au scroll (stagger 0,15 s).
+- Fond de la carte : blanc, bandeau haut en dégradé fin bleu -> cyan (4 px). Rayon 24 px.
+
+4) TROIS CARTES VALEURS (Respect / Teamwork / Environment)
+- Chaque carte reçoit une couleur : Respect = bleu élec, Teamwork = orange, Environment = vert eau.
+- Icône dans un cercle coloré (poignée de main, équipe, feuille) + liseré coloré en haut de la carte.
+- Le mot "Value" devient une pastille colorée.
+- Hover : fond de la carte passe en dégradé léger de sa couleur (8 %), l'icône tourne légèrement, la carte se soulève.
+- Corriger le débordement : les 3 cartes ont la même hauteur et ne dépassent pas de la section, le bandeau en dessous ne les chevauche plus (ajouter 48 px d'espace).
+
+5) UX / RESPONSIVE
+- Marges cohérentes : 24 px mobile, 64 px desktop, espacement vertical entre blocs 32 px.
+- Mobile : tout en une colonne, chiffres en 2 x 2, timeline pleine largeur, valeurs en carrousel horizontal (swipe).
+- Contraste texte >= 4,5:1 (texte gris actuel trop clair : passer à #3B4B63).
+- prefers-reduced-motion : désactiver compteurs et mouvements, garder seulement les fondus.
+- Aucune animation > 1,2 s, pas de boucle infinie hors la pastille "NOW" et le point de l'eyebrow.
+
+Ne touche pas aux autres sections.
