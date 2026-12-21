@@ -6,6 +6,7 @@ import { Badge } from "@/components/Badge";
 import { INDUSTRIES_AFFAIRE, PAYS_AFFAIRE, TYPES_ACTIVITE, TYPES_TRANSACTION } from "@/lib/company";
 import { fmtDate, fmtEUR, fmtNum } from "@/lib/format";
 import { KpiCard } from "@/components/KpiCard";
+import { FootballHero } from "@/components/FootballHero";
 import { computeAffaireRentabilite } from "@/lib/rentabilite";
 import type {
   Achat,
@@ -236,9 +237,17 @@ export default async function DashboardPage() {
   return (
     <div>
       <div className="font-display text-[30px] font-bold tracking-wide text-navy">Tableau de bord</div>
-      <div className="mb-7 text-[13.5px] text-text-muted">Vue d&apos;ensemble de l&apos;activité</div>
+      <div className="mb-5 text-[13.5px] text-text-muted">Vue d&apos;ensemble de l&apos;activité</div>
 
-      <Section title="Commercial" icon="📣" accent="border-blue">
+      <FootballHero
+        acceptes={countByStatut("Accepté")}
+        refuses={countByStatut("Refusé")}
+        envoyes={countByStatut("Envoyé")}
+        appelsOffres={devisAppelOffres.length}
+        tauxAO={tauxReussiteAO}
+      />
+
+      <Section title="Commercial" kicker="L'attaque · 1er down" icon="📣" accent="border-blue">
         <SubHeading>Devis</SubHeading>
         <div className="mb-5 grid grid-cols-4 gap-4 max-[1100px]:grid-cols-2 max-[600px]:grid-cols-1">
           <KpiCard label="Devis en préparation" value={countByStatut("Brouillon")} />
@@ -299,7 +308,7 @@ export default async function DashboardPage() {
         </div>
       </Section>
 
-      <Section title="Rentabilité" icon="💰" accent="border-success">
+      <Section title="Rentabilité" kicker="Le scoreboard · 2e down" icon="💰" accent="border-success">
         <SubHeading>Vue d&apos;ensemble</SubHeading>
         <div className="mb-5 grid grid-cols-3 gap-4 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
           <KpiCard label="Chantiers totaux" value={affaires.length} />
@@ -393,7 +402,7 @@ export default async function DashboardPage() {
         </div>
       </Section>
 
-      <Section title="Exploitation" icon="🔧" accent="border-warning">
+      <Section title="Exploitation" kicker="La défense · 3e down" icon="🔧" accent="border-warning">
         <SubHeading>Affaires en cours</SubHeading>
         <div className="mb-5 overflow-x-auto rounded-[10px] border border-border bg-bg-card">
           <table className="w-full min-w-[720px] text-[13px]">
@@ -495,12 +504,17 @@ export default async function DashboardPage() {
   );
 }
 
-function Section({ title, icon, accent, children }: { title: string; icon: string; accent: string; children: ReactNode }) {
+function Section({ title, kicker, icon, accent, children }: { title: string; kicker?: string; icon: string; accent: string; children: ReactNode }) {
   return (
     <section className="mb-9">
       <div className={`mb-4 flex items-center gap-2 border-l-4 ${accent} pl-3`}>
         <span className="text-[19px] leading-none">{icon}</span>
         <h2 className="font-display text-[21px] font-semibold text-navy">{title}</h2>
+        {kicker && (
+          <span className="ml-1 rounded-full bg-navy px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-widest text-white">
+            🏈 {kicker}
+          </span>
+        )}
       </div>
       {children}
     </section>
