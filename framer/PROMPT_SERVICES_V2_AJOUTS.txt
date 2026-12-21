@@ -1,0 +1,64 @@
+PROMPT FRAMER - Ajouts et suppression (à appliquer APRÈS ou EN COMPLÉMENT du prompt PROMPT_SERVICES_DYNAMIQUE.txt)
+(Ne change AUCUN texte existant. Ne rien inventer : tout ce qui n'existe pas encore est marqué "À FOURNIR".)
+
+======================================================
+A) BANDEAU FISHING : y ajouter Workover et Plug & Abandonment
+======================================================
+Le bandeau "Fishing" devient le bandeau "Fishing, Workover & Plug & Abandonment" (le bandeau reste titré Fishing, mais regroupe les 3 services d'intervention puits).
+- Retirer les deux cartes séparées Workover et Plug & Abandonment (elles vivent maintenant dans ce bandeau).
+- Mise en page du bandeau : 3 onglets (tabs) en haut de la carte, en pastilles arrondies : [ Fishing ] [ Workover ] [ Plug & Abandonment ]. Onglet actif : fond plein (orange pour Fishing, violet #6C5CE7 pour Workover, vert #12C9A0 pour P&A), texte blanc. Inactifs : bord fin, texte navy. Transition de 0,3 s (le contenu glisse + fondu). Fishing actif par défaut.
+- Contenu onglet Fishing : texte existant + vidéo BHA (voir B) + tableau du catalogue d'outils (déjà décrit dans le prompt précédent).
+- Contenu onglet Workover : numéro "03 / SERVICE", icône, titre "Workover", texte existant "Well restoration and preparation for return to production.", lien "Learn more ->".
+- Contenu onglet Plug & Abandonment : numéro "04 / SERVICE", icône, titre "Plug & Abandonment", texte existant "Safe, permanent well abandonment, from preparation to closure.", lien "Learn more ->".
+- Au lieu d'onglets masquant les services, on peut aussi afficher les trois blocs l'un sous l'autre (accordéon) sur mobile : les 3 en accordéon, Fishing ouvert par défaut.
+- Chaque onglet reprend le style du bandeau : fond blanc, bord #DCE8F7, rayon 28 px, padding 40 px, bandeau haut 4 px dégradé de la couleur du service.
+
+======================================================
+B) BANDEAU FISHING : y inclure la vidéo d'assemblage BHA / Section Mill (vidéo seule)
+======================================================
+- Dans l'onglet Fishing, entre le texte d'intro et le tableau du catalogue, insérer un élément Vidéo natif Framer (pas une image) avec le fichier déjà utilisé dans la section BHA : "BHA_ScrollTool_scroll_1600x900.mp4" (animation de 10 s : l'assemblage de forage arrive, s'éclate, montre les composants, puis le Section Mill ouvre ses lames et l'ensemble se réassemble).
+- JUSTE LA VIDÉO : ne pas reprendre le bloc de textes 01 à 04 à droite, ni le bouton "Browse the tools", ni le fond navy de la section #bha. Pas de légende, pas de numéros.
+- Réglages : Autoplay ON (démarre quand la vidéo entre dans l'écran, si l'option existe), Muted ON, Loop ON, Controls OFF, Play inline ON, Fit "Cover", ratio 16:9, largeur 100 % du bloc (max 960 px), rayon 20 px, ombre douce, poster "BHA_etape1_assemblee.png".
+- Autour de la vidéo : cadre fin avec un petit badge en verre dépoli en bas à gauche "BHA - Section Mill" (en mono 12 px). C'est le seul texte ajouté ; si on préfère ne rien écrire, supprimer ce badge.
+- prefers-reduced-motion : afficher l'image "BHA_etape4_prete.png" à la place de la vidéo.
+- Supprimer l'ancienne section #bha autonome (fond navy avec la vidéo et les 4 textes) pour éviter le doublon, puisque la vidéo est maintenant dans le bandeau Fishing. Mettre à jour tout lien d'ancre #bha vers l'onglet Fishing.
+
+======================================================
+C) BANDEAU DIRECTIONAL DRILLING & MWD : tailles de moteurs, explication MWD / Boost, photo du kit
+======================================================
+Le bandeau "Directional drilling & MWD" (navy, pleine largeur) devient plus riche. Structure en 3 blocs empilés, avec ancres #forage :
+
+1) Bloc "Moteurs de fond (PDM)" - nos tailles de moteurs
+   - Titre mono "Downhole motors (PDM)" + texte existant "Downhole motors (PDM), high-temperature stators".
+   - Afficher la plage existante "3 1/8" - 9 5/8"" en très grand chiffre (56 px, dégradé cyan) avec la ligne "PDM downhole motors".
+   - Sous le chiffre : un tableau / une grille de pastilles "Nos tailles de moteurs" : une pastille par taille (diamètre en pouces), cliquable ou survolable pour afficher un petit détail (lobes, étages, débit, couple) SI ces données sont fournies.
+     -> À FOURNIR par Enedril : la liste exacte des tailles et caractéristiques de nos moteurs (diamètre, configuration de lobes, débit, couple, température stator). Ne rien inventer : tant que la liste n'est pas fournie, afficher uniquement la plage 3 1/8" - 9 5/8" et un bouton "Request the motor list".
+   - Style : pastilles 64 x 40 px, fond blanc 8 %, bord blanc 18 %, texte blanc mono, hover = fond cyan 20 % et montée de 4 px.
+
+2) Bloc "MWD" - explication claire (pédagogique)
+   - Titre "MWD, Measurement While Drilling" (mots à vérifier : c'est le sens standard du sigle ; le texte site existant parle de "MWD up to 200°C").
+   - Explication en 3 étapes illustrées par des pictogrammes reliés par une ligne qui se dessine au scroll : 1) Mesure au fond (capteurs surveys, gamma ray) -> 2) Transmission par impulsions de boue (mud pulse) -> 3) Pilotage en temps réel de la trajectoire par le Directional Driller. Reprendre les formulations existantes du site ("transmits surveys, directional telemetry, gamma ray and other sensor data from the bottom of the well in real time").
+   - Mini-encart "Pourquoi 200°C ?" uniquement avec le texte existant : "Standard 185°C rating, 200°C version available".
+
+3) Bloc "Boost Mud Pulse MWD" avec photo du kit
+   - Mise en page 2 colonnes : à gauche la PHOTO DU KIT Boost (grande image, rayon 24 px, fond dégradé navy + halo cyan, légère rotation 3D au survol, zoom lent au scroll). À droite le texte : eyebrow "Directional drilling · MWD product", titre "Boost" (96 px dégradé cyan -> bleu) + "Mud Pulse MWD", le paragraphe existant, la liste à puces existante (conception éprouvée 185°C / 200°C, modules haut et bas avec connecteur militaire à cliquet, pulser motorisé anti-bouchage, down-linking 4 séquences programmables).
+   - PHOTO DU KIT : À FOURNIR par Enedril (photo réelle du kit Boost MWD). Utiliser un composant Image avec un emplacement dédié nommé "Photo_kit_Boost_MWD" ; en attendant, mettre en place provisoire "Visuel_Boost_MWD_specs.png" (déjà dans le kit Framer, dossier 03_Photos).
+   - Sous la photo / en bandeau : grille des caractéristiques existantes en 8 tuiles avec compteurs animés (47,6 mm 1,875" diamètre | 20 000 psi pression | 185 °C température | colliers 3,5" - 8" | débit 75 - 1 200 gpm | autonomie batterie 400+ h | choc 500 g | mémoire interne 24 ...). Reprendre exactement les valeurs et unités du site (voir fichier CONTENU_FR_EN.md, section Boost). Tuile : fond blanc 8 %, bord blanc 18 %, chiffre 32 px, unité en mono.
+   - Bouton "Request a quote" / "Demander un devis" (lien existant ou ancre contact) et lien "Download data sheet (PDF)" vers Fiche_technique_MWD.pdf.
+   - Hover tuiles : montée de 6 px + halo cyan.
+
+Animations : apparition en cascade au scroll (stagger 0,12 s), compteurs animés sur les chiffres, ligne de pipeline qui se dessine. prefers-reduced-motion : tout statique.
+Responsive : mobile = 1 colonne, photo du kit au-dessus du texte, tuiles en 2 x 4, pastilles de moteurs en défilement horizontal avec snap.
+
+======================================================
+D) SUPPRIMER LA SECTION "What is happening at Enedril" (Ce qui se passe chez Enedril)
+======================================================
+- Supprimer entièrement la section Actualités / News (div "News", titre "What is happening at Enedril", texte "Our latest LinkedIn posts, right on the site.", les cartes de posts LinkedIn "Example", et le lien "Follow Enedril on LinkedIn ->").
+- Supprimer aussi son entrée dans le menu de navigation et tout lien d'ancre qui y mène, puis resserrer l'espacement entre la section précédente et la suivante (pas de grand vide).
+- Garder un lien LinkedIn discret dans le footer si ce n'est pas déjà le cas.
+
+======================================================
+E) RAPPELS
+======================================================
+- Les textes restent ceux du site (EN et FR). Rien d'inventé : données manquantes = "À FOURNIR" ci-dessus (liste des tailles de moteurs, photo du kit Boost).
+- Respecter les couleurs et animations du prompt PROMPT_SERVICES_DYNAMIQUE.txt (navy #0B1F3A, bleu #1A5CFF, cyan #00C2FF, orange #FF6B2C pour Fishing, violet #6C5CE7 Workover, vert #12C9A0 P&A).
