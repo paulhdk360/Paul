@@ -376,6 +376,7 @@ function ftbUpdate(){
  const nums=[10,20,30,40,50,40,30,20,10].map((n,i)=>`<text x="${100+(i+1)*100+30}" y="38" fill="#fff" fill-opacity=".75" font-size="24" font-weight="800" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif">${n}</text>`).join('');
  const fgGo=!!window.__fg;window.__fg=0;
  const zone=pct>=100?'OBJECTIF ATTEINT':pct>=70?'PRESQUE':pct>=30?'EN COURS':'DÉBUT';
+ const pbody=(jc,nc,num,nm)=>`<rect x="-14" y="-49" width="28" height="10" rx="5" fill="${jc}" stroke="#111" stroke-width="1"/><polygon points="-10,-41 10,-41 7,-21 -7,-21" fill="${jc}" stroke="#111" stroke-width="1"/><text x="0" y="-27" text-anchor="middle" font-size="12" font-weight="800" fill="${nc}" stroke="none" font-family="Arial,sans-serif">${num}</text><circle cx="0" cy="-58" r="9" fill="#FB4F14" stroke="#111" stroke-width="1.2"/><path d="M-1 -66 V-52" stroke="#111" stroke-width="2.4"/><path d="M5 -59 H12 M5 -54 H11" stroke="#555" stroke-width="1.6"/><text x="0" y="-76" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1" fill="#0d2a4d" stroke="none" font-family="Arial,sans-serif">${nm}</text>`;
  const svg=`<svg viewBox="0 0 1200 150" role="img" aria-label="Drive du jour : ${g} jeu(x) sur ${GOAL}"><defs><pattern id="mow" width="100" height="150" patternUnits="userSpaceOnUse" x="100"><rect width="50" height="150" fill="#fff" opacity=".05"/></pattern></defs>
  <rect width="1200" height="150" fill="#0d2a4d"/>
  
@@ -386,19 +387,21 @@ function ftbUpdate(){
  <g stroke="#0d2a4d" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"><path d="M1160 150V92M1146 92h28M1146 92V42M1174 92V42"/></g>
  ${fgGo?`<g>
   <rect x="1100" width="100" height="150" fill="#ffd35c" opacity="0"><animate attributeName="opacity" values="0;0;.55;.25" keyTimes="0;.9;.95;1" dur="3.4s" fill="freeze"/></rect>
-  <g transform="translate(150 132)" stroke-linecap="round" fill="none"><g stroke="#0d2a4d">
-   <circle cx="0" cy="-46" r="7" fill="#0d2a4d" stroke="none"/><line x1="0" y1="-39" x2="0" y2="-20" stroke-width="6"/>
-   <line x1="0" y1="-20" x2="-9" y2="0" stroke-width="4"/><line x1="0" y1="-20" x2="9" y2="0" stroke-width="4"/>
-   <line x1="0" y1="-35" x2="-12" y2="-26" stroke-width="3"/>
-   <line x1="0" y1="-35" x2="-10" y2="-44" stroke-width="3"><animate attributeName="x2" values="-10;-10;16;16" keyTimes="0;.1;.18;1" dur="3.4s" fill="freeze"/><animate attributeName="y2" values="-44;-52;-34;-34" keyTimes="0;.1;.18;1" dur="3.4s" fill="freeze"/></line></g></g>
-  <g stroke-linecap="round" fill="none"><animateTransform attributeName="transform" type="translate" values="360 132;1120 132" keyTimes="0;1" dur="3s" fill="freeze"/>
-   <g stroke="#E2231A"><circle cx="0" cy="-46" r="7" fill="#E2231A" stroke="none"/><line x1="0" y1="-39" x2="0" y2="-20" stroke-width="6"/>
-   <line x1="0" y1="-20" x2="-10" y2="0" stroke-width="4"><animate attributeName="x2" values="-10;10;-10" dur=".38s" repeatCount="8"/></line>
-   <line x1="0" y1="-20" x2="10" y2="0" stroke-width="4"><animate attributeName="x2" values="10;-10;10" dur=".38s" repeatCount="8"/></line>
-   <line x1="0" y1="-35" x2="12" y2="-28" stroke-width="3"/>
-   <line x1="0" y1="-35" x2="-12" y2="-28" stroke-width="3"><animate attributeName="x2" values="-12;-14;-14" keyTimes="0;.9;1" dur="3.4s" fill="freeze"/><animate attributeName="y2" values="-28;-28;-60" keyTimes="0;.88;1" dur="3.4s" fill="freeze"/></line></g></g>
-  <ellipse rx="8" ry="5" fill="#8B4513" stroke="#0d2a4d" stroke-width="1.2" opacity="0"><set attributeName="opacity" to="1" begin=".35s"/><set attributeName="opacity" to="0" begin="1.3s"/><animateMotion begin=".35s" dur=".95s" fill="freeze" path="M164 108 Q430 -10 689 102" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></ellipse>
-  <ellipse rx="8" ry="5" fill="#8B4513" stroke="#0d2a4d" stroke-width="1.2" opacity="0"><set attributeName="opacity" to="1" begin="1.3s"/><animateMotion begin="1.3s" dur="1.7s" fill="freeze" path="M689 102 L1120 102"/></ellipse>
+  <g transform="translate(150 134)" stroke-linecap="round" fill="none">
+   <line x1="-3" y1="-21" x2="-8" y2="0" stroke="#111" stroke-width="6"/><line x1="3" y1="-21" x2="8" y2="0" stroke="#111" stroke-width="6"/>
+   <line x1="-12" y1="-43" x2="-13" y2="-30" stroke="#111" stroke-width="4"/>
+   <line x1="12" y1="-43" x2="15" y2="-56" stroke="#111" stroke-width="4"><animate attributeName="x2" values="15;15;30;30" keyTimes="0;.1;.18;1" dur="3.4s" fill="freeze"/><animate attributeName="y2" values="-56;-62;-48;-48" keyTimes="0;.1;.18;1" dur="3.4s" fill="freeze"/></line>
+   ${pbody('#111','#FB4F14','9','BURROW')}
+  </g>
+  <g stroke-linecap="round" fill="none"><animateTransform attributeName="transform" type="translate" values="360 134;1120 134" keyTimes="0;1" dur="3s" fill="freeze"/>
+   <line x1="-3" y1="-21" x2="-10" y2="0" stroke="#111" stroke-width="6"><animate attributeName="x2" values="-10;10;-10" dur=".38s" repeatCount="8"/></line>
+   <line x1="3" y1="-21" x2="10" y2="0" stroke="#111" stroke-width="6"><animate attributeName="x2" values="10;-10;10" dur=".38s" repeatCount="8"/></line>
+   <line x1="12" y1="-43" x2="16" y2="-31" stroke="#FB4F14" stroke-width="4"/>
+   <line x1="-12" y1="-43" x2="-12" y2="-30" stroke="#FB4F14" stroke-width="4"><animate attributeName="x2" values="-12;-14;-14" keyTimes="0;.9;1" dur="3.4s" fill="freeze"/><animate attributeName="y2" values="-30;-30;-72" keyTimes="0;.88;1" dur="3.4s" fill="freeze"/></line>
+   ${pbody('#FB4F14','#fff','1','CHASE')}
+  </g>
+  <ellipse rx="8" ry="5" fill="#8B4513" stroke="#0d2a4d" stroke-width="1.2" opacity="0"><set attributeName="opacity" to="1" begin=".35s"/><set attributeName="opacity" to="0" begin="1.3s"/><animateMotion begin=".35s" dur=".95s" fill="freeze" path="M168 82 Q430 -25 689 114" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></ellipse>
+  <ellipse rx="8" ry="5" fill="#8B4513" stroke="#0d2a4d" stroke-width="1.2" opacity="0"><set attributeName="opacity" to="1" begin="1.3s"/><animateMotion begin="1.3s" dur="1.7s" fill="freeze" path="M689 114 L1120 114"/></ellipse>
   <text x="1090" y="42" text-anchor="end" fill="#0d2a4d" font-size="22" font-weight="800" letter-spacing="3" font-family="Barlow Condensed,Arial Narrow,Impact,sans-serif" opacity="0">TOUCHDOWN !<animate attributeName="opacity" values="0;0;1" keyTimes="0;.88;1" dur="3.4s" fill="freeze"/></text>
  </g>`:''}
  </svg>`;
